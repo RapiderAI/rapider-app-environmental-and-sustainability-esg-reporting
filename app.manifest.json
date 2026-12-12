@@ -4363,7 +4363,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": true,
       "order": 1,
-      "developmentDetails": "Executive KPI cards (Gross Scope 1, Location/Market Scope 2, Scope 3, Carbon Intensity), SBTi trajectory chart, framework readiness gauges via findSWR/countSWR."
+      "developmentDetails": "Executive KPI cards (Gross Scope 1, Location/Market Scope 2, Scope 3, Carbon Intensity), SBTi trajectory chart, framework readiness gauges via findSWR/countSWR.",
+      "enabled": true
     },
     {
       "name": "GHG Emissions Ledger",
@@ -4374,7 +4375,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": true,
       "order": 2,
-      "developmentDetails": "Filterable Scope 1/2/3 ledger (IndGhgCalculationEntry) with #activeFilterTagsBar + Clear all, clickable entry ref to lineage view, icon+text Edit (drafts), icon-only Delete."
+      "developmentDetails": "Filterable Scope 1/2/3 ledger (IndGhgCalculationEntry) with #activeFilterTagsBar + Clear all, clickable entry ref to lineage view, icon+text Edit (drafts), icon-only Delete.",
+      "enabled": true
     },
     {
       "name": "Activity & Spend Feeds",
@@ -4385,7 +4387,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": true,
       "order": 3,
-      "developmentDetails": "Sync status & staging queue (IndActivityRecord) from #194 utilities, FinSupplierBill, ExpExpense, and CSV uploads; outlier badges & unmapped spend filter pills."
+      "developmentDetails": "Sync status & staging queue (IndActivityRecord) from #194 utilities, FinSupplierBill, ExpExpense, and CSV uploads; outlier badges & unmapped spend filter pills.",
+      "enabled": true
     },
     {
       "name": "E, S & G Metric Hub",
@@ -4396,7 +4399,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": true,
       "order": 4,
-      "developmentDetails": "Quantitative/qualitative datapoints (IndEsgMetricDatapoint) for Water, Waste, Workforce & Governance with <rapider-kanban> status board (OPEN -> SUBMITTED -> VERIFIED)."
+      "developmentDetails": "Quantitative/qualitative datapoints (IndEsgMetricDatapoint) for Water, Waste, Workforce & Governance with <rapider-kanban> status board (OPEN -> SUBMITTED -> VERIFIED).",
+      "enabled": true
     },
     {
       "name": "CSRD / ISSB Disclosures",
@@ -4407,7 +4411,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": true,
       "order": 5,
-      "developmentDetails": "Multi-framework schedule workspace (IndDisclosureRequirement) for ESRS, IFRS S1/S2, CDP & SB 253 with Double Materiality filter, evidence counter, and assurance status."
+      "developmentDetails": "Multi-framework schedule workspace (IndDisclosureRequirement) for ESRS, IFRS S1/S2, CDP & SB 253 with Double Materiality filter, evidence counter, and assurance status.",
+      "enabled": true
     },
     {
       "name": "Net-Zero & Abatement",
@@ -4418,7 +4423,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": true,
       "order": 6,
-      "developmentDetails": "SBTi target burndown, Marginal Abatement Cost Curve (\\$/tCO2e), and IndAbatementInitiative table linked to ApmProject execution milestones."
+      "developmentDetails": "SBTi target burndown, Marginal Abatement Cost Curve (\\$/tCO2e), and IndAbatementInitiative table linked to ApmProject execution milestones.",
+      "enabled": true
     },
     {
       "name": "Emission Factor Library",
@@ -4429,7 +4435,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": true,
       "order": 7,
-      "developmentDetails": "Searchable catalog (IndEmissionFactor) across EPA, DEFRA, IEA, CEDA, and approved supplier PCFs with version pinning and GWP (AR5/AR6) selector."
+      "developmentDetails": "Searchable catalog (IndEmissionFactor) across EPA, DEFRA, IEA, CEDA, and approved supplier PCFs with version pinning and GWP (AR5/AR6) selector.",
+      "enabled": true
     },
     {
       "name": "Renewable EACs & Offsets",
@@ -4440,7 +4447,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": true,
       "order": 8,
-      "developmentDetails": "Registry of RECs, Guarantees of Origin, PPAs, and carbon removals (IndEnergyAttributeCertificate) with facility allocation meter matching and retirement proof."
+      "developmentDetails": "Registry of RECs, Guarantees of Origin, PPAs, and carbon removals (IndEnergyAttributeCertificate) with facility allocation meter matching and retirement proof.",
+      "enabled": true
     },
     {
       "name": "Boundaries & Assurance",
@@ -4451,7 +4459,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": true,
       "order": 9,
-      "developmentDetails": "IndEsgReportingPeriod configuration, FinLegalEntity consolidation weights, Double Materiality matrix (IndMaterialityTopic), and read-only Auditor Assurance Room toggle."
+      "developmentDetails": "IndEsgReportingPeriod configuration, FinLegalEntity consolidation weights, Double Materiality matrix (IndMaterialityTopic), and read-only Auditor Assurance Room toggle.",
+      "enabled": true
     },
     {
       "name": "Calculation Lineage Detail",
@@ -4462,7 +4471,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": false,
       "order": 10,
-      "developmentDetails": "Full formula breakdown, input activity unit conversion, pinned IndEmissionFactor citation, source invoice/meter link, SHA-256 audit hash, and #btnGoBack state restoration."
+      "developmentDetails": "Full formula breakdown, input activity unit conversion, pinned IndEmissionFactor citation, source invoice/meter link, SHA-256 audit hash, and #btnGoBack state restoration.",
+      "enabled": true
     },
     {
       "name": "Disclosure Requirement View",
@@ -4473,7 +4483,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": false,
       "order": 11,
-      "developmentDetails": "ESRS/ISSB requirement text, bound quantitative metrics, citation-grounded AI narrative editor (projectChannelMessage), evidence attachments, and WorkItem sign-off trigger."
+      "developmentDetails": "ESRS/ISSB requirement text, bound quantitative metrics, citation-grounded AI narrative editor (projectChannelMessage), evidence attachments, and WorkItem sign-off trigger.",
+      "enabled": true
     },
     {
       "name": "Log / Map Activity Drawer",
@@ -4484,7 +4495,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": false,
       "order": 12,
-      "developmentDetails": "Sliding drawer to log manual facility activity or map uncategorized FinSupplierBill spend lines; auto-closes via closePageDrawer(), resets button in finally, broadcasts refresh."
+      "developmentDetails": "Sliding drawer to log manual facility activity or map uncategorized FinSupplierBill spend lines; auto-closes via closePageDrawer(), resets button in finally, broadcasts refresh.",
+      "enabled": true
     }
   ],
   "workflows": [],
@@ -4614,64 +4626,209 @@
         "icon": "fas fa-cloud-upload-alt",
         "status": "pending",
         "description": "Application deployed to cloud and available for workspace install."
+      },
+      {
+        "key": "submitted",
+        "label": "Idea Submitted",
+        "icon": "fas fa-lightbulb",
+        "status": "completed",
+        "description": "App concept and requirements registered."
+      },
+      {
+        "key": "approved",
+        "label": "Community Approved",
+        "icon": "fas fa-check-circle",
+        "status": "completed",
+        "description": "Idea reviewed, vetted, and approved by community/admins."
+      },
+      {
+        "key": "sow_plan",
+        "label": "SOW & Implementation Plan",
+        "icon": "fas fa-file-contract",
+        "status": "completed",
+        "description": "Requirements analyzed and architecture roadmap generated."
+      },
+      {
+        "key": "sow_approved",
+        "label": "SOW Community Approval",
+        "icon": "fas fa-user-check",
+        "status": "completed",
+        "description": "Human in the loop: Scope of work and architecture roadmap approved by community."
+      },
+      {
+        "key": "queued",
+        "label": "Queued for Build",
+        "icon": "fas fa-layer-group",
+        "status": "completed",
+        "description": "Waiting in line for autonomous agent harness pipeline."
+      },
+      {
+        "key": "manifest",
+        "label": "Architecture Manifested",
+        "icon": "fas fa-cubes",
+        "status": "completed",
+        "description": "GitHub repository and application manifest scaffolded."
+      },
+      {
+        "key": "data_models",
+        "label": "Data Schemas & API Models",
+        "icon": "fas fa-database",
+        "status": "pending",
+        "description": "Data schemas, API definitions, and entity relations generated."
+      },
+      {
+        "key": "backend_api",
+        "label": "Database & API Development",
+        "icon": "fas fa-network-wired",
+        "status": "pending",
+        "description": "Isolated database, OpenAPI endpoints, and mock records implemented."
+      },
+      {
+        "key": "frontend",
+        "label": "Frontend UI Built",
+        "icon": "fas fa-paint-brush",
+        "status": "pending",
+        "description": "Responsive HTML layouts, web components, and pages constructed."
+      },
+      {
+        "key": "workflows",
+        "label": "Workflows & Functions",
+        "icon": "fas fa-diagram-project",
+        "status": "pending",
+        "description": "Rapider workflows, lambda functions, AI step functions, and pub/sub events integrated."
+      },
+      {
+        "key": "testing",
+        "label": "End-to-End Testing",
+        "icon": "fas fa-vial-circle-check",
+        "status": "pending",
+        "description": "Automated test suite, scenario runs, and smoke tests verified."
+      },
+      {
+        "key": "qa_approved",
+        "label": "Release Community Approval",
+        "icon": "fas fa-user-shield",
+        "status": "pending",
+        "description": "Human in the loop: Test results, QA verification, and pre-release build approved by community."
+      },
+      {
+        "key": "versioning",
+        "label": "Version Released",
+        "icon": "fas fa-rocket",
+        "status": "pending",
+        "description": "Immutable release version tagged with locked changelog."
+      },
+      {
+        "key": "deployment",
+        "label": "Live Cloud Deployment",
+        "icon": "fas fa-cloud-upload-alt",
+        "status": "pending",
+        "description": "Application deployed to cloud and available for workspace install."
       }
     ]
   },
   "developBuild": {
     "version": "develop",
-    "buildNumber": "1793882529480",
-    "commitSha": "c4036913be7c23d075f5d1ee876ca223fafd435a",
-    "commitMessage": "Merge branch 'main' of github.com:RapiderAI/rapider-app-environmental-and-sustainability-esg-reporting",
-    "commitDate": "2026-11-02T10:37:38Z",
-    "manifestSha": "e0be06e25408eed425730b21ce792a15c4cb449b",
-    "pageShas": {},
+    "buildNumber": "1797049422480",
+    "commitSha": "f85e8995f30015ea56358381de02441fbfdd9c13",
+    "commitMessage": "feat(design-preview): publish Stage 1 UI preview pages for live review (pre-Stage 2 QA)",
+    "commitDate": "2026-12-12T04:22:46Z",
+    "manifestSha": "7b6ee00e629a05f8464c662a57fe2ccde8029ab9",
+    "pageShas": {
+      "pages/activity-ingestion/activity-ingestion.html": "a38a5ced0c620db56e3bbe8be7f66e41879f65cc",
+      "pages/activity-record-drawer/activity-record-drawer.html": "4511fe8ea7c709bd85f968ec0d93866295163f7f",
+      "pages/decarbonization-plan/decarbonization-plan.html": "eca7dc16491b16e63234e7aa6ce3040e9696fa15",
+      "pages/disclosure-detail/disclosure-detail.html": "7b846fae7fc0d7b7a69ee00ae4f45b776b608df9",
+      "pages/disclosure-hub/disclosure-hub.html": "e5bfe1b5fa4204f8f4be2e9043af494a2b72301b",
+      "pages/eac-certificates/eac-certificates.html": "7c7a7a9019c04bfe1c215e2b1cf39aef21fea8a4",
+      "pages/emission-factors/emission-factors.html": "f67286e5cd12fe90fb5048e051447bd93c93ac88",
+      "pages/esg-dashboard/esg-dashboard.html": "0745b2e45a09c1ccb5f02a51ea85f583481d6e66",
+      "pages/esg-metrics/esg-metrics.html": "ddcb50db52255a33fd34da645c236d0dd7a543fd",
+      "pages/ghg-entry-detail/ghg-entry-detail.html": "fa340d1efafc563c68185b08f0b14279883f9075",
+      "pages/ghg-ledger/ghg-ledger.html": "fd628fce1096a05ace5890dc8ad0ea41c578f643",
+      "pages/reporting-periods/reporting-periods.html": "e704d37cf911bc47cd5d0fd3344ff6ad34a4b852"
+    },
     "assetShas": {
-      ".agents/rules/app-data-models.md": "2b970424bb1fdce7001e359e986b65376fbec9cf",
-      ".agents/rules/app-definition.md": "056d6dc9fc07750eeb1ec3a7322d179a55f1c300",
-      ".agents/rules/app-metadata.md": "4a3166c3120244a7c2e119ced80ab68ce5b681bd",
-      ".agents/rules/app-page-html.md": "92fa428889393b5ed8136def73cefd1de5ce3c48",
+      ".agents/rules/app-data-models.md": "4731dc7d8a4cb908c45a1ebe971a74eb114e3297",
+      ".agents/rules/app-definition.md": "1480d6698ec378dde143554cc934cd1a96ad8c0b",
+      ".agents/rules/app-metadata.md": "d6c0d01a60ad1946daa6431ef932d3c66663f49b",
+      ".agents/rules/app-page-html.md": "f675b409e483595535a4bfb8198ad6361fc0f349",
       ".agents/rules/app-page.md": "f876707020cc2a2a389b6b5b01e47f8b71926537",
       ".agents/rules/app-qa-workflow.md": "a57f9576066f2381d70e4da5d9621c6b4121a4fd",
-      ".agents/rules/app-sample-data.md": "45a878fb1e6a25daca60002ba8dde0c215716ccd",
-      ".agents/rules/qa-passes/pass-01-routing.md": "9d153700e7d5a6fd20d6d2f7cf2bb668ecc1f774",
+      ".agents/rules/app-sample-data.md": "085f5ea83197197c728372a60e9d7f4b076b883f",
+      ".agents/rules/qa-passes/pass-01-routing.md": "7eab6906c9304096779528cd4cd3891421d22b45",
       ".agents/rules/qa-passes/pass-02-swr.md": "0f3523edc2e4dbefdeed771d2b60cc68fa653793",
-      ".agents/rules/qa-passes/pass-03-data-models.md": "5365dce6263db3f4243155d827bb8cd4145a3ff8",
-      ".agents/rules/qa-passes/pass-04-modals.md": "dd004ada29956c454ad95bb7fbc9cca673644f37",
+      ".agents/rules/qa-passes/pass-03-data-models.md": "29cd7b5858727e442a3a76c75b9130e781550ddc",
+      ".agents/rules/qa-passes/pass-04-modals.md": "d1ddacfb8019f37fc954f7ca3fdfd3b5562abbe2",
       ".agents/rules/qa-passes/pass-05-drawers.md": "d228c52e6ccc8aafedfd060b9813c37989d6c272",
       ".agents/rules/qa-passes/pass-06-responsive.md": "b70f1c866bb63b999ac30d3bddec9f48e229180f",
-      ".agents/rules/qa-passes/pass-07-themes.md": "2ced89907ae0be22a227dea00a8f3489f8111540",
+      ".agents/rules/qa-passes/pass-07-themes.md": "3a251a8a24596ad792d8832117109d44434c662f",
       ".agents/rules/qa-passes/pass-08-notifications.md": "dba3b8bda7fc51962875df0cd9c4371eb44360b2",
       ".agents/rules/qa-passes/pass-09-payloads.md": "40cc4b8c4c7d20373c977d77898ab7c5885b157a",
       ".agents/rules/qa-passes/pass-10-components.md": "69d11aba4824432be812ec20205ec974b2456bff",
-      ".agents/rules/qa-passes/pass-11-e2e-expectations.md": "5dcf5229b3dd4bbf8fa42dd45a57875d6e9c87e1",
+      ".agents/rules/qa-passes/pass-11-e2e-expectations.md": "0440f4464e79438b2185c654c2a40381c1a869fc",
       ".agents/rules/qa-passes/pass-12-asset-externalization.md": "3d3884916d6332b1e8fc75ed34dfc1c02c7fd820",
-      ".agents/rules/qa-passes/pass-13-manifest-sync.md": "bf6b5f3f9623208524abf4a332c2159fad481340",
+      ".agents/rules/qa-passes/pass-13-manifest-sync.md": "368fdb29dfde4bb65ce94f0db044f3392467c7e9",
       ".agents/rules/qa-passes/pass-14-ui-states.md": "4ee89a8287806972922acee628b08c7b6fcd2838",
       ".agents/rules/qa-passes/pass-15-security.md": "55c8ec9444c503e2451ecf3327b496d1a188a769",
       ".agents/rules/qa-passes/pass-16-accessibility.md": "b6e692cb5787217c84a5b75db7c27595ef31757b",
       ".agents/rules/qa-passes/pass-17-input-formatting.md": "87102dff8a1b81022229e264827510e3903d59ee",
       ".agents/rules/qa-passes/pass-18-kanban-list-views.md": "1b6d0ccc18c3f7fb5cf8d163a58df30abb44b010",
-      ".agents/rules/qa-passes/pass-19-ui-best-practices.md": "ea103d6d642d31fb5605368e6cb58af79e193a0f",
+      ".agents/rules/qa-passes/pass-19-ui-best-practices.md": "e1f56c6e8569bac8c2be634e48febb2ae101b9e3",
       ".agents/rules/qa-passes/pass-20-search-filters.md": "dd9b64cf122ac5b2594bf4847e0a0848e8f3dfc3",
-      ".agents/rules/qa-passes/pass-21-collapsible-suite-sidebar.md": "f32a68e5dced6f0687fa5c625934011781a148cd",
-      ".agents/rules/suite-sidebar-navigation.md": "936cd25ad58287d6304ba7a1a9bfeb9d9367350b",
-      ".cursorrules": "7287e2b309684e772a2503116910e249ad49065d",
-      ".windsurfrules": "7287e2b309684e772a2503116910e249ad49065d",
-      "AGENTS.md": "45980a055646a64fb939d83936e9622c42301072",
+      ".agents/rules/qa-passes/pass-21-collapsible-suite-sidebar.md": "c1d7bbe00b914763768854db01b1208077070cf9",
+      ".agents/rules/suite-sidebar-navigation.md": "b2b03ae4b0927dc68c7b675b0792c8e9fa98e0c8",
+      ".cursorrules": "21b52e50933ef5f3ef85802f76bdd971a8b2e25f",
+      ".windsurfrules": "21b52e50933ef5f3ef85802f76bdd971a8b2e25f",
+      "AGENTS.md": "5afedee2ee4b500ec10aa4a07fcefdb242c7383d",
       "README.md": "b2c215304ee17a5ed68c3324f27a613d61adc015",
       "agent_prompts.md": "6afa8f92079f0ba2b65b0067b76d20b7e6460275",
       "app.build.schema.json": "40e00b3bd74cd88076ce9c01f9a297720484f8cc",
-      "app.manifest.json": "e0be06e25408eed425730b21ce792a15c4cb449b",
+      "app.manifest.json": "7b6ee00e629a05f8464c662a57fe2ccde8029ab9",
       "data/sample-data.json": "c6b49496e9fec614683616589163a7e8b3882ae0",
       "rapider-idea-request.md": "50b78610fa5eeb03569c2a277ad74cd93fbffddc",
       "rapider-sow.md": "50b78610fa5eeb03569c2a277ad74cd93fbffddc",
-      "sample-data.json": "c6b49496e9fec614683616589163a7e8b3882ae0",
-      "update-ai-rules.sh": "1b1f313eb61a7b98e29e44b59d99f00e82a33b4d"
+      "sample-data.json": "6c8eb1080418bf5dbc367d344d331d38e642a91d",
+      "update-ai-rules.sh": "1b1f313eb61a7b98e29e44b59d99f00e82a33b4d",
+      ".agents/rules/qa-passes/pass-22-domain-fidelity-anti-clone.md": "1b3f04326b6b29dde7bab4e99ff36bb556d107ec",
+      ".agents/skills/rapider-design-guided-page-evolution/SKILL.md": "ce9a619ad06ad68306ccebc9e2f7605d226eb9f5",
+      ".agents/skills/rapider-design-guided-page-evolution/references/design-token-and-component-mapping.md": "c1a9db7d2e923237aac2200f82f31fa7aa6e8667",
+      ".agents/skills/rapider-modern-saas-page-craft/SKILL.md": "51d2ab20f74fe4c76282b49672b8828bccd841e2",
+      "assets/themes/rapider-design-system.css": "15b5659253050a3f26bd8c88d7c6095d98607ce9",
+      "assets/themes/rapider-tailwind-theme.css": "0a8822d897677ae06e6c8721e421d9b51ac05a41",
+      "assets/themes/theme-amber-gold.css": "b0492379a51be217da88eb734536f43a69b6b65b",
+      "assets/themes/theme-crimson-rose.css": "ec0f75893ba42c65e45e06e151560c93581f6adc",
+      "assets/themes/theme-default.css": "7133935dc6d476f2d02b40dee887d4dbe0096a39",
+      "assets/themes/theme-emerald-ledger.css": "116ce78ee1ca47803f5676c4051e07100c54b9df",
+      "assets/themes/theme-graphite-minimal.css": "505813063647fbbf21b9c046d45349e6ee30b99b",
+      "assets/themes/theme-nordic-cyan.css": "5d44b0bb1c69c77d33fc1a98adbf7d494e8b474a",
+      "assets/themes/theme-obsidian-compact.css": "eecb44185e6e651bae600bf248299b01ceca770e",
+      "assets/themes/theme-plum-berry.css": "b636487e05efebb3e68d34e336dbfb3ceffd5543",
+      "assets/themes/theme-sage-botanical.css": "ce8eee178b69c49bdb12e9e2007909d4e49bafc3",
+      "assets/themes/theme-sapphire-trust.css": "7af40925095db3efd0894638006219fc28398a87",
+      "assets/themes/theme-teal-horizon.css": "465ba6a6127f7295bbaaba0645f3e2785654a78f",
+      "assets/themes/theme-terracotta-warm.css": "aa912d34fcd6efa35f16bda47eac3c4ac6d12f86",
+      "assets/themes/themes.json": "bcf114076d3bb3bbdf67ce8ebefde15a00c1e400",
+      "pages/activity-ingestion/activity-ingestion.html": "a38a5ced0c620db56e3bbe8be7f66e41879f65cc",
+      "pages/activity-record-drawer/activity-record-drawer.html": "4511fe8ea7c709bd85f968ec0d93866295163f7f",
+      "pages/decarbonization-plan/decarbonization-plan.html": "eca7dc16491b16e63234e7aa6ce3040e9696fa15",
+      "pages/disclosure-detail/disclosure-detail.html": "7b846fae7fc0d7b7a69ee00ae4f45b776b608df9",
+      "pages/disclosure-hub/disclosure-hub.html": "e5bfe1b5fa4204f8f4be2e9043af494a2b72301b",
+      "pages/eac-certificates/eac-certificates.html": "7c7a7a9019c04bfe1c215e2b1cf39aef21fea8a4",
+      "pages/emission-factors/emission-factors.html": "f67286e5cd12fe90fb5048e051447bd93c93ac88",
+      "pages/esg-dashboard/esg-dashboard.html": "0745b2e45a09c1ccb5f02a51ea85f583481d6e66",
+      "pages/esg-metrics/esg-metrics.html": "ddcb50db52255a33fd34da645c236d0dd7a543fd",
+      "pages/ghg-entry-detail/ghg-entry-detail.html": "fa340d1efafc563c68185b08f0b14279883f9075",
+      "pages/ghg-ledger/ghg-ledger.html": "fd628fce1096a05ace5890dc8ad0ea41c578f643",
+      "pages/reporting-periods/reporting-periods.html": "e704d37cf911bc47cd5d0fd3344ff6ad34a4b852",
+      "run-sync.sh": "d56c51f081a4bfced00a2db8801a9613fb009e24"
     },
-    "manifestUrl": "https://rapider.nyc3.cdn.digitaloceanspaces.com/app/1c9cb2d2-96c5-4add-8516-3cea2474442e/develop/manifest.json?b=1793882529480",
+    "manifestUrl": "https://rapider.nyc3.cdn.digitaloceanspaces.com/app/1c9cb2d2-96c5-4add-8516-3cea2474442e/develop/manifest.json?b=1797049422480",
     "rawManifestUrl": "https://rapider.nyc3.cdn.digitaloceanspaces.com/app/1c9cb2d2-96c5-4add-8516-3cea2474442e/develop/manifest.json",
-    "updatedAt": "2026-11-05T12:42:11.850Z",
-    "pagesCount": 12
+    "updatedAt": "2026-12-12T04:23:48.567Z",
+    "pagesCount": 12,
+    "asyncTemplatesSha": "",
+    "schemaBundleUrl": "https://rapider.nyc3.cdn.digitaloceanspaces.com/app/1c9cb2d2-96c5-4add-8516-3cea2474442e/develop/schema-bundle.json?b=1797049422480"
   },
   "integrations": []
 }
