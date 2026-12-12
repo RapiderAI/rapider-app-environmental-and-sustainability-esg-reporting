@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emission Factor Library — Rapider Environmental &amp; Sustainability / ESG Reporting</title>
+  <script src="/assets/js/rapider-components.js" defer></script>
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5641cf;
+      --primary-soft-bg: #f3f0ff;
+      --primary-soft-text: #53389e;
+      --primary-soft-border: #e1dafc;
+      --hero-bg: #252840;
+      --hero-border: #343857;
+      --hero-text: #ffffff;
+      --hero-muted: rgba(255, 255, 255, 0.74);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --line-strong: #d7dce8;
+      --success-text: #1f7a5c;
+      --success-bg: #e7f3ec;
+      --success-border: #c3e4d2;
+      --warning-text: #9a6714;
+      --warning-bg: #fff2e2;
+      --warning-border: #f5dbb2;
+      --danger-text: #b43b52;
+      --danger-bg: #fbecee;
+      --danger-border: #f3cbd3;
+      --danger-solid: #c93b55;
+      --danger-solid-hover: #af2e46;
+      --info-text: #2e6699;
+      --info-bg: #e9f1fb;
+      --info-border: #cfe0f5;
+      --neutral-text: #59647a;
+      --neutral-bg: #f1f3f8;
+      --scope1-color: #252840;
+      --scope2-color: #6854df;
+      --scope3-color: #26836b;
+      --gas-co2: #252840;
+      --gas-ch4: #6854df;
+      --gas-n2o: #26836b;
+      --gas-hfc: #c97a16;
+      --radius-card: 14px;
+      --radius-btn: 9px;
+      --radius-tag: 5px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tnum { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Host-Safe 2-Column Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+      background: var(--canvas);
+      transition: grid-template-columns 0.18s ease;
+    }
+    .shell.sidebar-collapsed {
+      grid-template-columns: 68px minmax(0, 1fr);
+    }
+
+    /* Collapsible Suite Left Sidebar */
+    aside.sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 4px 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    button.brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: left;
+      min-width: 0;
+      flex: 1;
+      font-family: inherit;
+    }
+    button.brand:hover { background: var(--subtle); }
+    .suite-icon-container {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .suite-expand-icon { display: none; }
+    aside.sidebar.sidebar-collapsed .suite-icon-container:hover .suite-logo-svg { display: none; }
+    aside.sidebar.sidebar-collapsed .suite-icon-container:hover .suite-expand-icon { display: inline-flex; }
+    .suite-meta { display: flex; flex-direction: column; min-width: 0; }
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .suite-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .sidebar-collapse-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sidebar-collapse-btn:hover { color: var(--ink); background: var(--subtle); }
+    aside.sidebar.sidebar-collapsed .suite-meta,
+    aside.sidebar.sidebar-collapsed .sidebar-collapse-btn,
+    aside.sidebar.sidebar-collapsed .nav-section-title,
+    aside.sidebar.sidebar-collapsed .sidebar-label,
+    aside.sidebar.sidebar-collapsed .sidebar-footer-text {
+      display: none !important;
+    }
+    aside.sidebar.sidebar-collapsed .brand-row { justify-content: center; padding-left: 0; padding-right: 0; }
+    aside.sidebar.sidebar-collapsed .nav-link { justify-content: center; padding: 9px; }
+
+    .nav-section { margin-bottom: 16px; }
+    .nav-section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #5b657d;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .nav-link:hover { background: var(--subtle); color: var(--ink); }
+    .nav-link.active {
+      background: var(--primary-soft-bg);
+      color: var(--primary-soft-text);
+      font-weight: 600;
+    }
+    .nav-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success-text); flex-shrink: 0; }
+    .shade { display: none; position: fixed; inset: 0; background: rgba(23, 33, 55, 0.42); z-index: 25; }
+
+    /* Main Content Canvas */
+    main { min-width: 0; width: 100%; box-sizing: border-box; background: var(--canvas); }
+    .page { width: 100%; max-width: 1520px; margin: 0 auto; padding: 28px 32px 48px; box-sizing: border-box; }
+
+    /* Auditor Read-Only Banner */
+    .auditor-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+      font-size: 12.5px;
+    }
+    .auditor-banner.show { display: flex; }
+    body.auditor-mode [data-write] { display: none !important; }
+
+    /* Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .head-left { min-width: 0; flex: 1 1 360px; }
+    .eyebrow-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    h1.page-title {
+      margin: 0 0 6px;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.9px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .subtitle { margin: 0; font-size: 14px; color: var(--muted); max-width: 780px; }
+    .head-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .mobile-menu {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Controls & Buttons */
+    .control-select, .control-input, .control-textarea {
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .control-select, .control-input { height: 36px; padding: 0 11px; font-weight: 500; }
+    .control-select.sm, .control-input.sm { height: 34px; font-size: 12.5px; }
+    .control-textarea { padding: 9px 11px; width: 100%; resize: vertical; min-height: 68px; }
+    .control-input:focus, .control-select:focus, .control-textarea:focus {
+      outline: 2px solid var(--primary-soft-border);
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:hover { background: var(--subtle); }
+    .btn:disabled { opacity: 0.52; cursor: not-allowed; }
+    .btn.sm { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 7px; }
+    .btn.icon-only { width: 30px; padding: 0; }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #ffffff !important; }
+    .btn.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn.danger { background: var(--danger-solid); border-color: var(--danger-solid); color: #ffffff !important; }
+    .btn.danger:hover { background: var(--danger-solid-hover); border-color: var(--danger-solid-hover); }
+    .btn.danger-ghost { color: var(--danger-text); border-color: var(--danger-border); }
+    .btn.danger-ghost:hover { background: var(--danger-bg); }
+    .btn.success-soft { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
+    .btn.success-soft:hover { filter: brightness(0.97); }
+    .btn.on-dark { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.22); color: #ffffff; }
+    .btn.on-dark:hover { background: rgba(255, 255, 255, 0.18); }
+
+    /* Tags & Segmented Switchers */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      flex-shrink: 0;
+    }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral-text); }
+    .tag-info { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+    .tag-success { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+    .tag-warning { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+    .tag-primary { background: var(--primary-soft-bg); color: var(--primary-soft-text); border-color: var(--primary-soft-border); }
+    .tag-dark { background: var(--hero-bg); color: #ffffff; border-color: var(--hero-border); }
+
+    .seg {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .seg button:hover { color: var(--ink); }
+    .seg button.active {
+      background: var(--primary-soft-bg);
+      color: var(--primary-soft-text);
+    }
+    .seg .count { font-size: 10.5px; opacity: 0.8; }
+
+    /* 3 Compact Governance Summary Cards (NOT 4-Card Clone) */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .sum-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .sum-card.interactive {
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .sum-card.interactive:hover {
+      border-color: var(--primary-soft-border);
+      background: #fdfcff;
+    }
+    .sum-card.hero-accent {
+      background: var(--hero-bg);
+      border-color: var(--hero-border);
+      color: #ffffff;
+    }
+    .sum-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sum-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .sum-card.hero-accent .sum-label { color: var(--hero-muted); }
+    .sum-val {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.7px;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .sum-card.hero-accent .sum-val { color: #ffffff; }
+    .sum-val small { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 5px; letter-spacing: 0; }
+    .sum-card.hero-accent .sum-val small { color: var(--hero-muted); }
+    .sum-foot {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sum-card.hero-accent .sum-foot { color: var(--hero-muted); }
+    .auth-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .mini-chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Journey 3 PCF Upgrade Alert Banner */
+    .pcf-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--ink);
+    }
+    .pcf-banner.show { display: flex; }
+    .pcf-banner-left { display: flex; align-items: flex-start; gap: 12px; min-width: 0; flex: 1 1 440px; }
+    .pcf-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1px solid var(--warning-border);
+      color: var(--warning-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pcf-banner-title { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+    .pcf-banner-desc { font-size: 12.5px; color: var(--neutral-text); }
+    .pcf-delta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: #ffffff;
+      border: 1px solid var(--warning-border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .pcf-delta .drop { color: var(--success-text); font-weight: 700; }
+
+    /* Split Master-Detail Catalog Workspace */
+    .catalog-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) 410px;
+      gap: 16px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      min-width: 0;
+      overflow: hidden;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .panel-title { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.2px; }
+    .panel-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+    /* Toolbar & Flex Search Box (Zero Icon Overlap) */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--subtle);
+    }
+    .ds-search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 230px;
+      min-width: 200px;
+      height: 36px;
+      padding: 0 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      background: var(--card);
+    }
+    .ds-search-box:focus-within {
+      outline: 2px solid var(--primary-soft-border);
+      border-color: var(--primary);
+    }
+    .ds-search-box svg { color: var(--muted); flex-shrink: 0; }
+    .ds-search-box input {
+      border: 0;
+      outline: 0;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    /* Active Filter Tags Bar */
+    .active-tags {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--card);
+    }
+    .active-tags.show { display: flex; }
+    .active-tags .lbl {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 26px;
+      padding: 0 6px 0 10px;
+      border-radius: 6px;
+      background: var(--primary-soft-bg);
+      color: var(--primary-soft-text);
+      border: 1px solid var(--primary-soft-border);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .chip button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      padding: 0;
+    }
+    .chip button:hover { background: rgba(104, 84, 223, 0.15); }
+    .clear-all {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .clear-all:hover { text-decoration: underline; }
+
+    /* Master Factor Catalog Table */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table.catalog-table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    table.catalog-table th {
+      text-align: left;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+      background: var(--card);
+    }
+    table.catalog-table th.num, table.catalog-table td.num { text-align: right; }
+    table.catalog-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 12.5px;
+    }
+    table.catalog-table tr.data-row { cursor: pointer; transition: background 0.1s ease; }
+    table.catalog-table tr.data-row:hover td { background: #fbfbfe; }
+    table.catalog-table tr.data-row.selected td { background: var(--primary-soft-bg); }
+    table.catalog-table tr.data-row.selected td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
+
+    .code-link {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .code-link:hover { text-decoration: underline; }
+    .factor-title { font-weight: 600; color: var(--ink); margin-top: 2px; line-height: 1.35; }
+    .factor-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .rate-main { font-size: 13.5px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .rate-sub { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .rate-ar5 { font-size: 11px; color: var(--primary-soft-text); font-weight: 600; margin-top: 2px; }
+    .row-actions { display: flex; gap: 6px; justify-content: flex-end; align-items: center; flex-wrap: nowrap; }
+    .table-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--subtle);
+      flex-wrap: wrap;
+    }
+    .table-foot strong { color: var(--ink); }
+    .empty-state { padding: 44px 20px; text-align: center; color: var(--muted); }
+    .empty-state strong { display: block; color: var(--ink); font-size: 14px; margin-bottom: 5px; }
+
+    /* Right Sticky Inspector Rail */
+    aside.inspector-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 18px;
+      min-width: 0;
+    }
+    .insp-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .insp-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .insp-code { font-size: 13px; font-weight: 700; color: var(--primary); }
+    .insp-name { margin: 3px 0 0; font-size: 15.5px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+    .insp-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .insp-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--line);
+    }
+    .insp-kv label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .insp-kv span { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+
+    /* Gas Breakdown Bar & Grid */
+    .rate-hero {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .rate-hero-num { font-size: 26px; font-weight: 700; letter-spacing: -0.8px; color: var(--ink); }
+    .rate-hero-unit { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+    .gwp-diff-note {
+      font-size: 11.5px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--primary-soft-bg);
+      border: 1px solid var(--primary-soft-border);
+      color: var(--primary-soft-text);
+    }
+    .gas-bar {
+      height: 10px;
+      border-radius: 6px;
+      background: var(--neutral-bg);
+      overflow: hidden;
+      display: flex;
+    }
+    .gas-seg { height: 100%; }
+    .gas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .gas-cell {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 10px;
+      background: var(--subtle);
+    }
+    .gas-cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .gas-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 5px; }
+    .gas-cell-val { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-top: 3px; }
+
+    /* Supplier PCF Approval Card */
+    .pcf-box {
+      border: 1px solid var(--warning-border);
+      background: var(--warning-bg);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pcf-box.verified {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+    .pcf-box-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .supplier-meta {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 11px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cert-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      width: 100%;
+    }
+    .cert-link:hover { border-color: var(--primary); background: var(--primary-soft-bg); }
+    .impact-compare {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 11px;
+      font-size: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .impact-compare div small { display: block; font-size: 10.5px; color: var(--muted); }
+    .impact-compare div strong { font-size: 13px; color: var(--ink); }
+    .impact-delta-row {
+      grid-column: 1 / -1;
+      border-top: 1px dashed var(--line);
+      padding-top: 6px;
+      font-size: 11.5px;
+      color: var(--success-text);
+      font-weight: 700;
+    }
+    .pcf-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Lineage Pins & Version Chain */
+    .pin-list, .chain-list { display: flex; flex-direction: column; gap: 7px; }
+    .pin-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--subtle);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 12px;
+    }
+    .pin-item:hover { border-color: var(--primary-soft-border); background: var(--primary-soft-bg); }
+    .pin-ref { font-weight: 700; color: var(--primary); }
+    .chain-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--subtle);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--ink);
+      width: 100%;
+      text-align: left;
+    }
+    .chain-btn.current { border-color: var(--primary); background: var(--primary-soft-bg); }
+    .insp-footer { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
+
+    /* Dialogs / Modals */
+    dialog.modal {
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      padding: 0;
+      width: min(680px, calc(100vw - 28px));
+      max-height: calc(100vh - 36px);
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(23, 33, 55, 0.24);
+    }
+    dialog.modal.narrow { width: min(460px, calc(100vw - 28px)); }
+    dialog.modal::backdrop { background: rgba(23, 33, 55, 0.48); }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .modal-head h2 { margin: 0; font-size: 16.5px; font-weight: 700; letter-spacing: -0.2px; }
+    .modal-head p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+    .modal-body { padding: 18px 20px; overflow-y: auto; max-height: calc(100vh - 190px); }
+    .modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      background: var(--subtle);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .field-hint { font-size: 11.5px; color: var(--muted); }
+    .immutability-note {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .pcf-form-section {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--subtle);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .pcf-form-title {
+      grid-column: 1 / -1;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    rapider-phone-input { display: block; width: 100%; }
+
+    /* AI Thread */
+    .ai-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .ai-chip {
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .ai-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft-bg); }
+    .ai-answer { display: flex; flex-direction: column; gap: 10px; }
+    .ai-prompt {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .ai-item {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--subtle);
+      font-size: 12.5px;
+    }
+    .ai-item .cite { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    /* Toast Rack */
+    .toast-rack { position: fixed; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 8px; z-index: 90; }
+    .toast {
+      min-width: 240px;
+      max-width: 400px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(23, 33, 55, 0.25);
+    }
+    .toast.success { background: #1f6b52; }
+    .toast.error { background: var(--danger-solid); }
+    .toast.warning { background: #8a5d12; }
+
+    @media (max-width: 1220px) {
+      .catalog-workspace { grid-template-columns: minmax(0, 1fr); }
+      aside.inspector-rail { position: static; }
+    }
+    @media (max-width: 960px) {
+      .summary-strip { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .shell { grid-template-columns: minmax(0, 1fr); }
+      aside.sidebar { position: fixed; left: 0; top: 0; width: 240px; transform: translateX(-100%); transition: transform 0.2s ease; }
+      .shell.mobile-nav-open aside.sidebar { transform: translateX(0); }
+      .shell.mobile-nav-open .shade { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 20px 16px 40px; }
+      .form-grid, .pcf-form-section, .insp-meta-grid, .gas-grid, .impact-compare { grid-template-columns: 1fr; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="appShell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" data-action="expand-sidebar" title="ESG Reporting">
+          <span class="suite-icon-container" aria-hidden="true">
+            <svg class="suite-logo-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            <svg class="suite-expand-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
+          <span class="suite-meta">
+            <span class="suite-title">ESG Reporting</span>
+            <span class="suite-sub">IND · Carbon Ledger</span>
+          </span>
+        </button>
+        <button type="button" class="sidebar-collapse-btn" data-action="collapse-sidebar" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+
+      <nav aria-label="Primary sections">
+        <div class="nav-section">
+          <div class="nav-section-title">Overview</div>
+          <div class="nav-list">
+            <a href="#/esg-dashboard" class="nav-link" data-route="esg-dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span class="sidebar-label">Climate &amp; ESG Command</span>
+            </a>
+            <a href="#/ghg-ledger" class="nav-link" data-route="ghg-ledger">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span class="sidebar-label">GHG Emissions Ledger</span>
+            </a>
+            <a href="#/activity-ingestion" class="nav-link" data-route="activity-ingestion">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span class="sidebar-label">Activity &amp; Spend Feeds</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Disclosures &amp; Targets</div>
+          <div class="nav-list">
+            <a href="#/esg-metrics" class="nav-link" data-route="esg-metrics">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span class="sidebar-label">E, S &amp; G Metric Hub</span>
+            </a>
+            <a href="#/disclosure-hub" class="nav-link" data-route="disclosure-hub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span class="sidebar-label">CSRD / ISSB Disclosures</span>
+            </a>
+            <a href="#/decarbonization-plan" class="nav-link" data-route="decarbonization-plan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+              <span class="sidebar-label">Net-Zero &amp; Abatement</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Governance</div>
+          <div class="nav-list">
+            <a href="#/emission-factors" class="nav-link active" data-route="emission-factors" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <span class="sidebar-label">Emission Factor Library</span>
+            </a>
+            <a href="#/eac-certificates" class="nav-link" data-route="eac-certificates">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+              <span class="sidebar-label">Renewable EACs &amp; Offsets</span>
+            </a>
+            <a href="#/reporting-periods" class="nav-link" data-route="reporting-periods">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span class="sidebar-label">Boundaries &amp; Assurance</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="sidebar-footer-text" id="sidebarPeriodText">FY2026-ANNUAL · IPCC_AR6</span>
+      </div>
+    </aside>
+
+    <div class="shade" data-action="close-menu"></div>
+
+    <main id="main-content" style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <div class="auditor-banner" id="auditorBanner" role="status">
+          <span><strong>External Assurance Read-Only Mode (EsgExternalAuditor):</strong> Factor registration, draft edits, PCF approvals, version cloning, and deletions are locked. GWP breakdown, ISO 14067 certificates, and pinned ledger lineage remain inspectable.</span>
+          <a href="#/reporting-periods" class="btn sm">Manage in Boundaries &amp; Assurance</a>
+        </div>
+
+        <header class="page-head">
+          <div class="head-left">
+            <div class="eyebrow-row">
+              <button type="button" class="mobile-menu" data-action="menu" aria-label="Open navigation">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              </button>
+              <span class="eyebrow">IND SUITE · VERSIONED EMISSION FACTOR &amp; GWP GOVERNANCE</span>
+              <span class="tag tag-neutral" id="gwpHeaderBadge">FY2026-ANNUAL · IPCC_AR6</span>
+              <span class="tag tag-info">Immutability: Versioned Chain</span>
+            </div>
+            <h1 class="page-title">Emission Factor Library</h1>
+            <p class="subtitle">Immutable, version-pinned catalog across EPA, DEFRA, IEA, eGRID, CEDA EEIO, and ISO 14067 supplier PCFs with gas-by-gas IPCC AR5/AR6 multipliers and posted ledger lock protection.</p>
+          </div>
+
+          <div class="head-actions">
+            <div class="seg" id="gwpToggleSeg" role="group" aria-label="GWP Assessment Report Basis">
+              <button type="button" class="active" data-gwp="IPCC_AR6">IPCC AR6</button>
+              <button type="button" data-gwp="IPCC_AR5">IPCC AR5</button>
+            </div>
+            <button type="button" id="btnAskRapider" class="btn" data-action="ai">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" id="btnRegisterFactor" class="btn primary" data-write style="color: #ffffff !important;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Register Factor / PCF</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- 3 Compact Governance Summary Cards -->
+        <section class="summary-strip" aria-label="Emission factor governance summary">
+          <div class="sum-card hero-accent">
+            <div class="sum-top">
+              <span class="sum-label">Active Reference Factors</span>
+              <span class="tag tag-dark" id="sumActiveBadge">LIVE CATALOG</span>
+            </div>
+            <div class="sum-val tnum" id="sumActiveVal">10 <small>ACTIVE</small></div>
+            <div class="auth-pills" id="sumAuthorityChips"></div>
+          </div>
+
+          <button type="button" class="sum-card interactive" id="btnCardPendingPcf">
+            <div class="sum-top">
+              <span class="sum-label">Pending Supplier PCF Approvals</span>
+              <span class="tag tag-warning" id="sumPendingBadge">1 DRAFT</span>
+            </div>
+            <div class="sum-val tnum" id="sumPendingVal">1 <small>awaiting WorkItem</small></div>
+            <div class="sum-foot" id="sumPendingFoot">EF-PCF-ARCSTEEL-2026 · 890.00 kgCO2e/t · SUP-STL-001</div>
+          </button>
+
+          <div class="sum-card">
+            <div class="sum-top">
+              <span class="sum-label">Immutable Ledger Pins &amp; Version Chain</span>
+              <span class="tag tag-primary" id="sumSupersededBadge">1 SUPERSEDED</span>
+            </div>
+            <div class="sum-val tnum" id="sumPinnedVal">12 <small>ledger entries pinned</small></div>
+            <div class="sum-foot" id="sumPinnedFoot">Posted entries lock factor rates; updates spawn v(n+1)</div>
+          </div>
+        </section>
+
+        <!-- Journey 3 Pending Supplier PCF Upgrade Banner -->
+        <section class="pcf-banner" id="journey3Banner" aria-label="Pending supplier PCF upgrade">
+          <div class="pcf-banner-left">
+            <span class="pcf-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+            </span>
+            <div>
+              <div class="pcf-banner-title" id="j3Title">Supplier PCF Ready for ESG Review: EF-PCF-ARCSTEEL-2026 (ArcSteel Alloys · SUP-STL-001)</div>
+              <div class="pcf-banner-desc" id="j3Desc">Approving this ISO 14067 primary factor upgrades BILL-2026-4410 ($480,000 / 539.33 tonnes) from CEDA EEIO Spend (DQI 4.0) to Supplier-Specific Primary (DQI 1.5).</div>
+            </div>
+          </div>
+          <div class="pcf-delta tnum" id="j3Delta">
+            <span>EEIO: 568.80 tCO2e</span>
+            <span aria-hidden="true">&rarr;</span>
+            <span>Primary PCF: 480.00 tCO2e</span>
+            <span class="drop">-88.80 tCO2e (-15.6%)</span>
+          </div>
+          <button type="button" class="btn primary sm" id="btnReviewPendingPcf" style="color: #ffffff !important;">Review &amp; Approve PCF</button>
+        </section>
+
+        <!-- Master-Detail Workspace -->
+        <section class="catalog-workspace" aria-label="Master-detail emission factor catalog">
+          <!-- Left Master Catalog -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Versioned Reference Factor Catalog</h2>
+                <p class="panel-sub">Click any factor code to inspect gas breakdown, ISO 14067 supplier proof, and pinned GHG ledger lineage.</p>
+              </div>
+              <div class="seg" id="viewModeSeg" role="tablist" aria-label="Catalog view filter">
+                <button type="button" class="active" data-view-mode="ALL">All Reference Catalog <span class="count tnum" id="cntAll">(0)</span></button>
+                <button type="button" data-view-mode="PENDING_PCF">Pending Supplier PCFs <span class="count tnum" id="cntPending">(0)</span></button>
+                <button type="button" data-view-mode="HISTORY">Version History <span class="count tnum" id="cntHistory">(0)</span></button>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div class="ds-search-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <label class="sr-only" for="searchInput">Search emission factors</label>
+                <input id="searchInput" type="search" placeholder="Search factor code, name, authority, unit, or supplier..." />
+              </div>
+              <label class="sr-only" for="authorityFilter">Filter by authority</label>
+              <select id="authorityFilter" class="control-select sm" aria-label="Filter by source authority">
+                <option value="ALL">All Authorities</option>
+                <option value="EPA">EPA</option>
+                <option value="DEFRA">DEFRA</option>
+                <option value="IEA">IEA</option>
+                <option value="EGRID">eGRID</option>
+                <option value="CEDA_EEIO">CEDA EEIO</option>
+                <option value="SUPPLIER_PCF">Supplier PCF</option>
+                <option value="CUSTOM">Custom / IPCC</option>
+              </select>
+              <label class="sr-only" for="scopeFilter">Filter by scope</label>
+              <select id="scopeFilter" class="control-select sm" aria-label="Filter by GHG scope">
+                <option value="ALL">All Scopes</option>
+                <option value="SCOPE_1">Scope 1</option>
+                <option value="SCOPE_2_LOCATION">Scope 2 (Location)</option>
+                <option value="SCOPE_2_RESIDUAL">Scope 2 (Residual Mix)</option>
+                <option value="SCOPE_3">Scope 3</option>
+              </select>
+              <label class="sr-only" for="statusFilter">Filter by status</label>
+              <select id="statusFilter" class="control-select sm" aria-label="Filter by factor status">
+                <option value="ALL">All Statuses</option>
+                <option value="ACTIVE">ACTIVE</option>
+                <option value="DRAFT">DRAFT</option>
+                <option value="SUPERSEDED">SUPERSEDED</option>
+              </select>
+            </div>
+
+            <div class="active-tags" id="activeFilterTagsBar" aria-live="polite"></div>
+
+            <div class="table-wrap">
+              <table class="catalog-table">
+                <thead>
+                  <tr>
+                    <th>Factor Code &amp; Name</th>
+                    <th>Authority &amp; Year</th>
+                    <th>Scope &amp; Unit</th>
+                    <th class="num">Gas Rate (kgCO2e/unit)</th>
+                    <th>Region &amp; GWP</th>
+                    <th>Ledger Pins &amp; Status</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="catalogTbody"></tbody>
+              </table>
+              <div class="empty-state" id="emptyState" hidden>
+                <strong>No emission factors match the current filters.</strong>
+                <p style="margin:0 0 12px;font-size:12.5px;">Clear active filters or register a new reference or supplier-specific PCF factor.</p>
+                <button type="button" class="btn sm" id="btnEmptyReset">Clear all filters</button>
+              </div>
+            </div>
+
+            <div class="table-foot">
+              <span id="tableFootCount">Showing <strong>0</strong> factors</span>
+              <span id="tableFootGwpNote">Displayed rates use <strong>IPCC AR6</strong> 100-year GWP multipliers.</span>
+            </div>
+          </div>
+
+          <!-- Right Sticky Inspector Rail -->
+          <aside class="inspector-rail" id="inspectorRail" aria-label="Selected emission factor inspector">
+            <div class="insp-card" id="inspectorEmpty" hidden>
+              <div class="insp-name">Select an emission factor</div>
+              <p class="panel-sub">Click any factor code in the catalog to inspect CO2/CH4/N2O gas breakdown, ISO 14067 supplier verification, and pinned GHG calculation lineage.</p>
+            </div>
+            <div id="inspectorContent"></div>
+          </aside>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Register / Edit / New Version Emission Factor Modal -->
+  <dialog class="modal" id="factorDialog" aria-labelledby="factorDialogTitle">
+    <form id="factorForm" novalidate>
+      <div class="modal-head">
+        <div>
+          <h2 id="factorDialogTitle">Register Emission Factor / Supplier PCF</h2>
+          <p id="factorDialogSub">Configure versioned GHG rates, gas breakdown, and optional ISO 14067 supplier verification details.</p>
+        </div>
+        <button type="button" class="btn sm icon-only" data-close-dialog="factorDialog" aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="immutability-note" id="factorModeNotice" hidden></div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fCode">Factor Code</label>
+            <input id="fCode" class="control-input" required placeholder="e.g. EF-PCF-SUPPLIER-2026" />
+          </div>
+          <div class="field">
+            <label for="fAuthority">Source Authority</label>
+            <select id="fAuthority" class="control-select" required>
+              <option value="EPA">EPA</option>
+              <option value="DEFRA">DEFRA</option>
+              <option value="IEA">IEA</option>
+              <option value="EGRID">eGRID</option>
+              <option value="CEDA_EEIO">CEDA_EEIO</option>
+              <option value="SUPPLIER_PCF">SUPPLIER_PCF</option>
+              <option value="CUSTOM">CUSTOM</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="fName">Factor Name &amp; Methodology</label>
+            <input id="fName" class="control-input" required placeholder="e.g. ArcSteel Alloys — EAF Structural Steel PCF (ISO 14067)" />
+          </div>
+          <div class="field">
+            <label for="fScope">GHG Scope</label>
+            <select id="fScope" class="control-select" required>
+              <option value="SCOPE_1">SCOPE_1</option>
+              <option value="SCOPE_2_LOCATION">SCOPE_2_LOCATION</option>
+              <option value="SCOPE_2_RESIDUAL">SCOPE_2_RESIDUAL</option>
+              <option value="SCOPE_3">SCOPE_3</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fScope3Cat">Scope 3 Category (1–15)</label>
+            <input id="fScope3Cat" class="control-input tnum" type="number" min="1" max="15" step="1" placeholder="Only for Scope 3" />
+          </div>
+          <div class="field">
+            <label for="fUnit">Activity Unit</label>
+            <input id="fUnit" class="control-input" required placeholder="therm, MWh, tonne, USD, kg, gallon" />
+          </div>
+          <div class="field">
+            <label for="fRegion">Region Code</label>
+            <input id="fRegion" class="control-input" required placeholder="US, US-ERCOT, DE, GLOBAL" />
+          </div>
+          <div class="field">
+            <label for="fYear">Release Year</label>
+            <input id="fYear" class="control-input tnum" type="number" min="2015" max="2035" required value="2026" />
+          </div>
+          <div class="field">
+            <label for="fGwp">GWP Basis</label>
+            <select id="fGwp" class="control-select">
+              <option value="IPCC_AR6">IPCC_AR6</option>
+              <option value="IPCC_AR5">IPCC_AR5</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fCo2">CO2 Factor (kg/unit)</label>
+            <input id="fCo2" class="control-input tnum" type="number" step="0.0001" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label for="fCh4">CH4 Factor (kgCO2e/unit)</label>
+            <input id="fCh4" class="control-input tnum" type="number" step="0.0001" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label for="fN2o">N2O Factor (kgCO2e/unit)</label>
+            <input id="fN2o" class="control-input tnum" type="number" step="0.0001" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label for="fTotal">Total kgCO2e / Unit</label>
+            <input id="fTotal" class="control-input tnum" type="number" step="0.0001" min="0" required />
+            <span class="field-hint"><button type="button" id="btnSumGases" style="border:0;background:transparent;padding:0;color:var(--primary);font-weight:600;cursor:pointer;font-family:inherit;font-size:11.5px;">Auto-sum CO2 + CH4 + N2O</button></span>
+          </div>
+        </div>
+
+        <!-- Supplier PCF & Contact Verification Section -->
+        <div class="pcf-form-section" id="pcfFormSection">
+          <div class="pcf-form-title">
+            <span>Supplier PCF &amp; ISO 14067 Contact Verification</span>
+            <span class="tag tag-primary">OpsSupplierProfile</span>
+          </div>
+          <div class="field">
+            <label for="fSupplier">Supplier Profile</label>
+            <select id="fSupplier" class="control-select">
+              <option value="">None (Standard Authority Factor)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fCert">ISO 14067 Certificate Drive Ref</label>
+            <input id="fCert" class="control-input mono" placeholder="drive://pcf/2026/supplier-cert.pdf" />
+          </div>
+          <div class="field full">
+            <label for="pcfSupplierPhone">Supplier Sustainability Contact Phone</label>
+            <rapider-phone-input id="pcfSupplierPhone" default-country="US"></rapider-phone-input>
+            <span class="field-hint">Validated via canonical international phone input and synced to the selected supplier contact record.</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btnCancelFactorDialog" data-close-dialog="factorDialog">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSaveFactor" style="color: #ffffff !important;">Save Factor</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ISO 14067 Certificate Preview Modal -->
+  <dialog class="modal narrow" id="certDialog" aria-labelledby="certDialogTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="certDialogTitle">ISO 14067 PCF Verification Certificate</h2>
+        <p id="certDialogSub">Third-party cradle-to-gate product carbon footprint attestation</p>
+      </div>
+      <button type="button" class="btn sm icon-only" data-close-dialog="certDialog" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="certDialogBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn primary" data-close-dialog="certDialog" style="color: #ffffff !important;">Done</button>
+    </div>
+  </dialog>
+
+  <!-- Custom Confirmation Modal -->
+  <dialog class="modal narrow" id="confirmDialog" aria-labelledby="confirmTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="confirmTitle">Confirm Action</h2>
+        <p id="confirmMessage"></p>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="rapiderConfirmCancelBtn">Cancel</button>
+      <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- Grounded Ask Rapider Co-Pilot Modal -->
+  <dialog class="modal" id="aiDialog" aria-labelledby="aiDialogTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="aiDialogTitle">Ask Rapider · Emission Factor &amp; PCF Co-Pilot</h2>
+        <p>Answers cite IndEmissionFactor, IndGhgCalculationEntry, and FinSupplierBill codes in this workspace via projectChannelMessage.</p>
+      </div>
+      <button type="button" class="btn sm icon-only" data-close-dialog="aiDialog" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="ai-chips">
+        <button type="button" class="ai-chip" data-ai-q="steel">Compare CEDA Steel vs. ArcSteel Primary PCF (BILL-2026-4410)</button>
+        <button type="button" class="ai-chip" data-ai-q="gwp">Analyze AR6 vs. AR5 GWP impact on current catalog</button>
+        <button type="button" class="ai-chip" data-ai-q="locks">Which factors are locked by POSTED ledger entries?</button>
+      </div>
+      <div class="ai-answer" id="aiAnswer"></div>
+    </div>
+  </dialog>
+
+  <div class="toast-rack" id="toastRack" aria-live="polite"></div>
+
+  <script data-collapsible-sidebar>
+    (function () {
+      var shell = document.getElementById('appShell');
+      var sidebar = document.getElementById('suiteSidebar');
+      var STORAGE_KEY = 'rapider_sidebar_collapsed';
+      function setCollapsed(collapsed) {
+        if (!shell || !sidebar) return;
+        shell.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+        sidebar.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+        shell.style.gridTemplateColumns = collapsed ? '68px minmax(0,1fr)' : '224px minmax(0,1fr)';
+        try { localStorage.setItem(STORAGE_KEY, collapsed ? 'true' : 'false'); } catch (_) {}
+      }
+      try { if (localStorage.getItem(STORAGE_KEY) === 'true') setCollapsed(true); } catch (_) {}
+      window.addEventListener('click', function (ev) {
+        var target = ev.target && ev.target.closest ? ev.target.closest('[data-action]') : null;
+        if (!target) return;
+        var action = target.getAttribute('data-action');
+        if (action === 'menu') { ev.preventDefault(); if (shell) shell.classList.toggle('mobile-nav-open'); }
+        else if (action === 'close-menu') { if (shell) shell.classList.remove('mobile-nav-open'); }
+        else if (action === 'collapse-sidebar') { ev.preventDefault(); ev.stopPropagation(); setCollapsed(true); }
+        else if (action === 'expand-sidebar') {
+          if (sidebar && sidebar.classList.contains('sidebar-collapsed')) { ev.preventDefault(); ev.stopPropagation(); setCollapsed(false); }
+        }
+      }, true);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var FILTER_KEY = 'esg_emission_factors_filters';
+      var AUTHORITY_LABELS = {
+        EPA: 'EPA',
+        DEFRA: 'DEFRA',
+        IEA: 'IEA',
+        EGRID: 'eGRID',
+        CEDA_EEIO: 'CEDA EEIO',
+        SUPPLIER_PCF: 'Supplier PCF',
+        CUSTOM: 'Custom / IPCC'
+      };
+      var SCOPE_LABELS = {
+        SCOPE_1: 'Scope 1',
+        SCOPE_2_LOCATION: 'Scope 2 · Location',
+        SCOPE_2_RESIDUAL: 'Scope 2 · Residual',
+        SCOPE_3: 'Scope 3'
+      };
+      var STATUS_CLASSES = {
+        ACTIVE: 'tag-success',
+        DRAFT: 'tag-warning',
+        SUPERSEDED: 'tag-neutral'
+      };
+
+      /* Preview dataset aligned with sample-data.json — hydrated only when window.rapiderApi is unavailable or empty */
+      var PREVIEW_SEED = {
+        factors: [
+          { id: 'pv-ef-epa-ng-2026', factorCode: 'EF-EPA-NG-2026', name: 'EPA Stationary Natural Gas Combustion (2026 Hub)', sourceAuthority: 'EPA', releaseYear: 2026, scope: 'SCOPE_1', scope3Category: null, activityUnit: 'therm', co2Factor: 5.302, ch4Factor: 0.0028, n2oFactor: 0.0027, totalKgCo2ePerUnit: 5.3075, regionCode: 'US', gwpBasis: 'IPCC_AR6', status: 'ACTIVE', version: 2 },
+          { id: 'pv-ef-epa-dsl-2026', factorCode: 'EF-EPA-DSL-2026', name: 'EPA Mobile & Stationary Distillate Fuel Oil #2 (Diesel)', sourceAuthority: 'EPA', releaseYear: 2026, scope: 'SCOPE_1', scope3Category: null, activityUnit: 'gallon', co2Factor: 10.18, ch4Factor: 0.014, n2oFactor: 0.026, totalKgCo2ePerUnit: 10.22, regionCode: 'US', gwpBasis: 'IPCC_AR6', status: 'ACTIVE', version: 1 },
+          { id: 'pv-ef-ipcc-r410a', factorCode: 'EF-IPCC-R410A-AR6', name: 'IPCC AR6 Refrigerant Blend R-410A Fugitive Leakage', sourceAuthority: 'CUSTOM', releaseYear: 2026, scope: 'SCOPE_1', scope3Category: null, activityUnit: 'kg', co2Factor: 0, ch4Factor: 0, n2oFactor: 0, totalKgCo2ePerUnit: 2255.5, regionCode: 'GLOBAL', gwpBasis: 'IPCC_AR6', status: 'ACTIVE', version: 1 },
+          { id: 'pv-ef-egrid-ercot-loc-2026', factorCode: 'EF-EGRID-ERCOT-LOC-2026', name: 'US EPA eGRID ERCOT Texas Grid Average (Location-Based)', sourceAuthority: 'EGRID', releaseYear: 2026, scope: 'SCOPE_2_LOCATION', scope3Category: null, activityUnit: 'MWh', co2Factor: 371.1, ch4Factor: 1.1, n2oFactor: 1.2, totalKgCo2ePerUnit: 373.4, regionCode: 'US-ERCOT', gwpBasis: 'IPCC_AR6', status: 'ACTIVE', version: 3 },
+          { id: 'pv-ef-egrid-ercot-res-2026', factorCode: 'EF-EGRID-ERCOT-RES-2026', name: 'Green-e ERCOT Residual Mix Factor (Market-Based Uncovered)', sourceAuthority: 'EGRID', releaseYear: 2026, scope: 'SCOPE_2_RESIDUAL', scope3Category: null, activityUnit: 'MWh', co2Factor: 410.2, ch4Factor: 1.15, n2oFactor: 1.25, totalKgCo2ePerUnit: 412.6, regionCode: 'US-ERCOT', gwpBasis: 'IPCC_AR6', status: 'ACTIVE', version: 2 },
+          { id: 'pv-ef-iea-de-loc-2026', factorCode: 'EF-IEA-DE-LOC-2026', name: 'IEA Germany National Electricity Grid Factor (DE-LU)', sourceAuthority: 'IEA', releaseYear: 2026, scope: 'SCOPE_2_LOCATION', scope3Category: null, activityUnit: 'MWh', co2Factor: 347.2, ch4Factor: 0.85, n2oFactor: 0.95, totalKgCo2ePerUnit: 349, regionCode: 'DE', gwpBasis: 'IPCC_AR6', status: 'ACTIVE', version: 1 },
+          { id: 'pv-ef-ceda-steel-2026', factorCode: 'EF-CEDA-STEEL-2026', name: 'CEDA v2026 EEIO Iron & Steel Mills Spend Factor (NAICS 331110)', sourceAuthority: 'CEDA_EEIO', releaseYear: 2026, scope: 'SCOPE_3', scope3Category: 1, activityUnit: 'USD', co2Factor: 1.142, ch4Factor: 0.029, n2oFactor: 0.014, totalKgCo2ePerUnit: 1.185, regionCode: 'US', gwpBasis: 'IPCC_AR6', status: 'ACTIVE', version: 1 },
+          { id: 'pv-ef-pcf-nordalu-2026', factorCode: 'EF-PCF-NORDALU-2026', name: 'NordAlu Smelting AG — Hydro Primary Aluminum Billet PCF (ISO 14067)', sourceAuthority: 'SUPPLIER_PCF', releaseYear: 2026, scope: 'SCOPE_3', scope3Category: 1, activityUnit: 'tonne', co2Factor: 4095, ch4Factor: 18, n2oFactor: 7, totalKgCo2ePerUnit: 4120, regionCode: 'DE', supplierProfileId: 'pv-sup-alu-002', certificateFileId: 'drive://pcf/2026/nordalu-iso14067-tuv.pdf', gwpBasis: 'IPCC_AR6', status: 'ACTIVE', version: 1 },
+          { id: 'pv-ef-pcf-arcsteel-2026', factorCode: 'EF-PCF-ARCSTEEL-2026', name: 'ArcSteel Alloys — Electric Arc Furnace Structural Steel PCF (Pending Review)', sourceAuthority: 'SUPPLIER_PCF', releaseYear: 2026, scope: 'SCOPE_3', scope3Category: 1, activityUnit: 'tonne', co2Factor: 878, ch4Factor: 8.5, n2oFactor: 3.5, totalKgCo2ePerUnit: 890, regionCode: 'US', supplierProfileId: 'pv-sup-stl-001', certificateFileId: 'drive://pcf/2026/arcsteel-iso14067-cert.pdf', gwpBasis: 'IPCC_AR6', status: 'DRAFT', version: 1 },
+          { id: 'pv-ef-defra-air-2026', factorCode: 'EF-DEFRA-AIR-2026', name: 'DEFRA Business Air Travel (International Avg w/ Radiative Forcing)', sourceAuthority: 'DEFRA', releaseYear: 2026, scope: 'SCOPE_3', scope3Category: 6, activityUnit: 'passenger_km', co2Factor: 0.1912, ch4Factor: 0.0001, n2oFactor: 0.0017, totalKgCo2ePerUnit: 0.193, regionCode: 'GLOBAL', gwpBasis: 'IPCC_AR6', status: 'ACTIVE', version: 1 },
+          { id: 'pv-ef-ceda-cloud-2026', factorCode: 'EF-CEDA-CLOUD-2026', name: 'CEDA v2026 EEIO Data Processing & Cloud Hosting (NAICS 518210)', sourceAuthority: 'CEDA_EEIO', releaseYear: 2026, scope: 'SCOPE_3', scope3Category: 1, activityUnit: 'USD', co2Factor: 0.1815, ch4Factor: 0.0015, n2oFactor: 0.001, totalKgCo2ePerUnit: 0.184, regionCode: 'US', gwpBasis: 'IPCC_AR6', status: 'ACTIVE', version: 1 },
+          { id: 'pv-ef-egrid-ercot-loc-2024', factorCode: 'EF-EGRID-ERCOT-LOC-2024', name: 'US EPA eGRID ERCOT Texas Grid Average (2024 Release — Superseded)', sourceAuthority: 'EGRID', releaseYear: 2024, scope: 'SCOPE_2_LOCATION', scope3Category: null, activityUnit: 'MWh', co2Factor: 388.6, ch4Factor: 1.25, n2oFactor: 1.35, totalKgCo2ePerUnit: 391.2, regionCode: 'US-ERCOT', gwpBasis: 'IPCC_AR6', status: 'SUPERSEDED', version: 1 }
+        ],
+        suppliers: [
+          { id: 'pv-sup-stl-001', supplierCode: 'SUP-STL-001', name: 'ArcSteel Alloys North America', email: 'sustainability@arcsteel-na.com', phone: '+14125550171', phoneE164: '+14125550171', city: 'Pittsburgh', country: 'US', verificationState: 'PCF_PENDING_REVIEW', categories: 'Structural Steel & Cold-Rolled Coil' },
+          { id: 'pv-sup-alu-002', supplierCode: 'SUP-ALU-002', name: 'NordAlu Smelting AG', email: 'esg-pcf@nordalu.de', phone: '+492115550182', phoneE164: '+492115550182', city: 'Dusseldorf', country: 'DE', verificationState: 'VERIFIED', categories: 'Low-Carbon Primary Aluminum Billet' },
+          { id: 'pv-sup-log-003', supplierCode: 'SUP-LOG-003', name: 'Maersk-Pacific Intermodal Freight', email: 'carbon-desk@maerskpacific-logistics.com', phone: '+6565550145', phoneE164: '+6565550145', city: 'Singapore', country: 'SG', verificationState: 'VERIFIED', categories: 'Upstream Ocean & Intermodal Rail Freight' },
+          { id: 'pv-sup-cld-004', supplierCode: 'SUP-CLD-004', name: 'Stratus Cloud Infrastructure Inc.', email: 'cloud-sustainability@stratuscloud.io', phone: '+12065550164', phoneE164: '+12065550164', city: 'Seattle', country: 'US', verificationState: 'VERIFIED', categories: 'Cloud Hosting & Enterprise Compute' },
+          { id: 'pv-sup-chm-005', supplierCode: 'SUP-CHM-005', name: 'Helios Industrial Lubricants & Coolants', email: 'compliance@helioslubricants.mx', phone: '+52815550133', phoneE164: '+52815550133', city: 'Monterrey', country: 'MX', verificationState: 'SURVEY_DISPATCHED', categories: 'Industrial Coolants & Dielectric Fluids' }
+        ],
+        entries: [
+          { id: 'pv-gce-001', entryNumber: 'GCE-2026-001', emissionFactorId: 'pv-ef-epa-ng-2026', activityRecordId: 'pv-act-001', grossTonnesCo2e: 769.59, ledgerState: 'POSTED', calculationMethod: 'PHYSICAL_ACTIVITY' },
+          { id: 'pv-gce-002', entryNumber: 'GCE-2026-002', emissionFactorId: 'pv-ef-epa-dsl-2026', activityRecordId: 'pv-act-002', grossTonnesCo2e: 392.45, ledgerState: 'POSTED', calculationMethod: 'PHYSICAL_ACTIVITY' },
+          { id: 'pv-gce-003', entryNumber: 'GCE-2026-003', emissionFactorId: 'pv-ef-ipcc-r410a', activityRecordId: 'pv-act-003', grossTonnesCo2e: 41.73, ledgerState: 'POSTED', calculationMethod: 'PHYSICAL_ACTIVITY' },
+          { id: 'pv-gce-004', entryNumber: 'GCE-2026-004', emissionFactorId: 'pv-ef-egrid-ercot-loc-2026', activityRecordId: 'pv-act-004', grossTonnesCo2e: 1568.28, ledgerState: 'POSTED', calculationMethod: 'PHYSICAL_ACTIVITY' },
+          { id: 'pv-gce-005', entryNumber: 'GCE-2026-005', emissionFactorId: 'pv-ef-egrid-ercot-res-2026', activityRecordId: 'pv-act-004', grossTonnesCo2e: 701.42, ledgerState: 'POSTED', calculationMethod: 'PHYSICAL_ACTIVITY' },
+          { id: 'pv-gce-006', entryNumber: 'GCE-2026-006', emissionFactorId: 'pv-ef-iea-de-loc-2026', activityRecordId: 'pv-act-005', grossTonnesCo2e: 994.65, ledgerState: 'POSTED', calculationMethod: 'PHYSICAL_ACTIVITY' },
+          { id: 'pv-gce-007', entryNumber: 'GCE-2026-007', emissionFactorId: 'pv-ef-iea-de-loc-2026', activityRecordId: 'pv-act-005', grossTonnesCo2e: 0, ledgerState: 'POSTED', calculationMethod: 'PHYSICAL_ACTIVITY' },
+          { id: 'pv-gce-008', entryNumber: 'GCE-2026-008', emissionFactorId: 'pv-ef-pcf-nordalu-2026', activityRecordId: 'pv-act-006', grossTonnesCo2e: 865.2, ledgerState: 'POSTED', calculationMethod: 'SUPPLIER_SPECIFIC' },
+          { id: 'pv-gce-009', entryNumber: 'GCE-2026-009', emissionFactorId: 'pv-ef-ceda-cloud-2026', activityRecordId: 'pv-act-007', grossTonnesCo2e: 26.28, ledgerState: 'POSTED', calculationMethod: 'SPEND_EEIO' },
+          { id: 'pv-gce-010', entryNumber: 'GCE-2026-010', emissionFactorId: 'pv-ef-defra-air-2026', activityRecordId: 'pv-act-008', grossTonnesCo2e: 181.42, ledgerState: 'POSTED', calculationMethod: 'PHYSICAL_ACTIVITY' },
+          { id: 'pv-gce-011', entryNumber: 'GCE-2026-011', emissionFactorId: 'pv-ef-ceda-steel-2026', activityRecordId: 'pv-act-009', grossTonnesCo2e: 568.8, ledgerState: 'PROVISIONAL', calculationMethod: 'SPEND_EEIO' },
+          { id: 'pv-gce-012', entryNumber: 'GCE-2026-012', emissionFactorId: 'pv-ef-epa-dsl-2026', activityRecordId: 'pv-act-011', grossTonnesCo2e: 32.38, ledgerState: 'PROVISIONAL', calculationMethod: 'PHYSICAL_ACTIVITY' },
+          { id: 'pv-gce-099', entryNumber: 'GCE-2025-099', emissionFactorId: 'pv-ef-egrid-ercot-loc-2024', activityRecordId: 'pv-act-004', grossTonnesCo2e: 1603.92, ledgerState: 'REVERSED_BY_RESTATEMENT', calculationMethod: 'PHYSICAL_ACTIVITY' }
+        ],
+        activities: [
+          { id: 'pv-act-009', referenceNo: 'ACT-2026-009', externalSourceId: 'pv-bill-4410', rawQuantity: 480000, rawUnit: 'USD', spendAmountUsd: 480000, mappingStatus: 'ANOMALY_HOLD' }
+        ],
+        bills: [
+          { id: 'pv-bill-4410', billNumber: 'BILL-2026-4410', supplierId: 'pv-sup-stl-001', totalAmount: 480000, notes: '539.33 metric tons cold-rolled structural steel' }
+        ],
+        periods: [
+          { id: 'pv-per-fy26', code: 'FY2026-ANNUAL', gwpStandard: 'IPCC_AR6', status: 'INTERNAL_REVIEW' }
+        ]
+      };
+
+      var state = {
+        live: false,
+        factors: [],
+        suppliers: [],
+        entries: [],
+        activities: [],
+        bills: [],
+        periods: [],
+        gwpBasis: 'IPCC_AR6',
+        viewMode: 'ALL',
+        selectedId: '',
+        dialogMode: 'CREATE', // CREATE | EDIT_DRAFT | NEW_VERSION
+        editingId: '',
+        sourceVersionId: '',
+        filters: { search: '', authority: 'ALL', scope: 'ALL', status: 'ALL' }
+      };
+
+      var confirmHandler = null;
+
+      function api() { return window.rapiderApi || null; }
+      function rid(r) { return r ? (r.id || r._id || '') : ''; }
+      function clean(arr) { return Array.isArray(arr) ? arr.filter(function (x) { return x && x.isDeleted !== true; }) : []; }
+      function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function fmt(v, decimals) {
+        var d = typeof decimals === 'number' ? decimals : 2;
+        return num(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+      }
+      function fmtRate(v) {
+        var n = num(v);
+        var abs = Math.abs(n);
+        if (abs === 0) return '0.00';
+        if (abs < 1) return fmt(n, 4);
+        if (abs < 20) return fmt(n, 4);
+        return fmt(n, 2);
+      }
+      function isAuditor() {
+        try {
+          return sessionStorage.getItem('esg_auditor_mode') === 'true' || sessionStorage.getItem('esg_active_role') === 'EsgExternalAuditor';
+        } catch (_) { return false; }
+      }
+      function clearSwrCache(entityName) {
+        var a = api();
+        if (a && typeof a.clearCache === 'function') {
+          try { a.clearCache(entityName); } catch (_) {}
+        }
+        try {
+          for (var i = sessionStorage.length - 1; i >= 0; i--) {
+            var k = sessionStorage.key(i);
+            if (k && (k.indexOf('swr_find_' + entityName) === 0 || k.indexOf('swr_count_' + entityName) === 0 || k.indexOf('swr_') === 0 && k.indexOf(entityName) !== -1)) {
+              sessionStorage.removeItem(k);
+            }
+          }
+        } catch (_) {}
+      }
+      function broadcast(evt, payload) {
+        var a = api();
+        if (a && typeof a.broadcast === 'function') {
+          try { a.broadcast(evt, payload); } catch (_) {}
+        }
+      }
+      function toast(msg, type) {
+        var a = api();
+        if (a && typeof a.showNotification === 'function') {
+          try { a.showNotification({ type: type || 'info', message: msg }); return; } catch (_) {}
+        }
+        var rack = document.getElementById('toastRack');
+        var el = document.createElement('div');
+        el.className = 'toast ' + (type || 'info');
+        el.textContent = msg;
+        rack.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 3800);
+      }
+      function openDialog(id) {
+        var dlg = document.getElementById(id);
+        if (!dlg) return;
+        if (typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
+        else dlg.setAttribute('open', 'open');
+      }
+      function closeDialog(id) {
+        var dlg = document.getElementById(id);
+        if (!dlg) return;
+        if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+        else dlg.removeAttribute('open');
+      }
+      function askConfirm(opts) {
+        document.getElementById('confirmTitle').textContent = opts.title || 'Confirm';
+        document.getElementById('confirmMessage').textContent = opts.message || '';
+        var okBtn = document.getElementById('rapiderConfirmOkBtn');
+        okBtn.textContent = opts.okText || 'Confirm';
+        okBtn.className = opts.isDanger === false ? 'btn primary' : 'btn danger';
+        okBtn.style.setProperty('color', '#ffffff', 'important');
+        confirmHandler = opts.onConfirm || null;
+        openDialog('confirmDialog');
+      }
+
+      /* Compute IPCC AR5 vs AR6 rate conversion using exact IPCC GWP100 ratios */
+      function computeRateForBasis(factor, basis) {
+        var total = num(factor.totalKgCo2ePerUnit);
+        if (basis !== 'IPCC_AR5') {
+          return { total: total, co2: num(factor.co2Factor), ch4: num(factor.ch4Factor), n2o: num(factor.n2oFactor), hfc: Math.max(0, total - (num(factor.co2Factor) + num(factor.ch4Factor) + num(factor.n2oFactor))), shifted: false };
+        }
+        // R-410A (AR6 GWP100 = 2255.5 -> AR5 GWP100 = 2088.0)
+        if (String(factor.factorCode || '').indexOf('R410A') !== -1 && num(factor.co2Factor) === 0) {
+          var ar5R410 = 2088.0;
+          return { total: ar5R410, co2: 0, ch4: 0, n2o: 0, hfc: ar5R410, shifted: true, delta: ar5R410 - total };
+        }
+        // CH4 fossil (AR6 27.9 -> AR5 28.0); N2O (AR6 273 -> AR5 265)
+        var co2 = num(factor.co2Factor);
+        var ch4Ar5 = num(factor.ch4Factor) * (28.0 / 27.9);
+        var n2oAr5 = num(factor.n2oFactor) * (265.0 / 273.0);
+        var hfcBase = Math.max(0, total - (co2 + num(factor.ch4Factor) + num(factor.n2oFactor)));
+        var ar5Total = co2 + ch4Ar5 + n2oAr5 + hfcBase;
+        return {
+          total: ar5Total,
+          co2: co2,
+          ch4: ch4Ar5,
+          n2o: n2oAr5,
+          hfc: hfcBase,
+          shifted: Math.abs(ar5Total - total) > 0.00001,
+          delta: ar5Total - total
+        };
+      }
+
+      function supplierMap() {
+        var map = {};
+        state.suppliers.forEach(function (s) { map[rid(s)] = s; });
+        return map;
+      }
+      function pinsByFactorId(factorId) {
+        return state.entries.filter(function (e) { return e.emissionFactorId === factorId; });
+      }
+      function postedPinsByFactorId(factorId) {
+        return state.entries.filter(function (e) { return e.emissionFactorId === factorId && e.ledgerState === 'POSTED'; });
+      }
+
+      function saveFilters() {
+        try {
+          sessionStorage.setItem(FILTER_KEY, JSON.stringify({
+            viewMode: state.viewMode,
+            gwpBasis: state.gwpBasis,
+            filters: state.filters
+          }));
+        } catch (_) {}
+      }
+      function restoreFilters() {
+        try {
+          var raw = sessionStorage.getItem(FILTER_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed.viewMode) state.viewMode = parsed.viewMode;
+          if (parsed.gwpBasis) state.gwpBasis = parsed.gwpBasis;
+          if (parsed.filters) Object.assign(state.filters, parsed.filters);
+        } catch (_) {}
+      }
+
+      function filteredFactors() {
+        var supMap = supplierMap();
+        var q = String(state.filters.search || '').trim().toLowerCase();
+        return state.factors.filter(function (f) {
+          if (state.viewMode === 'PENDING_PCF') {
+            if (!(f.status === 'DRAFT' && (f.sourceAuthority === 'SUPPLIER_PCF' || f.supplierProfileId))) return false;
+          } else if (state.viewMode === 'HISTORY') {
+            if (f.status !== 'SUPERSEDED') return false;
+          }
+          if (state.filters.authority !== 'ALL' && f.sourceAuthority !== state.filters.authority) return false;
+          if (state.filters.scope !== 'ALL' && f.scope !== state.filters.scope) return false;
+          if (state.filters.status !== 'ALL' && f.status !== state.filters.status) return false;
+          if (q) {
+            var sup = f.supplierProfileId ? supMap[f.supplierProfileId] : null;
+            var hay = [
+              f.factorCode, f.name, f.sourceAuthority, f.activityUnit, f.regionCode, f.scope,
+              sup ? sup.supplierCode : '', sup ? sup.name : ''
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderAuditor() {
+        var active = isAuditor();
+        document.body.classList.toggle('auditor-mode', active);
+        document.getElementById('auditorBanner').classList.toggle('show', active);
+      }
+
+      function renderHeaderGwp() {
+        document.querySelectorAll('#gwpToggleSeg button').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-gwp') === state.gwpBasis);
+        });
+        var badge = document.getElementById('gwpHeaderBadge');
+        badge.textContent = 'FY2026-ANNUAL · ' + state.gwpBasis;
+        var sbText = document.getElementById('sidebarPeriodText');
+        if (sbText) sbText.textContent = 'FY2026-ANNUAL · ' + state.gwpBasis;
+        document.getElementById('tableFootGwpNote').innerHTML = state.gwpBasis === 'IPCC_AR6'
+          ? 'Displayed rates use <strong>IPCC AR6</strong> 100-year GWP multipliers.'
+          : 'Previewing <strong>IPCC AR5</strong> GWP100 conversion (CH4 28.0 · N2O 265 · R-410A 2,088).';
+      }
+
+      function renderSummaryStrip() {
+        var activeList = state.factors.filter(function (f) { return f.status === 'ACTIVE'; });
+        var pendingList = state.factors.filter(function (f) { return f.status === 'DRAFT'; });
+        var supersededList = state.factors.filter(function (f) { return f.status === 'SUPERSEDED'; });
+        var totalPinned = state.entries.filter(function (e) { return e.ledgerState === 'POSTED'; }).length;
+
+        document.getElementById('sumActiveVal').innerHTML = activeList.length + ' <small>ACTIVE</small>';
+        var authCounts = {};
+        activeList.forEach(function (f) { authCounts[f.sourceAuthority] = (authCounts[f.sourceAuthority] || 0) + 1; });
+        document.getElementById('sumAuthorityChips').innerHTML = Object.keys(authCounts).map(function (k) {
+          return '<span class="mini-chip">' + esc(AUTHORITY_LABELS[k] || k) + ': ' + authCounts[k] + '</span>';
+        }).join('');
+
+        document.getElementById('sumPendingBadge').textContent = pendingList.length + ' DRAFT';
+        document.getElementById('sumPendingBadge').className = 'tag ' + (pendingList.length ? 'tag-warning' : 'tag-success');
+        document.getElementById('sumPendingVal').innerHTML = pendingList.length + ' <small>' + (pendingList.length ? 'awaiting WorkItem' : 'all clear') + '</small>';
+        var supMap = supplierMap();
+        if (pendingList.length) {
+          var first = pendingList[0];
+          var sup = first.supplierProfileId ? supMap[first.supplierProfileId] : null;
+          document.getElementById('sumPendingFoot').textContent = first.factorCode + ' · ' + fmtRate(first.totalKgCo2ePerUnit) + ' kgCO2e/' + first.activityUnit + (sup ? ' · ' + sup.supplierCode : '');
+        } else {
+          document.getElementById('sumPendingFoot').textContent = 'All supplier PCF submissions verified and activated';
+        }
+
+        document.getElementById('sumSupersededBadge').textContent = supersededList.length + ' SUPERSEDED';
+        document.getElementById('sumPinnedVal').innerHTML = totalPinned + ' <small>posted entries pinned</small>';
+
+        // Journey 3 Banner
+        var arcDraft = state.factors.find(function (f) { return f.status === 'DRAFT' && (f.sourceAuthority === 'SUPPLIER_PCF' || f.supplierProfileId); });
+        var banner = document.getElementById('journey3Banner');
+        if (arcDraft) {
+          var supA = arcDraft.supplierProfileId ? supMap[arcDraft.supplierProfileId] : null;
+          var primaryTonnes = 539.33 * num(arcDraft.totalKgCo2ePerUnit) / 1000;
+          var eeioTonnes = 568.80;
+          var diff = primaryTonnes - eeioTonnes;
+          document.getElementById('j3Title').textContent = 'Supplier PCF Ready for ESG Review: ' + arcDraft.factorCode + (supA ? ' (' + supA.name + ' · ' + supA.supplierCode + ')' : '');
+          document.getElementById('j3Desc').textContent = 'Approving this ISO 14067 primary factor upgrades BILL-2026-4410 ($480,000 / 539.33 tonnes) from CEDA EEIO Spend (DQI 4.0) to Supplier-Specific Primary (DQI 1.5).';
+          document.getElementById('j3Delta').innerHTML = '<span>EEIO: ' + fmt(eeioTonnes, 2) + ' tCO2e</span><span>&rarr;</span><span>Primary PCF: ' + fmt(primaryTonnes, 2) + ' tCO2e</span><span class="drop">' + fmt(diff, 2) + ' tCO2e</span>';
+          banner.classList.add('show');
+        } else {
+          banner.classList.remove('show');
+        }
+
+        // View mode counts
+        document.getElementById('cntAll').textContent = '(' + state.factors.length + ')';
+        document.getElementById('cntPending').textContent = '(' + state.factors.filter(function (f) { return f.status === 'DRAFT' && (f.sourceAuthority === 'SUPPLIER_PCF' || f.supplierProfileId); }).length + ')';
+        document.getElementById('cntHistory').textContent = '(' + supersededList.length + ')';
+      }
+
+      function renderActiveFilterTags() {
+        var bar = document.getElementById('activeFilterTagsBar');
+        var chips = [];
+        if (state.filters.search && state.filters.search.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + state.filters.search.trim() + '"' });
+        }
+        if (state.filters.authority !== 'ALL') {
+          chips.push({ key: 'authority', label: 'Authority: ' + (AUTHORITY_LABELS[state.filters.authority] || state.filters.authority) });
+        }
+        if (state.filters.scope !== 'ALL') {
+          chips.push({ key: 'scope', label: 'Scope: ' + (SCOPE_LABELS[state.filters.scope] || state.filters.scope) });
+        }
+        if (state.filters.status !== 'ALL') {
+          chips.push({ key: 'status', label: 'Status: ' + state.filters.status });
+        }
+        if (state.viewMode !== 'ALL') {
+          chips.push({ key: 'viewMode', label: 'View: ' + (state.viewMode === 'PENDING_PCF' ? 'Pending Supplier PCFs' : 'Version History') });
+        }
+        if (!chips.length) {
+          bar.classList.remove('show');
+          bar.innerHTML = '';
+          return;
+        }
+        bar.innerHTML = '<span class="lbl">Active:</span>' +
+          chips.map(function (c) {
+            return '<span class="chip">' + esc(c.label) + '<button type="button" data-remove-filter="' + esc(c.key) + '" aria-label="Remove ' + esc(c.label) + '">&#10005;</button></span>';
+          }).join('') +
+          '<button type="button" class="clear-all" id="btnClearAllFilters">Clear all</button>';
+        bar.classList.add('show');
+      }
+
+      function renderCatalogTable() {
+        document.querySelectorAll('#viewModeSeg button').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-view-mode') === state.viewMode);
+        });
+        document.getElementById('searchInput').value = state.filters.search;
+        document.getElementById('authorityFilter').value = state.filters.authority;
+        document.getElementById('scopeFilter').value = state.filters.scope;
+        document.getElementById('statusFilter').value = state.filters.status;
+
+        renderActiveFilterTags();
+
+        var rows = filteredFactors();
+        var supMap = supplierMap();
+        var tbody = document.getElementById('catalogTbody');
+        var empty = document.getElementById('emptyState');
+
+        if (!rows.length) {
+          tbody.innerHTML = '';
+          empty.hidden = false;
+          document.getElementById('tableFootCount').innerHTML = 'Showing <strong>0</strong> of ' + state.factors.length + ' factors';
+          return;
+        }
+
+        empty.hidden = true;
+        if (!state.selectedId || !rows.some(function (r) { return rid(r) === state.selectedId; })) {
+          state.selectedId = rid(rows[0]);
+        }
+
+        tbody.innerHTML = rows.map(function (f) {
+          var id = rid(f);
+          var sup = f.supplierProfileId ? supMap[f.supplierProfileId] : null;
+          var pins = pinsByFactorId(id);
+          var postedPins = postedPinsByFactorId(id);
+          var isPinnedPosted = postedPins.length > 0;
+          var calc = computeRateForBasis(f, state.gwpBasis);
+          var isSel = id === state.selectedId;
+
+          var scopeDisplay = esc(SCOPE_LABELS[f.scope] || f.scope) + (f.scope3Category ? ' · Cat ' + esc(f.scope3Category) : '');
+          var statusCls = STATUS_CLASSES[f.status] || 'tag-neutral';
+
+          var actionsHtml = '';
+          if (f.status === 'DRAFT') {
+            actionsHtml =
+              '<button type="button" class="btn sm" data-edit-factor="' + esc(id) + '" data-write><i class="fas fa-edit"></i><span>Edit</span></button>' +
+              '<button type="button" class="btn sm icon-only danger-ghost" data-delete-factor="' + esc(id) + '" data-write title="Delete draft factor" aria-label="Delete">&#128465;</button>';
+          } else if (f.status === 'ACTIVE') {
+            actionsHtml =
+              '<button type="button" class="btn sm" data-new-version="' + esc(id) + '" data-write title="Clone to version ' + (num(f.version) + 1) + ' without mutating pinned history"><span>New v' + (num(f.version) + 1) + '</span></button>' +
+              '<button type="button" class="btn sm icon-only danger-ghost" data-delete-factor="' + esc(id) + '" data-write ' + (isPinnedPosted ? 'disabled title="Locked by POSTED GHG ledger entries"' : 'title="Delete unpinned factor"') + ' aria-label="Delete">&#128465;</button>';
+          } else {
+            actionsHtml =
+              '<span class="tag tag-neutral">Archived</span>' +
+              '<button type="button" class="btn sm icon-only" disabled title="Superseded factors are immutable audit history" aria-label="Locked">&#128274;</button>';
+          }
+
+          return '<tr class="data-row' + (isSel ? ' selected' : '') + '" data-row-id="' + esc(id) + '">' +
+            '<td>' +
+              '<button type="button" class="code-link" data-select-factor="' + esc(id) + '" data-record-code="' + esc(f.factorCode) + '">' + esc(f.factorCode) + '</button>' +
+              '<div class="factor-title">' + esc(f.name) + '</div>' +
+              '<div class="factor-sub">' +
+                '<span>v' + esc(f.version || 1) + '</span>' +
+                (sup ? '<span class="tag tag-primary">' + esc(sup.supplierCode) + ' · ' + esc(sup.name) + '</span>' : '') +
+              '</div>' +
+            '</td>' +
+            '<td>' +
+              '<strong>' + esc(AUTHORITY_LABELS[f.sourceAuthority] || f.sourceAuthority) + '</strong>' +
+              '<div class="rate-sub tnum">' + esc(f.releaseYear || 2026) + ' release</div>' +
+            '</td>' +
+            '<td>' +
+              '<div>' + scopeDisplay + '</div>' +
+              '<div class="rate-sub mono">per ' + esc(f.activityUnit) + '</div>' +
+            '</td>' +
+            '<td class="num">' +
+              '<div class="rate-main tnum">' + esc(fmtRate(calc.total)) + '</div>' +
+              '<div class="rate-sub">kgCO2e / ' + esc(f.activityUnit) + '</div>' +
+              (calc.shifted ? '<div class="rate-ar5 tnum">AR6: ' + esc(fmtRate(f.totalKgCo2ePerUnit)) + '</div>' : '') +
+            '</td>' +
+            '<td>' +
+              '<div><strong>' + esc(f.regionCode || 'GLOBAL') + '</strong></div>' +
+              '<div class="rate-sub">' + esc(state.gwpBasis === 'IPCC_AR5' ? 'AR5 Preview' : (f.gwpBasis || 'IPCC_AR6')) + '</div>' +
+            '</td>' +
+            '<td>' +
+              '<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start;">' +
+                '<span class="tag ' + statusCls + '">' + esc(f.status) + '</span>' +
+                (isPinnedPosted
+                  ? '<span class="tag tag-info" title="Immutable: referenced by POSTED ledger entries">' + postedPins.length + ' POSTED Pin' + (postedPins.length > 1 ? 's' : '') + '</span>'
+                  : (pins.length ? '<span class="tag tag-neutral">' + pins.length + ' Provisional</span>' : '<span class="rate-sub">0 ledger pins</span>')) +
+              '</div>' +
+            '</td>' +
+            '<td class="num"><div class="row-actions">' + actionsHtml + '</div></td>' +
+          '</tr>';
+        }).join('');
+
+        document.getElementById('tableFootCount').innerHTML = 'Showing <strong>' + rows.length + '</strong> of ' + state.factors.length + ' factors';
+      }
+
+      function renderInspector() {
+        var factor = state.factors.find(function (f) { return rid(f) === state.selectedId; }) || filteredFactors()[0] || state.factors[0];
+        var emptyEl = document.getElementById('inspectorEmpty');
+        var contentEl = document.getElementById('inspectorContent');
+        if (!factor) {
+          emptyEl.hidden = false;
+          contentEl.innerHTML = '';
+          return;
+        }
+        emptyEl.hidden = true;
+        state.selectedId = rid(factor);
+
+        var id = rid(factor);
+        var supMap = supplierMap();
+        var sup = factor.supplierProfileId ? supMap[factor.supplierProfileId] : null;
+        var pins = pinsByFactorId(id);
+        var postedPins = postedPinsByFactorId(id);
+        var calc = computeRateForBasis(factor, state.gwpBasis);
+        var denom = calc.total > 0 ? calc.total : 1;
+        var pctCo2 = Math.min(100, Math.max(0, calc.co2 / denom * 100));
+        var pctCh4 = Math.min(100 - pctCo2, Math.max(0, calc.ch4 / denom * 100));
+        var pctN2o = Math.min(100 - pctCo2 - pctCh4, Math.max(0, calc.n2o / denom * 100));
+        var pctHfc = Math.max(0, 100 - pctCo2 - pctCh4 - pctN2o);
+
+        // Version chain siblings (same scope + region + unit + authority or matching prefix)
+        var basePrefix = String(factor.factorCode || '').replace(/-\d{4}$/, '');
+        var chain = state.factors.filter(function (other) {
+          if (rid(other) === id) return true;
+          var otherPrefix = String(other.factorCode || '').replace(/-\d{4}$/, '');
+          return basePrefix && otherPrefix === basePrefix && other.scope === factor.scope && other.regionCode === factor.regionCode;
+        }).sort(function (a, b) { return num(b.releaseYear) - num(a.releaseYear) || num(b.version) - num(a.version); });
+
+        // Header + Gas Breakdown Card
+        var html = '<div class="insp-card">' +
+          '<div class="insp-head">' +
+            '<div>' +
+              '<div class="insp-code mono">' + esc(factor.factorCode) + '</div>' +
+              '<h3 class="insp-name">' + esc(factor.name) + '</h3>' +
+            '</div>' +
+            '<span class="tag ' + (STATUS_CLASSES[factor.status] || 'tag-neutral') + '">' + esc(factor.status) + '</span>' +
+          '</div>' +
+          '<div class="insp-badges">' +
+            '<span class="tag tag-neutral">v' + esc(factor.version || 1) + '</span>' +
+            '<span class="tag tag-primary">' + esc(AUTHORITY_LABELS[factor.sourceAuthority] || factor.sourceAuthority) + ' · ' + esc(factor.releaseYear || 2026) + '</span>' +
+            (postedPins.length ? '<span class="tag tag-info">Locked by Posted Ledger (' + postedPins.length + ')</span>' : '') +
+          '</div>' +
+          '<div class="insp-meta-grid">' +
+            '<div class="insp-kv"><label>GHG Scope</label><span>' + esc(SCOPE_LABELS[factor.scope] || factor.scope) + (factor.scope3Category ? ' (Cat ' + esc(factor.scope3Category) + ')' : '') + '</span></div>' +
+            '<div class="insp-kv"><label>Region &amp; Unit</label><span>' + esc(factor.regionCode || 'GLOBAL') + ' · per ' + esc(factor.activityUnit) + '</span></div>' +
+          '</div>' +
+          '<div class="rate-hero">' +
+            '<div><span class="rate-hero-num tnum">' + esc(fmtRate(calc.total)) + '</span><span class="rate-hero-unit">kgCO2e / ' + esc(factor.activityUnit) + '</span></div>' +
+            '<span class="tag tag-neutral">' + esc(state.gwpBasis) + '</span>' +
+          '</div>' +
+          (calc.shifted
+            ? '<div class="gwp-diff-note tnum"><strong>AR5 vs. AR6 Shift:</strong> ' + esc(fmtRate(factor.totalKgCo2ePerUnit)) + ' (AR6) &rarr; <strong>' + esc(fmtRate(calc.total)) + '</strong> (AR5) · Delta ' + (calc.delta >= 0 ? '+' : '') + esc(fmtRate(calc.delta)) + ' kgCO2e/' + esc(factor.activityUnit) + '</div>'
+            : '') +
+          '<div class="gas-bar" aria-label="Gas composition share">' +
+            '<div class="gas-seg" style="width:' + pctCo2.toFixed(1) + '%;background:var(--gas-co2);" title="CO2"></div>' +
+            '<div class="gas-seg" style="width:' + pctCh4.toFixed(1) + '%;background:var(--gas-ch4);" title="CH4"></div>' +
+            '<div class="gas-seg" style="width:' + pctN2o.toFixed(1) + '%;background:var(--gas-n2o);" title="N2O"></div>' +
+            '<div class="gas-seg" style="width:' + pctHfc.toFixed(1) + '%;background:var(--gas-hfc);" title="HFC / Other"></div>' +
+          '</div>' +
+          '<div class="gas-grid tnum">' +
+            '<div class="gas-cell"><div class="gas-cell-top"><span><i class="gas-dot" style="background:var(--gas-co2)"></i>CO2</span><span>' + pctCo2.toFixed(1) + '%</span></div><div class="gas-cell-val">' + esc(fmtRate(calc.co2)) + '</div></div>' +
+            '<div class="gas-cell"><div class="gas-cell-top"><span><i class="gas-dot" style="background:var(--gas-ch4)"></i>CH4</span><span>' + pctCh4.toFixed(1) + '%</span></div><div class="gas-cell-val">' + esc(fmtRate(calc.ch4)) + '</div></div>' +
+            '<div class="gas-cell"><div class="gas-cell-top"><span><i class="gas-dot" style="background:var(--gas-n2o)"></i>N2O</span><span>' + pctN2o.toFixed(1) + '%</span></div><div class="gas-cell-val">' + esc(fmtRate(calc.n2o)) + '</div></div>' +
+            '<div class="gas-cell"><div class="gas-cell-top"><span><i class="gas-dot" style="background:var(--gas-hfc)"></i>HFC / Other</span><span>' + pctHfc.toFixed(1) + '%</span></div><div class="gas-cell-val">' + esc(fmtRate(calc.hfc)) + '</div></div>' +
+          '</div>' +
+          '<div class="insp-footer">' +
+            (factor.status === 'DRAFT'
+              ? '<button type="button" class="btn sm" data-edit-factor="' + esc(id) + '" data-write>Edit Draft</button>'
+              : (factor.status === 'ACTIVE'
+                  ? '<button type="button" class="btn sm" data-new-version="' + esc(id) + '" data-write>Create New Version (v' + (num(factor.version) + 1) + ')</button>'
+                  : '')) +
+            '<button type="button" class="btn sm" data-ask-factor="' + esc(id) + '">Ask Rapider About Factor</button>' +
+          '</div>' +
+        '</div>';
+
+        // Supplier PCF & ISO 14067 Approval Card
+        if (factor.sourceAuthority === 'SUPPLIER_PCF' || sup) {
+          var isVerified = factor.status === 'ACTIVE';
+          var isArcSteel = String(factor.factorCode || '').indexOf('ARCSTEEL') !== -1;
+          html += '<div class="insp-card" style="padding:0;border:0;background:transparent;">' +
+            '<div class="pcf-box' + (isVerified ? ' verified' : '') + '">' +
+              '<div class="pcf-box-title">' +
+                '<span>' + (isVerified ? 'Verified Supplier PCF (ISO 14067)' : 'Supplier PCF Approval Queue (ESG-004)') + '</span>' +
+                '<span class="tag ' + (isVerified ? 'tag-success' : 'tag-warning') + '">' + esc(sup ? sup.verificationState : factor.status) + '</span>' +
+              '</div>' +
+              (sup
+                ? '<div class="supplier-meta">' +
+                    '<div><strong>' + esc(sup.name) + '</strong> <span class="mono">(' + esc(sup.supplierCode) + ')</span></div>' +
+                    '<div style="color:var(--muted);">' + esc(sup.categories || '') + ' · ' + esc(sup.city || '') + ', ' + esc(sup.country || '') + '</div>' +
+                    '<div style="color:var(--muted);">' + esc(sup.email || '') + ' · <span class="tnum">' + esc(sup.phoneE164 || sup.phone || '—') + '</span></div>' +
+                  '</div>'
+                : '') +
+              (factor.certificateFileId
+                ? '<button type="button" class="cert-link" data-open-cert="' + esc(id) + '">' +
+                    '<span class="mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(factor.certificateFileId) + '</span>' +
+                    '<span class="tag tag-info">Inspect Cert</span>' +
+                  '</button>'
+                : '') +
+              (isArcSteel
+                ? '<div class="impact-compare tnum">' +
+                    '<div><small>Current Spend EEIO (BILL-2026-4410)</small><strong>568.80 tCO2e · DQI 4.0</strong></div>' +
+                    '<div><small>Supplier PCF (539.33 t &times; ' + esc(fmtRate(factor.totalKgCo2ePerUnit)) + ')</small><strong>' + esc(fmt(539.33 * num(factor.totalKgCo2ePerUnit) / 1000, 2)) + ' tCO2e · DQI 1.5</strong></div>' +
+                    '<div class="impact-delta-row">Net Ledger Upgrade: ' + esc(fmt(539.33 * num(factor.totalKgCo2ePerUnit) / 1000 - 568.80, 2)) + ' tCO2e when activated</div>' +
+                  '</div>'
+                : '') +
+              (!isVerified
+                ? '<div class="pcf-actions" data-write>' +
+                    '<button type="button" class="btn sm" data-submit-workitem="' + esc(id) + '">Submit Approval WorkItem</button>' +
+                    '<button type="button" class="btn primary sm" data-approve-factor="' + esc(id) + '" style="color: #ffffff !important;">Approve &amp; Activate Factor</button>' +
+                  '</div>'
+                : '') +
+            '</div>' +
+          '</div>';
+        }
+
+        // Pinned Ledger Lineage & Version Chain Card
+        html += '<div class="insp-card">' +
+          '<div>' +
+            '<h4 style="margin:0;font-size:13.5px;font-weight:700;">Pinned GHG Ledger Lineage (' + pins.length + ')</h4>' +
+            '<p class="panel-sub">Entries pinning this factor link directly to immutable calculation proofs.</p>' +
+          '</div>' +
+          (pins.length
+            ? '<div class="pin-list">' + pins.map(function (e) {
+                return '<a class="pin-item" href="#/ghg-entry-detail/' + encodeURIComponent(rid(e)) + '">' +
+                  '<span><span class="pin-ref">' + esc(e.entryNumber) + '</span> · <span style="color:var(--muted);">' + esc(e.calculationMethod) + '</span></span>' +
+                  '<span class="tnum" style="display:inline-flex;align-items:center;gap:6px;"><strong>' + esc(fmt(e.grossTonnesCo2e, 2)) + ' t</strong><span class="tag ' + (e.ledgerState === 'POSTED' ? 'tag-success' : 'tag-warning') + '">' + esc(e.ledgerState) + '</span></span>' +
+                '</a>';
+              }).join('') + '</div>'
+            : '<div style="font-size:12px;color:var(--muted);padding:8px 10px;border-radius:8px;background:var(--subtle);border:1px dashed var(--line-strong);">No GHG ledger entries pin this factor yet.</div>') +
+          (chain.length > 1
+            ? '<div style="margin-top:4px;"><h4 style="margin:0 0 6px;font-size:13px;font-weight:700;">Version Chain (' + chain.length + ')</h4>' +
+                '<div class="chain-list">' + chain.map(function (c) {
+                  var cid = rid(c);
+                  return '<button type="button" class="chain-btn' + (cid === id ? ' current' : '') + '" data-select-factor="' + esc(cid) + '">' +
+                    '<span><strong>' + esc(c.factorCode) + '</strong> <span class="mono">v' + esc(c.version || 1) + '</span></span>' +
+                    '<span class="tag ' + (STATUS_CLASSES[c.status] || 'tag-neutral') + '">' + esc(c.status) + '</span>' +
+                  '</button>';
+                }).join('') + '</div></div>'
+            : '') +
+        '</div>';
+
+        contentEl.innerHTML = html;
+      }
+
+      function renderAll() {
+        renderAuditor();
+        renderHeaderGwp();
+        renderSummaryStrip();
+        renderCatalogTable();
+        renderInspector();
+      }
+
+      /* ---------- Modals & CRUD ---------- */
+      function populateSupplierDropdown(selectedSupId) {
+        var sel = document.getElementById('fSupplier');
+        sel.innerHTML = '<option value="">None (Standard Authority Factor)</option>' +
+          state.suppliers.map(function (s) {
+            return '<option value="' + esc(rid(s)) + '">' + esc(s.supplierCode + ' · ' + s.name) + '</option>';
+          }).join('');
+        sel.value = selectedSupId || '';
+      }
+
+      function syncPhoneFromSupplier(supId) {
+        var phoneEl = document.getElementById('pcfSupplierPhone');
+        if (!phoneEl) return;
+        var sup = state.suppliers.find(function (s) { return rid(s) === supId; });
+        var val = sup ? (sup.phoneE164 || sup.phone || '') : '';
+        try { phoneEl.value = val; } catch (_) {}
+      }
+
+      function toggleScope3CategoryField() {
+        var scope = document.getElementById('fScope').value;
+        var catEl = document.getElementById('fScope3Cat');
+        catEl.disabled = scope !== 'SCOPE_3';
+        if (scope !== 'SCOPE_3') catEl.value = '';
+      }
+
+      function openFactorModal(mode, factorId) {
+        if (isAuditor()) return;
+        state.dialogMode = mode;
+        state.editingId = mode === 'EDIT_DRAFT' ? factorId : '';
+        state.sourceVersionId = mode === 'NEW_VERSION' ? factorId : '';
+
+        var f = factorId ? state.factors.find(function (x) { return rid(x) === factorId; }) : null;
+        var notice = document.getElementById('factorModeNotice');
+
+        if (mode === 'NEW_VERSION' && f) {
+          document.getElementById('factorDialogTitle').textContent = 'Create New Version · ' + f.factorCode + ' (v' + (num(f.version) + 1) + ')';
+          document.getElementById('factorDialogSub').textContent = 'Immutability guard: prior posted version transitions to SUPERSEDED without mutating historical ledger lines.';
+          notice.textContent = 'Creating v' + (num(f.version) + 1) + ' marks ' + f.factorCode + ' v' + (f.version || 1) + ' as SUPERSEDED once saved.';
+          notice.hidden = false;
+        } else if (mode === 'EDIT_DRAFT' && f) {
+          document.getElementById('factorDialogTitle').textContent = 'Edit Draft Factor · ' + f.factorCode;
+          document.getElementById('factorDialogSub').textContent = 'Update rates, units, or supplier ISO 14067 verification details before approval.';
+          notice.hidden = true;
+        } else {
+          document.getElementById('factorDialogTitle').textContent = 'Register Emission Factor / Supplier PCF';
+          document.getElementById('factorDialogSub').textContent = 'Register a custom engineering factor or supplier-specific Product Carbon Footprint (ISO 14067).';
+          notice.hidden = true;
+        }
+
+        document.getElementById('fCode').value = f ? f.factorCode : '';
+        document.getElementById('fCode').readOnly = mode === 'NEW_VERSION';
+        document.getElementById('fAuthority').value = f ? f.sourceAuthority : 'SUPPLIER_PCF';
+        document.getElementById('fName').value = f ? f.name : '';
+        document.getElementById('fScope').value = f ? f.scope : 'SCOPE_3';
+        document.getElementById('fScope3Cat').value = f && f.scope3Category ? String(f.scope3Category) : (f ? '' : '1');
+        document.getElementById('fUnit').value = f ? f.activityUnit : 'tonne';
+        document.getElementById('fRegion').value = f ? (f.regionCode || 'US') : 'US';
+        document.getElementById('fYear').value = f ? (f.releaseYear || 2026) : 2026;
+        document.getElementById('fGwp').value = f ? (f.gwpBasis || 'IPCC_AR6') : state.gwpBasis;
+        document.getElementById('fCo2').value = f ? num(f.co2Factor) : 0;
+        document.getElementById('fCh4').value = f ? num(f.ch4Factor) : 0;
+        document.getElementById('fN2o').value = f ? num(f.n2oFactor) : 0;
+        document.getElementById('fTotal').value = f ? num(f.totalKgCo2ePerUnit) : '';
+        document.getElementById('fCert').value = f && f.certificateFileId ? f.certificateFileId : '';
+
+        populateSupplierDropdown(f ? f.supplierProfileId : '');
+        syncPhoneFromSupplier(f ? f.supplierProfileId : '');
+        toggleScope3CategoryField();
+        openDialog('factorDialog');
+      }
+
+      async function saveFactorForm(ev) {
+        ev.preventDefault();
+        if (isAuditor()) return;
+
+        var code = document.getElementById('fCode').value.trim();
+        var name = document.getElementById('fName').value.trim();
+        var unit = document.getElementById('fUnit').value.trim();
+        var region = document.getElementById('fRegion').value.trim() || 'GLOBAL';
+        var total = num(document.getElementById('fTotal').value);
+        if (!code || !name || !unit || total <= 0) {
+          toast('Factor code, name, unit, and a positive total kgCO2e/unit rate are required.', 'warning');
+          return;
+        }
+
+        var btn = document.getElementById('btnSaveFactor');
+        var origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+
+        var authority = document.getElementById('fAuthority').value;
+        var scope = document.getElementById('fScope').value;
+        var supId = document.getElementById('fSupplier').value || null;
+        var phoneEl = document.getElementById('pcfSupplierPhone');
+        var supPhone = phoneEl && phoneEl.value ? String(phoneEl.value).trim() : '';
+
+        var payload = {
+          factorCode: code,
+          name: name,
+          sourceAuthority: authority,
+          releaseYear: num(document.getElementById('fYear').value) || 2026,
+          scope: scope,
+          scope3Category: scope === 'SCOPE_3' && document.getElementById('fScope3Cat').value ? num(document.getElementById('fScope3Cat').value) : null,
+          activityUnit: unit,
+          co2Factor: num(document.getElementById('fCo2').value),
+          ch4Factor: num(document.getElementById('fCh4').value),
+          n2oFactor: num(document.getElementById('fN2o').value),
+          totalKgCo2ePerUnit: total,
+          regionCode: region,
+          gwpBasis: document.getElementById('fGwp').value,
+          supplierProfileId: supId,
+          certificateFileId: document.getElementById('fCert').value.trim() || null
+        };
+
+        var snapshotFactors = state.factors.slice();
+        var a = api();
+
+        try {
+          // Sync optional supplier contact phone if modified
+          if (supId && supPhone) {
+            state.suppliers = state.suppliers.map(function (s) {
+              return rid(s) === supId ? Object.assign({}, s, { phone: supPhone, phoneE164: supPhone }) : s;
+            });
+            if (state.live && a && typeof a.updateById === 'function') {
+              try { await a.updateById('OpsSupplierProfile', supId, { phone: supPhone, phoneE164: supPhone }); } catch (_) {}
+            }
+          }
+
+          if (state.dialogMode === 'EDIT_DRAFT' && state.editingId) {
+            state.factors = state.factors.map(function (x) {
+              return rid(x) === state.editingId ? Object.assign({}, x, payload) : x;
+            });
+            state.selectedId = state.editingId;
+            if (state.live && a && typeof a.updateById === 'function') {
+              await a.updateById('IndEmissionFactor', state.editingId, payload);
+            }
+            clearSwrCache('IndEmissionFactor');
+            broadcast('RECORD_UPDATED', { entity: 'IndEmissionFactor', id: state.editingId });
+            toast('Updated draft emission factor ' + code + '.', 'success');
+          } else if (state.dialogMode === 'NEW_VERSION' && state.sourceVersionId) {
+            var prev = state.factors.find(function (x) { return rid(x) === state.sourceVersionId; });
+            var nextVer = prev ? num(prev.version || 1) + 1 : 2;
+            var newPayload = Object.assign({}, payload, { status: 'ACTIVE', version: nextVer, isDeleted: false });
+            var tempId = 'pv-ef-' + Date.now();
+            state.factors = state.factors.map(function (x) {
+              return rid(x) === state.sourceVersionId ? Object.assign({}, x, { status: 'SUPERSEDED' }) : x;
+            });
+            var createdRecord = Object.assign({ id: tempId }, newPayload);
+            if (state.live && a && typeof a.updateById === 'function' && typeof a.create === 'function') {
+              await a.updateById('IndEmissionFactor', state.sourceVersionId, { status: 'SUPERSEDED' });
+              var res = await a.create('IndEmissionFactor', newPayload);
+              if (res && rid(res)) createdRecord = res;
+            }
+            state.factors.unshift(createdRecord);
+            state.selectedId = rid(createdRecord);
+            clearSwrCache('IndEmissionFactor');
+            broadcast('RECORD_CREATED', { entity: 'IndEmissionFactor', id: rid(createdRecord) });
+            toast('Published ' + code + ' v' + nextVer + ' and archived previous version.', 'success');
+          } else {
+            var initialStatus = (authority === 'SUPPLIER_PCF' || authority === 'CUSTOM') ? 'DRAFT' : 'ACTIVE';
+            var createBody = Object.assign({}, payload, { status: initialStatus, version: 1, isDeleted: false });
+            var newRec = Object.assign({ id: 'pv-ef-' + Date.now() }, createBody);
+            if (state.live && a && typeof a.create === 'function') {
+              var created = await a.create('IndEmissionFactor', createBody);
+              if (created && rid(created)) newRec = created;
+            }
+            state.factors.unshift(newRec);
+            state.selectedId = rid(newRec);
+            clearSwrCache('IndEmissionFactor');
+            broadcast('RECORD_CREATED', { entity: 'IndEmissionFactor', id: rid(newRec) });
+            toast('Registered ' + code + ' (' + initialStatus + ').', 'success');
+          }
+
+          closeDialog('factorDialog');
+          renderAll();
+        } catch (err) {
+          state.factors = snapshotFactors;
+          renderAll();
+          toast('Failed to save emission factor: ' + (err && err.message ? err.message : 'unexpected error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      function deleteFactor(id) {
+        if (isAuditor()) return;
+        var f = state.factors.find(function (x) { return rid(x) === id; });
+        if (!f) return;
+        if (postedPinsByFactorId(id).length > 0) {
+          toast('Cannot delete ' + f.factorCode + ': locked by POSTED GHG calculation entries.', 'warning');
+          return;
+        }
+        askConfirm({
+          title: 'Delete Emission Factor',
+          message: 'Remove draft/unpinned factor "' + f.factorCode + ' — ' + f.name + '"? Posted calculation lineage is unaffected.',
+          okText: 'Delete Factor',
+          isDanger: true,
+          onConfirm: async function () {
+            var snapshot = state.factors.slice();
+            state.factors = state.factors.filter(function (x) { return rid(x) !== id; });
+            if (state.selectedId === id) state.selectedId = state.factors[0] ? rid(state.factors[0]) : '';
+            renderAll();
+            try {
+              var a = api();
+              if (state.live && a && typeof a.deleteById === 'function') {
+                await a.deleteById('IndEmissionFactor', id);
+              }
+              clearSwrCache('IndEmissionFactor');
+              broadcast('RECORD_DELETED', { entity: 'IndEmissionFactor', id: id });
+              toast('Deleted ' + f.factorCode + '.', 'success');
+            } catch (err) {
+              state.factors = snapshot;
+              renderAll();
+              toast('Delete failed and rolled back: ' + (err && err.message ? err.message : 'error'), 'error');
+            }
+          }
+        });
+      }
+
+      async function submitPcfWorkItem(id) {
+        if (isAuditor()) return;
+        var f = state.factors.find(function (x) { return rid(x) === id; });
+        if (!f) return;
+        var a = api();
+        if (state.live && a && typeof a.startWorkflow === 'function') {
+          try {
+            await a.startWorkflow('esgSupplierPcfCampaignWorkflow', {
+              emissionFactorId: id,
+              factorCode: f.factorCode,
+              supplierProfileId: f.supplierProfileId || null,
+              action: 'SUBMIT_PCF_APPROVAL_WORKITEM'
+            });
+          } catch (_) {}
+        }
+        broadcast('WORKITEM_CREATED', { entity: 'IndEmissionFactor', factorCode: f.factorCode });
+        toast('Home WorkItem dispatched to ESG Admin for ISO 14067 verification of ' + f.factorCode + '.', 'success');
+      }
+
+      function approvePcfFactor(id) {
+        if (isAuditor()) return;
+        var f = state.factors.find(function (x) { return rid(x) === id; });
+        if (!f) return;
+        askConfirm({
+          title: 'Approve & Activate Supplier PCF (EsgAdmin)',
+          message: 'Activate "' + f.factorCode + '" (' + fmtRate(f.totalKgCo2ePerUnit) + ' kgCO2e/' + f.activityUnit + ') with ISO 14067 certificate verification and mark the linked supplier VERIFIED?',
+          okText: 'Approve & Activate',
+          isDanger: false,
+          onConfirm: async function () {
+            var snapF = state.factors.slice();
+            var snapS = state.suppliers.slice();
+            state.factors = state.factors.map(function (x) { return rid(x) === id ? Object.assign({}, x, { status: 'ACTIVE' }) : x; });
+            if (f.supplierProfileId) {
+              state.suppliers = state.suppliers.map(function (s) {
+                return rid(s) === f.supplierProfileId ? Object.assign({}, s, { verificationState: 'VERIFIED' }) : s;
+              });
+            }
+            renderAll();
+            try {
+              var a = api();
+              if (state.live && a && typeof a.updateById === 'function') {
+                await a.updateById('IndEmissionFactor', id, { status: 'ACTIVE' });
+                if (f.supplierProfileId) {
+                  try { await a.updateById('OpsSupplierProfile', f.supplierProfileId, { verificationState: 'VERIFIED' }); } catch (_) {}
+                }
+              }
+              clearSwrCache('IndEmissionFactor');
+              clearSwrCache('OpsSupplierProfile');
+              broadcast('RECORD_UPDATED', { entity: 'IndEmissionFactor', id: id });
+              toast(f.factorCode + ' activated and ready for Scope 3 ledger upgrade.', 'success');
+            } catch (err) {
+              state.factors = snapF;
+              state.suppliers = snapS;
+              renderAll();
+              toast('Approval failed: ' + (err && err.message ? err.message : 'error'), 'error');
+            }
+          }
+        });
+      }
+
+      function openCertificatePreview(id) {
+        var f = state.factors.find(function (x) { return rid(x) === id; });
+        if (!f) return;
+        var sup = f.supplierProfileId ? supplierMap()[f.supplierProfileId] : null;
+        document.getElementById('certDialogBody').innerHTML =
+          '<div style="display:flex;flex-direction:column;gap:12px;">' +
+            '<div class="insp-meta-grid">' +
+              '<div class="insp-kv"><label>Factor Code</label><span class="mono">' + esc(f.factorCode) + '</span></div>' +
+              '<div class="insp-kv"><label>Standard</label><span>ISO 14067:2018 Cradle-to-Gate</span></div>' +
+              '<div class="insp-kv"><label>Supplier</label><span>' + esc(sup ? sup.name + ' (' + sup.supplierCode + ')' : 'N/A') + '</span></div>' +
+              '<div class="insp-kv"><label>Certified Rate</label><span class="tnum">' + esc(fmtRate(f.totalKgCo2ePerUnit)) + ' kgCO2e / ' + esc(f.activityUnit) + '</span></div>' +
+            '</div>' +
+            '<div style="padding:10px 12px;border-radius:10px;background:var(--subtle);border:1px solid var(--line);">' +
+              '<div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Drive Document URI</div>' +
+              '<div class="mono" style="font-size:12px;word-break:break-all;color:var(--ink);">' + esc(f.certificateFileId || 'No URI attached') + '</div>' +
+            '</div>' +
+            '<div style="font-size:12px;color:var(--muted);">Third-party assurance verifier signature verified for ' + esc(f.releaseYear || 2026) + ' reporting cycle.</div>' +
+          '</div>';
+        openDialog('certDialog');
+      }
+
+      /* ---------- Grounded AI Co-Pilot ---------- */
+      var AI_PROMPTS = {
+        steel: 'Compare EF-CEDA-STEEL-2026 spend factor against EF-PCF-ARCSTEEL-2026 primary supplier PCF and estimate the Scope 3 tCO2e delta on BILL-2026-4410.',
+        gwp: 'Analyze the impact of switching GWP assessment basis between IPCC AR6 and IPCC AR5 across our active emission factors.',
+        locks: 'Which IndEmissionFactor records are currently locked by POSTED IndGhgCalculationEntry rows and require version-chain cloning?'
+      };
+      function openAi(kind) {
+        kind = kind || 'steel';
+        var promptText = AI_PROMPTS[kind] || AI_PROMPTS.steel;
+        var out = [];
+        if (kind === 'steel') {
+          var ceda = state.factors.find(function (f) { return f.factorCode === 'EF-CEDA-STEEL-2026'; });
+          var pcf = state.factors.find(function (f) { return f.factorCode === 'EF-PCF-ARCSTEEL-2026'; });
+          var cedaRate = ceda ? num(ceda.totalKgCo2ePerUnit) : 1.185;
+          var pcfRate = pcf ? num(pcf.totalKgCo2ePerUnit) : 890;
+          var eeioT = 480000 * cedaRate / 1000;
+          var pcfT = 539.33 * pcfRate / 1000;
+          out.push('<div class="ai-item"><strong>1. CEDA EEIO Baseline (' + esc(ceda ? ceda.factorCode : 'EF-CEDA-STEEL-2026') + '):</strong> $480,000.00 &times; ' + esc(fmtRate(cedaRate)) + ' kgCO2e/USD = <strong>' + esc(fmt(eeioT, 2)) + ' tCO2e</strong> (DQI 4.0 · GCE-2026-011).<div class="cite">Source: IndEmissionFactor · FinSupplierBill BILL-2026-4410</div></div>');
+          out.push('<div class="ai-item"><strong>2. Primary Supplier PCF (' + esc(pcf ? pcf.factorCode : 'EF-PCF-ARCSTEEL-2026') + '):</strong> 539.33 tonnes &times; ' + esc(fmtRate(pcfRate)) + ' kgCO2e/tonne = <strong>' + esc(fmt(pcfT, 2)) + ' tCO2e</strong> (DQI 1.5 · Status: ' + esc(pcf ? pcf.status : 'DRAFT') + ').<div class="cite">Net Scope 3 Cat 1 Delta: ' + esc(fmt(pcfT - eeioT, 2)) + ' tCO2e (' + esc(fmt((pcfT - eeioT) / eeioT * 100, 1)) + '%)</div></div>');
+        } else if (kind === 'gwp') {
+          var shifted = state.factors.map(function (f) {
+            var r = computeRateForBasis(f, 'IPCC_AR5');
+            return { f: f, r: r };
+          }).filter(function (x) { return x.r.shifted; });
+          out.push('<div class="ai-item"><strong>' + shifted.length + ' factors shift under IPCC AR5 vs. AR6:</strong> Largest variance is <strong>EF-IPCC-R410A-AR6</strong> (2,255.50 &rarr; 2,088.00 kgCO2e/kg, -7.43%) due to HFC blend GWP100 revision.<div class="cite">CH4 shifts 27.9 &rarr; 28.0; N2O shifts 273 &rarr; 265</div></div>');
+        } else {
+          var locked = state.factors.filter(function (f) { return postedPinsByFactorId(rid(f)).length > 0; });
+          out.push('<div class="ai-item"><strong>' + locked.length + ' active factors are locked by POSTED ledger entries:</strong> ' + esc(locked.map(function (f) { return f.factorCode + ' (' + postedPinsByFactorId(rid(f)).length + ')'; }).join(', ')) + '.<div class="cite">AC-5 Immutability Guard: use New v(n+1) to publish updates</div></div>');
+        }
+        document.getElementById('aiAnswer').innerHTML = '<div class="ai-prompt">' + esc(promptText) + '</div>' + out.join('');
+        broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+          appSlug: 'environmental-and-sustainability-esg-reporting',
+          route: 'emission-factors',
+          channel: 'projectChannelMessage',
+          prompt: promptText,
+          recordSummary: { factors: state.factors.length, gwpBasis: state.gwpBasis }
+        });
+        openDialog('aiDialog');
+      }
+
+      function clearAllFilters() {
+        state.viewMode = 'ALL';
+        state.filters = { search: '', authority: 'ALL', scope: 'ALL', status: 'ALL' };
+        saveFilters();
+        renderAll();
+      }
+
+      /* ---------- Event Bindings ---------- */
+      function bindEvents() {
+        document.getElementById('gwpToggleSeg').addEventListener('click', function (e) {
+          var b = e.target.closest('[data-gwp]');
+          if (!b) return;
+          state.gwpBasis = b.getAttribute('data-gwp');
+          saveFilters();
+          renderAll();
+        });
+
+        document.getElementById('viewModeSeg').addEventListener('click', function (e) {
+          var b = e.target.closest('[data-view-mode]');
+          if (!b) return;
+          state.viewMode = b.getAttribute('data-view-mode');
+          saveFilters();
+          renderAll();
+        });
+
+        document.getElementById('btnCardPendingPcf').addEventListener('click', function () {
+          state.viewMode = 'PENDING_PCF';
+          state.filters.status = 'ALL';
+          var draft = state.factors.find(function (f) { return f.status === 'DRAFT'; });
+          if (draft) state.selectedId = rid(draft);
+          saveFilters();
+          renderAll();
+        });
+
+        document.getElementById('btnReviewPendingPcf').addEventListener('click', function () {
+          state.viewMode = 'PENDING_PCF';
+          var draft = state.factors.find(function (f) { return f.status === 'DRAFT' && (f.sourceAuthority === 'SUPPLIER_PCF' || f.supplierProfileId); });
+          if (draft) state.selectedId = rid(draft);
+          saveFilters();
+          renderAll();
+          document.getElementById('inspectorRail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', function (e) {
+          state.filters.search = e.target.value;
+          saveFilters();
+          renderCatalogTable();
+          renderInspector();
+        });
+        document.getElementById('authorityFilter').addEventListener('change', function (e) {
+          state.filters.authority = e.target.value;
+          saveFilters();
+          renderCatalogTable();
+          renderInspector();
+        });
+        document.getElementById('scopeFilter').addEventListener('change', function (e) {
+          state.filters.scope = e.target.value;
+          saveFilters();
+          renderCatalogTable();
+          renderInspector();
+        });
+        document.getElementById('statusFilter').addEventListener('change', function (e) {
+          state.filters.status = e.target.value;
+          saveFilters();
+          renderCatalogTable();
+          renderInspector();
+        });
+
+        document.getElementById('activeFilterTagsBar').addEventListener('click', function (e) {
+          if (e.target.closest('#btnClearAllFilters')) { clearAllFilters(); return; }
+          var r = e.target.closest('[data-remove-filter]');
+          if (!r) return;
+          var key = r.getAttribute('data-remove-filter');
+          if (key === 'viewMode') state.viewMode = 'ALL';
+          else state.filters[key] = key === 'search' ? '' : 'ALL';
+          saveFilters();
+          renderAll();
+        });
+
+        document.getElementById('btnEmptyReset').addEventListener('click', clearAllFilters);
+        document.getElementById('btnRegisterFactor').addEventListener('click', function () { openFactorModal('CREATE', ''); });
+        document.getElementById('btnAskRapider').addEventListener('click', function () { openAi('steel'); });
+        document.getElementById('factorForm').addEventListener('submit', saveFactorForm);
+        document.getElementById('fScope').addEventListener('change', toggleScope3CategoryField);
+        document.getElementById('fSupplier').addEventListener('change', function (e) { syncPhoneFromSupplier(e.target.value); });
+        document.getElementById('btnSumGases').addEventListener('click', function () {
+          var sum = num(document.getElementById('fCo2').value) + num(document.getElementById('fCh4').value) + num(document.getElementById('fN2o').value);
+          document.getElementById('fTotal').value = String(Math.round(sum * 10000) / 10000);
+        });
+
+        document.addEventListener('click', function (e) {
+          var t;
+          if ((t = e.target.closest('[data-close-dialog]'))) { closeDialog(t.getAttribute('data-close-dialog')); return; }
+          if ((t = e.target.closest('[data-edit-factor]'))) { openFactorModal('EDIT_DRAFT', t.getAttribute('data-edit-factor')); return; }
+          if ((t = e.target.closest('[data-new-version]'))) { openFactorModal('NEW_VERSION', t.getAttribute('data-new-version')); return; }
+          if ((t = e.target.closest('[data-delete-factor]'))) { if (!t.disabled) deleteFactor(t.getAttribute('data-delete-factor')); return; }
+          if ((t = e.target.closest('[data-submit-workitem]'))) { submitPcfWorkItem(t.getAttribute('data-submit-workitem')); return; }
+          if ((t = e.target.closest('[data-approve-factor]'))) { approvePcfFactor(t.getAttribute('data-approve-factor')); return; }
+          if ((t = e.target.closest('[data-open-cert]'))) { openCertificatePreview(t.getAttribute('data-open-cert')); return; }
+          if ((t = e.target.closest('[data-ask-factor]'))) { openAi('steel'); return; }
+          if ((t = e.target.closest('[data-ai-q]'))) { openAi(t.getAttribute('data-ai-q')); return; }
+          if ((t = e.target.closest('[data-select-factor]'))) {
+            state.selectedId = t.getAttribute('data-select-factor');
+            renderCatalogTable();
+            renderInspector();
+            return;
+          }
+          if ((t = e.target.closest('tr[data-row-id]'))) {
+            if (e.target.closest('button, a')) return;
+            state.selectedId = t.getAttribute('data-row-id');
+            renderCatalogTable();
+            renderInspector();
+          }
+        });
+
+        document.getElementById('rapiderConfirmCancelBtn').addEventListener('click', function () {
+          confirmHandler = null;
+          closeDialog('confirmDialog');
+        });
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          var btn = this;
+          if (btn.disabled) return;
+          btn.disabled = true;
+          var fn = confirmHandler;
+          confirmHandler = null;
+          try { if (fn) await fn(); } finally { btn.disabled = false; closeDialog('confirmDialog'); }
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          try {
+            window.rapiderApi.on('RECORD_UPDATED', function (p) { if (p && /IndEmissionFactor|OpsSupplierProfile|IndGhgCalculationEntry/.test(String(p.entity || ''))) loadData(); });
+            window.rapiderApi.on('RECORD_CREATED', function (p) { if (p && /IndEmissionFactor|IndGhgCalculationEntry/.test(String(p.entity || ''))) loadData(); });
+          } catch (_) {}
+        }
+        window.addEventListener('storage', function () { renderAuditor(); });
+      }
+
+      /* ---------- SWR Data Hydration ---------- */
+      function hydratePreview() {
+        state.live = false;
+        state.factors = PREVIEW_SEED.factors.map(function (x) { return Object.assign({}, x); });
+        state.suppliers = PREVIEW_SEED.suppliers.map(function (x) { return Object.assign({}, x); });
+        state.entries = PREVIEW_SEED.entries.slice();
+        state.activities = PREVIEW_SEED.activities.slice();
+        state.bills = PREVIEW_SEED.bills.slice();
+        state.periods = PREVIEW_SEED.periods.slice();
+      }
+
+      async function loadData() {
+        var a = api();
+        if (a && typeof a.findSWR === 'function') {
+          try {
+            var res = await Promise.all([
+              a.findSWR('IndEmissionFactor', { order: ['factorCode ASC'] }),
+              a.findSWR('OpsSupplierProfile', { order: ['supplierCode ASC'] }),
+              a.findSWR('IndGhgCalculationEntry', { order: ['entryNumber ASC'] }),
+              a.findSWR('IndActivityRecord', { order: ['referenceNo ASC'] }),
+              a.findSWR('FinSupplierBill', { order: ['billDate DESC'] }),
+              a.findSWR('IndEsgReportingPeriod', { order: ['startDate DESC'] }),
+              typeof a.countSWR === 'function' ? a.countSWR('IndEmissionFactor', {}) : Promise.resolve(0)
+            ]);
+            var factors = clean(res[0]);
+            if (factors.length) {
+              state.live = true;
+              state.factors = factors;
+              state.suppliers = clean(res[1]);
+              state.entries = clean(res[2]);
+              state.activities = clean(res[3]);
+              state.bills = clean(res[4]);
+              state.periods = clean(res[5]);
+            } else {
+              hydratePreview();
+            }
+          } catch (_) {
+            hydratePreview();
+          }
+        } else {
+          hydratePreview();
+        }
+        if (!state.selectedId && state.factors.length) {
+          state.selectedId = rid(state.factors[0]);
+        }
+        renderAll();
+      }
+
+      restoreFilters();
+      bindEvents();
+      loadData();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log / Map Activity Drawer — Rapider Environmental &amp; Sustainability / ESG Reporting</title>
+  <script src="/assets/js/rapider-components.js" defer></script>
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5641cf;
+      --primary-soft-bg: #f3f0ff;
+      --primary-soft-text: #53389e;
+      --primary-soft-border: #e1dafc;
+      --hero-bg: #252840;
+      --hero-border: #343857;
+      --hero-text: #ffffff;
+      --hero-muted: rgba(255, 255, 255, 0.74);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --line-strong: #d7dce8;
+      --success-text: #1f7a5c;
+      --success-bg: #e7f3ec;
+      --success-border: #c3e4d2;
+      --warning-text: #9a6714;
+      --warning-bg: #fff2e2;
+      --warning-border: #f5dbb2;
+      --danger-text: #b43b52;
+      --danger-bg: #fbecee;
+      --danger-border: #f3cbd3;
+      --danger-solid: #c93b55;
+      --danger-solid-hover: #af2e46;
+      --info-text: #2e6699;
+      --info-bg: #e9f1fb;
+      --info-border: #cfe0f5;
+      --neutral-text: #59647a;
+      --neutral-bg: #f1f3f8;
+      --scope1-color: #252840;
+      --scope2-color: #6854df;
+      --scope3-color: #26836b;
+      --radius-card: 14px;
+      --radius-btn: 9px;
+      --radius-tag: 5px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html.dark, body.dark, .dark {
+      --canvas: #121521;
+      --card: #191d2d;
+      --subtle: #1f2438;
+      --ink: #eef1f8;
+      --muted: #9aa4bc;
+      --line: #282f46;
+      --line-strong: #343d5a;
+      --primary-soft-bg: rgba(104, 84, 223, 0.18);
+      --primary-soft-text: #cfc5ff;
+      --primary-soft-border: rgba(104, 84, 223, 0.35);
+      --success-bg: rgba(31, 122, 92, 0.18);
+      --success-text: #6cd6ad;
+      --success-border: rgba(31, 122, 92, 0.35);
+      --warning-bg: rgba(154, 103, 20, 0.2);
+      --warning-text: #f6c46c;
+      --warning-border: rgba(154, 103, 20, 0.38);
+      --danger-bg: rgba(180, 59, 82, 0.18);
+      --danger-text: #f395a6;
+      --danger-border: rgba(180, 59, 82, 0.38);
+      --info-bg: rgba(46, 102, 153, 0.2);
+      --info-text: #90c3f3;
+      --info-border: rgba(46, 102, 153, 0.38);
+      --neutral-bg: #23283d;
+      --neutral-text: #b7c0d4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    rapider-phone-input { display: block; width: 100%; }
+
+    /* Shell & Collapsible Suite Left Sidebar */
+    .shell { display: grid; grid-template-columns: 224px minmax(0, 1fr); min-height: 100vh; width: 100%; background: var(--canvas); transition: grid-template-columns 0.18s ease; }
+    .shell.sidebar-collapsed { grid-template-columns: 68px minmax(0, 1fr); }
+    aside.sidebar { background: var(--card); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 16px 12px; position: sticky; top: 0; height: 100vh; overflow-y: auto; z-index: 30; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 16px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+    button.brand { display: flex; align-items: center; gap: 10px; background: transparent; border: 0; padding: 4px; border-radius: 8px; cursor: pointer; color: var(--ink); text-align: left; min-width: 0; flex: 1; font-family: inherit; }
+    button.brand:hover { background: var(--subtle); }
+    .suite-icon-container { width: 32px; height: 32px; border-radius: 9px; background: var(--hero-bg); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .suite-expand-icon { display: none; }
+    aside.sidebar.sidebar-collapsed .suite-icon-container:hover .suite-logo-svg { display: none; }
+    aside.sidebar.sidebar-collapsed .suite-icon-container:hover .suite-expand-icon { display: inline-flex; }
+    .suite-meta { display: flex; flex-direction: column; min-width: 0; }
+    .suite-title { font-size: 13.5px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .suite-sub { font-size: 10.5px; color: var(--muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .sidebar-collapse-btn { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--line); background: var(--card); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .sidebar-collapse-btn:hover { color: var(--ink); background: var(--subtle); }
+    aside.sidebar.sidebar-collapsed .suite-meta,
+    aside.sidebar.sidebar-collapsed .sidebar-collapse-btn,
+    aside.sidebar.sidebar-collapsed .nav-section-title,
+    aside.sidebar.sidebar-collapsed .sidebar-label,
+    aside.sidebar.sidebar-collapsed .sidebar-footer-text { display: none !important; }
+    aside.sidebar.sidebar-collapsed .brand-row { justify-content: center; padding-left: 0; padding-right: 0; }
+    aside.sidebar.sidebar-collapsed .nav-link { justify-content: center; padding: 9px; }
+    .nav-section { margin-bottom: 16px; }
+    .nav-section-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0 10px 6px; }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; }
+    .nav-link { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #5b657d; font-size: 13px; font-weight: 500; transition: background 0.14s ease, color 0.14s ease; }
+    .nav-link:hover { background: var(--subtle); color: var(--ink); }
+    .nav-link.active { background: var(--primary-soft-bg); color: var(--primary-soft-text); font-weight: 600; }
+    .nav-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .sidebar-footer { margin-top: auto; padding: 12px 10px 4px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success-text); flex-shrink: 0; }
+    .shade { display: none; position: fixed; inset: 0; background: rgba(23, 33, 55, 0.42); z-index: 25; }
+
+    main { min-width: 0; width: 100%; box-sizing: border-box; background: var(--canvas); }
+    .page { width: 100%; max-width: 1520px; margin: 0 auto; padding: 24px 30px 56px; box-sizing: border-box; }
+
+    /* Controls & Buttons */
+    .control-select, .control-input, .control-textarea {
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      width: 100%;
+    }
+    .control-select, .control-input { height: 38px; padding: 0 11px; font-weight: 500; }
+    .control-select { font-weight: 600; cursor: pointer; }
+    .control-select.sm, .control-input.sm { height: 32px; font-size: 12.5px; width: auto; }
+    .control-textarea { padding: 10px 12px; line-height: 1.5; resize: vertical; min-height: 76px; }
+    .control-input:focus, .control-select:focus, .control-textarea:focus { outline: 2px solid var(--primary-soft-border); border-color: var(--primary); }
+    .control-input[readonly] { background: var(--subtle); color: var(--muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:hover:not(:disabled) { background: var(--subtle); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn.sm { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 7px; }
+    .btn.xs { height: 26px; padding: 0 9px; font-size: 11.5px; border-radius: 6px; }
+    .btn.icon-only { width: 30px; height: 30px; padding: 0; }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #ffffff !important; }
+    .btn.primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn.danger { background: var(--danger-solid); border-color: var(--danger-solid); color: #ffffff !important; }
+    .btn.danger:hover:not(:disabled) { background: var(--danger-solid-hover); }
+    .btn.soft-primary { background: var(--primary-soft-bg); border-color: var(--primary-soft-border); color: var(--primary-soft-text); }
+    .btn.soft-primary:hover:not(:disabled) { background: var(--primary-soft-border); }
+    .btn.ghost { border-color: transparent; background: transparent; }
+
+    /* Tags */
+    .tag { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: var(--radius-tag); font-size: 11px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; border: 1px solid transparent; flex-shrink: 0; }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral-text); }
+    .tag-info { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+    .tag-success { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+    .tag-warning { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+    .tag-primary { background: var(--primary-soft-bg); color: var(--primary-soft-text); border-color: var(--primary-soft-border); }
+    .tag-on-dark { background: rgba(255, 255, 255, 0.12); color: #ffffff; border-color: rgba(255, 255, 255, 0.22); }
+
+    /* Banners & Topbar */
+    .auditor-banner { display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; margin-bottom: 14px; border-radius: 10px; background: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-text); font-size: 12.5px; flex-wrap: wrap; }
+    .auditor-banner.show { display: flex; }
+
+    .composer-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mobile-menu { display: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); align-items: center; justify-content: center; cursor: pointer; }
+    .switcher-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
+    /* Page Header & Mode Switcher */
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+    .head-left { min-width: 0; flex: 1 1 360px; }
+    .eyebrow-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    h1.page-title { margin: 0 0 6px; font-size: 30px; line-height: 1.15; letter-spacing: -0.9px; font-weight: 700; color: var(--ink); }
+    .subtitle { margin: 0; font-size: 14px; color: var(--muted); max-width: 760px; }
+
+    .mode-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      flex-wrap: wrap;
+    }
+    .mode-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .mode-tab:hover { color: var(--ink); background: var(--subtle); }
+    .mode-tab.active { background: var(--primary); color: #ffffff !important; }
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+    .mode-tab.active .mode-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Split-Pane Composer Grid */
+    .composer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 18px;
+      align-items: start;
+    }
+    .composer-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .composer-rail { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 16px; min-width: 0; }
+
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); min-width: 0; overflow: hidden; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .panel-title { margin: 0; font-size: 14.5px; font-weight: 700; letter-spacing: -0.2px; display: flex; align-items: center; gap: 8px; }
+    .panel-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+    .panel-body { padding: 16px 18px; }
+
+    /* Quick-Fill Domain Presets */
+    .preset-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+    }
+    .preset-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-right: 4px; }
+    .preset-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--subtle);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .preset-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft-bg); }
+    .preset-chip.active { border-color: var(--primary); background: var(--primary-soft-bg); color: var(--primary-soft-text); }
+
+    /* Structured Form Grid */
+    .form-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .field input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    .field select,
+    .field textarea { width: 100%; }
+    .field-hint { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    .field-error { font-size: 11.5px; color: var(--danger-text); font-weight: 600; display: none; }
+    .field-error.show { display: block; }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* DQI Slider */
+    .dqi-control { display: flex; align-items: center; gap: 12px; }
+    .dqi-control input[type="range"] { flex: 1; accent-color: var(--primary); cursor: pointer; }
+    .dqi-control input[type="number"] { width: 78px !important; text-align: right; }
+
+    /* Contextual Callouts */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      border: 1px solid var(--line);
+      background: var(--subtle);
+    }
+    .callout.success { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
+    .callout.warning { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-text); }
+    .callout.danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+    .callout.info { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
+
+    /* Mode B: Unmapped FinSupplierBill Cards */
+    .bill-queue { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .bill-card {
+      text-align: left;
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .bill-card:hover { border-color: var(--primary); background: var(--subtle); }
+    .bill-card.selected { border-color: var(--primary); background: var(--primary-soft-bg); box-shadow: inset 0 0 0 1px var(--primary); }
+    .bill-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .bill-num { font-size: 13px; font-weight: 700; letter-spacing: -0.2px; }
+    .bill-supplier { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+    .bill-cat { font-size: 11.5px; color: var(--muted); }
+    .bill-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; border-top: 1px solid var(--line); font-size: 12px; }
+
+    /* Delta Comparison Card (BILL-2026-4410 EEIO vs PCF) */
+    .delta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    .delta-box { padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); }
+    .delta-box .lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .delta-box .val { font-size: 16px; font-weight: 700; margin-top: 2px; color: var(--ink); }
+    .delta-box .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Sticky Composer Footer */
+    .composer-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+    }
+    .foot-status { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+    .foot-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Right Sticky Rail: Dark Hero Calculation Preview */
+    .calc-hero {
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      color: var(--hero-text);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .calc-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hero-muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .calc-figure-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .calc-figure { font-size: 32px; font-weight: 700; letter-spacing: -1px; line-height: 1.05; color: #ffffff; }
+    .calc-unit { font-size: 13px; font-weight: 600; color: var(--hero-muted); }
+    .formula-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: #e6e9ff;
+      word-break: break-word;
+    }
+    .gas-bar { height: 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.14); overflow: hidden; display: flex; }
+    .gas-co2 { background: #8f7df5; }
+    .gas-ch4 { background: #3ec496; }
+    .gas-n2o { background: #f2b45d; }
+    .gas-legend { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--hero-muted); flex-wrap: wrap; }
+    .dual-scope2-box {
+      background: rgba(104, 84, 223, 0.22);
+      border: 1px solid rgba(173, 158, 255, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .dual-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    /* Governance Checklist */
+    .check-list { display: flex; flex-direction: column; gap: 8px; }
+    .check-item { display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line); background: var(--subtle); font-size: 12px; }
+    .check-dot { width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .check-dot.ok { background: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
+    .check-dot.warn { background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border); }
+    .check-dot.err { background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); }
+
+    /* Inline projectChannelMessage AI Co-Pilot */
+    .ai-prompts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .ai-prompt-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--subtle);
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .ai-prompt-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft-bg); }
+    .ai-thread { display: flex; flex-direction: column; gap: 10px; max-height: 290px; overflow-y: auto; margin-bottom: 10px; }
+    .ai-msg { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--subtle); font-size: 12.5px; line-height: 1.48; }
+    .ai-msg.assistant { background: var(--primary-soft-bg); border-color: var(--primary-soft-border); }
+    .ai-msg-head { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .ai-msg.assistant .ai-msg-head { color: var(--primary-soft-text); }
+    .ai-inline-form { display: flex; gap: 8px; }
+    .ai-inline-form input { flex: 1; min-width: 0; }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 28px 20px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 12px;
+      background: var(--subtle);
+    }
+    .empty-state strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .empty-state p { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+
+    /* Native <dialog> Modals */
+    dialog.modal {
+      margin: auto;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 0;
+      width: min(500px, calc(100vw - 32px));
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 22px 48px rgba(18, 22, 42, 0.28);
+    }
+    dialog.modal::backdrop { background: rgba(18, 22, 40, 0.52); backdrop-filter: blur(2px); }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+    .modal-head h2 { margin: 0 0 3px; font-size: 16px; font-weight: 700; }
+    .modal-head p { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .modal-body { padding: 18px 20px; font-size: 13px; line-height: 1.55; }
+    .modal-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--line); background: var(--subtle); }
+
+    /* Toast Rack */
+    .toast-rack { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: flex; flex-direction: column; gap: 8px; max-width: 390px; }
+    .toast { padding: 11px 14px; border-radius: 10px; background: var(--hero-bg); color: #ffffff; font-size: 12.5px; font-weight: 600; box-shadow: 0 10px 26px rgba(15, 20, 40, 0.25); }
+    .toast.success { background: #1c6b50; }
+    .toast.error { background: #a83248; }
+    .toast.warning { background: #8a5d12; }
+
+    @media (max-width: 1080px) {
+      .composer-grid { grid-template-columns: minmax(0, 1fr); }
+      .composer-rail { position: static; }
+    }
+    @media (max-width: 768px) {
+      .shell { grid-template-columns: minmax(0, 1fr) !important; }
+      aside.sidebar { position: fixed; left: 0; top: 0; width: 240px; transform: translateX(-100%); transition: transform 0.2s ease; }
+      .shell.mobile-nav-open aside.sidebar { transform: translateX(0); }
+      .shell.mobile-nav-open .shade { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 18px 16px 40px; }
+      .form-fields, .delta-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+      <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="appShell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" data-action="expand-sidebar" title="ESG Reporting">
+          <span class="suite-icon-container" aria-hidden="true">
+            <svg class="suite-logo-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            <svg class="suite-expand-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
+          <span class="suite-meta">
+            <span class="suite-title">ESG Reporting</span>
+            <span class="suite-sub">IND · Carbon Ledger</span>
+          </span>
+        </button>
+        <button type="button" class="sidebar-collapse-btn" data-action="collapse-sidebar" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+
+      <nav aria-label="Primary sections">
+        <div class="nav-section">
+          <div class="nav-section-title">Overview</div>
+          <div class="nav-list">
+            <a href="#/esg-dashboard" class="nav-link" data-route="esg-dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span class="sidebar-label">Climate &amp; ESG Command</span>
+            </a>
+            <a href="#/ghg-ledger" class="nav-link" data-route="ghg-ledger">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span class="sidebar-label">GHG Emissions Ledger</span>
+            </a>
+            <a href="#/activity-ingestion" class="nav-link active" data-route="activity-ingestion" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span class="sidebar-label">Activity &amp; Spend Feeds</span>
+            </a>
+          </div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Disclosures &amp; Targets</div>
+          <div class="nav-list">
+            <a href="#/esg-metrics" class="nav-link" data-route="esg-metrics">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span class="sidebar-label">E, S &amp; G Metric Hub</span>
+            </a>
+            <a href="#/disclosure-hub" class="nav-link" data-route="disclosure-hub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span class="sidebar-label">CSRD / ISSB Disclosures</span>
+            </a>
+            <a href="#/decarbonization-plan" class="nav-link" data-route="decarbonization-plan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+              <span class="sidebar-label">Net-Zero &amp; Abatement</span>
+            </a>
+          </div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Governance</div>
+          <div class="nav-list">
+            <a href="#/emission-factors" class="nav-link" data-route="emission-factors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <span class="sidebar-label">Emission Factor Library</span>
+            </a>
+            <a href="#/eac-certificates" class="nav-link" data-route="eac-certificates">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+              <span class="sidebar-label">Renewable EACs &amp; Offsets</span>
+            </a>
+            <a href="#/reporting-periods" class="nav-link" data-route="reporting-periods">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span class="sidebar-label">Boundaries &amp; Assurance</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="sidebar-footer-text" id="sidebarPeriodText">FY2026-ANNUAL · Internal review</span>
+      </div>
+    </aside>
+
+    <div class="shade" data-action="close-menu"></div>
+
+    <main id="main-content" style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <!-- External Auditor Read-Only Banner (AC-8) -->
+        <div class="auditor-banner" id="auditorBanner" role="status">
+          <span><strong>External Assurance Read-Only Mode (EsgExternalAuditor):</strong> Logging new activity, mapping supplier bills, and modifying DQI or factor assignments are disabled. Inspection remains active.</span>
+          <a href="#/reporting-periods" class="btn sm">Manage in Boundaries &amp; Assurance</a>
+        </div>
+
+        <!-- Composer Topbar -->
+        <div class="composer-topbar">
+          <div class="topbar-left">
+            <button type="button" class="mobile-menu" data-action="menu" aria-label="Open navigation">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <button type="button" class="btn sm" id="btnBackToFeeds">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              <span>Back to Activity Feeds</span>
+            </button>
+            <span class="switcher-label">Record:</span>
+            <label class="sr-only" for="recordSwitcher">Select existing activity record or create new</label>
+            <select id="recordSwitcher" class="control-select sm" aria-label="Select existing activity record or create new"></select>
+          </div>
+          <div class="topbar-right">
+            <span class="tag tag-neutral" id="headerPeriodBadge">FY2026-ANNUAL · OPERATIONAL_CONTROL</span>
+            <button type="button" class="btn sm" id="btnAskRapider" data-action="ai">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn sm" id="btnCloseDrawerTop" aria-label="Close drawer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <span>Close</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Editorial Header + Dual-Mode Switcher -->
+        <header class="page-head">
+          <div class="head-left">
+            <div class="eyebrow-row">
+              <span class="eyebrow">IND SUITE · DUAL-MODE ACTIVITY &amp; SPEND COMPOSER</span>
+              <span class="tag tag-primary" id="composerRecordTag">NEW RECORD</span>
+              <span class="tag tag-info">Dedupe: (Period, Source, ExtRef)</span>
+            </div>
+            <h1 class="page-title" id="composerHeading">Log / Map Activity Drawer</h1>
+            <p class="subtitle">Record facility combustion, fleet fuel, refrigerant recharges, or gap estimates — or map uncategorized AP supplier bills to CEDA EEIO and primary supplier PCF emission factors.</p>
+          </div>
+
+          <div class="mode-switcher" role="tablist" aria-label="Activity composer mode">
+            <button type="button" class="mode-tab active" id="tabModeManual" data-composer-mode="manual" role="tab" aria-selected="true">
+              <span>Log Manual / Facility Activity</span>
+            </button>
+            <button type="button" class="mode-tab" id="tabModeBillMapper" data-composer-mode="bill-mapper" role="tab" aria-selected="false">
+              <span>Map Uncategorized FinSupplierBill</span>
+              <span class="mode-badge tnum" id="unmappedBillsBadge">2</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Split-Pane Composer Workspace -->
+        <div class="composer-grid">
+          <!-- Left Primary Composer -->
+          <div class="composer-main">
+            <!-- Mode B: Uncategorized FinSupplierBill Queue & Mapper -->
+            <section id="panelModeBillMapper" style="display:none; flex-direction:column; gap:14px;">
+              <div class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="panel-title">Uncategorized &amp; Triage FinSupplierBill Queue</h2>
+                    <p class="panel-sub">Posted AP bills from <span class="mono">accpayable</span> awaiting Scope 3 category assignment, CEDA EEIO mapping, or supplier PCF upgrade.</p>
+                  </div>
+                  <label class="check-row" style="padding:5px 10px; font-size:12px;">
+                    <input type="checkbox" id="chkShowMappedBills" />
+                    <span>Show already mapped bills</span>
+                  </label>
+                </div>
+                <div class="panel-body">
+                  <div class="bill-queue" id="billQueueGrid"></div>
+                  <div class="empty-state" id="billQueueEmpty" style="display:none; margin-top:10px;">
+                    <strong>All posted AP supplier bills are mapped to emission factors</strong>
+                    <p>Zero unmapped FinSupplierBill records remain for this reporting cycle. Switch to Manual Activity logging to enter facility or fleet data.</p>
+                    <button type="button" class="btn sm primary" id="btnSwitchManualFromEmpty" style="color: #ffffff !important;">Switch to Manual Activity Log</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Selected Bill Provenance & AI Factor Recommendation Panel -->
+              <div class="panel" id="billMappingCard">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="panel-title" id="selectedBillTitle">Select a Supplier Bill Above</h2>
+                    <p class="panel-sub" id="selectedBillSub">Bill provenance, supplier PCF readiness, and AI EEIO classification.</p>
+                  </div>
+                  <button type="button" class="btn sm soft-primary" id="btnAiSuggestFactor" data-write>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+                    <span>AI Suggest EEIO Factor</span>
+                  </button>
+                </div>
+                <div class="panel-body" id="selectedBillBody"></div>
+              </div>
+            </section>
+
+            <!-- Mode A Quick-Fill Domain Presets -->
+            <div class="preset-strip" id="manualPresetsBar">
+              <span class="preset-label">Quick Presets:</span>
+              <button type="button" class="preset-chip" data-preset="gas">Stationary Gas (#194)</button>
+              <button type="button" class="preset-chip" data-preset="fleet">Mobile Fleet Diesel (AST-FLT-201)</button>
+              <button type="button" class="preset-chip" data-preset="refrigerant">R-410A Recharge (WO-2026-0812)</button>
+              <button type="button" class="preset-chip" data-preset="electricity">Grid Electricity (Dual Scope 2)</button>
+              <button type="button" class="preset-chip" data-preset="jv">Monterrey JV Equity Share (49.50%)</button>
+            </div>
+
+            <!-- Canonical Activity Form (Shared across Mode A & Mode B) -->
+            <form id="activityComposerForm" data-save-form novalidate style="display:flex; flex-direction:column; gap:16px;">
+              <!-- Section 1: Boundary & Source Provenance -->
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="panel-title">1. Reporting Boundary &amp; Source Provenance</h2>
+                    <p class="panel-sub">Enforces consolidation approach, entity ownership weight, and deduplication key <span class="mono">(reportingPeriodId, sourceType, externalSourceId)</span>.</p>
+                  </div>
+                  <span class="tag tag-neutral" id="boundaryWeightTag">100.00% OPERATIONAL_CONTROL</span>
+                </div>
+                <div class="panel-body">
+                  <div class="form-fields">
+                    <div class="field">
+                      <label for="fPeriod"><span>Reporting Period</span><span id="periodStatusBadge" class="tag tag-neutral">INTERNAL_REVIEW</span></label>
+                      <select id="fPeriod" class="control-select" required></select>
+                      <span class="field-hint" id="periodLockHint">Locked periods reject new entries unless restated.</span>
+                    </div>
+
+                    <div class="field">
+                      <label for="fSourceType">Source Channel (<span class="mono">sourceType</span>)</label>
+                      <select id="fSourceType" class="control-select" required>
+                        <option value="MANUAL_ESTIMATE">MANUAL_ESTIMATE (Facility Log / Gap Fill)</option>
+                        <option value="UTILITY_APP_194">UTILITY_APP_194 (#194 Smart Meter / Bill)</option>
+                        <option value="ASSET_FUEL_LOG">ASSET_FUEL_LOG (Fleet Telematics / Maintenance WO)</option>
+                        <option value="AP_BILL">AP_BILL (accpayable FinSupplierBill)</option>
+                        <option value="EXPENSE_CLAIM">EXPENSE_CLAIM (expenses Travel Feed)</option>
+                        <option value="SUPPLIER_PRIMARY">SUPPLIER_PRIMARY (ISO 14067 Primary PCF)</option>
+                      </select>
+                    </div>
+
+                    <div class="field">
+                      <label for="fLocation">Facility / Site (<span class="mono">HrLocation</span>)</label>
+                      <select id="fLocation" class="control-select"></select>
+                    </div>
+
+                    <div class="field">
+                      <label for="fLegalEntity">Legal Entity (<span class="mono">FinLegalEntity</span>)</label>
+                      <select id="fLegalEntity" class="control-select"></select>
+                    </div>
+
+                    <div class="field full" id="assetWoPickerField">
+                      <label for="fAssetOrWo">Linked Equipment / Maintenance Work Order (<span class="mono">OpsOperationsAsset</span> / <span class="mono">OpsMaintenanceWorkOrder</span>)</label>
+                      <select id="fAssetOrWo" class="control-select">
+                        <option value="">None — Enter external source reference manually</option>
+                      </select>
+                      <span class="field-hint">Auto-fills facility, fuel/refrigerant unit, and external reference for Scope 1 mobile fleet and fugitive logs.</span>
+                    </div>
+
+                    <div class="field">
+                      <label for="fReferenceNo">Activity Reference (<span class="mono">referenceNo</span>)</label>
+                      <input type="text" id="fReferenceNo" class="control-input mono" placeholder="ACT-2026-012" required />
+                      <span class="field-error" id="errReferenceNo">Activity reference number is required.</span>
+                    </div>
+
+                    <div class="field">
+                      <label for="fExternalRef">External Source ID (<span class="mono">externalSourceId</span>)</label>
+                      <input type="text" id="fExternalRef" class="control-input mono" placeholder="UB-194-2026-9104 / BILL-2026-4675 / WO-2026-0812" />
+                    </div>
+
+                    <div class="field">
+                      <label for="fActivityDate">Activity Date (<span class="mono">activityDate</span>)</label>
+                      <input type="date" id="fActivityDate" class="control-input" required />
+                    </div>
+
+                    <div class="field">
+                      <label for="fMappingStatus">Staging Workflow State (<span class="mono">mappingStatus</span>)</label>
+                      <select id="fMappingStatus" class="control-select">
+                        <option value="MAPPED">MAPPED (Ready for Ledger Calculation)</option>
+                        <option value="UNMAPPED">UNMAPPED (Pending Factor Assignment)</option>
+                        <option value="ANOMALY_HOLD">ANOMALY_HOLD (&gt;3&sigma; Outlier — Routed to WorkItem)</option>
+                        <option value="CALCULATED">CALCULATED (Linked to Ledger Entry)</option>
+                      </select>
+                    </div>
+
+                    <div class="field full">
+                      <div class="callout info" id="dedupeBanner">
+                        <div>
+                          <strong>Deduplication Guard:</strong> Key <span class="mono" id="dedupeKeyPreview">FY2026-ANNUAL · MANUAL_ESTIMATE · NEW</span> is unique — zero duplicate activity records detected.
+                        </div>
+                        <span class="tag tag-success" id="dedupeStatusTag">UNIQUE</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Section 2: GHG Scope, Quantity, Spend & DQI -->
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="panel-title">2. GHG Scope, Quantity, Spend &amp; Data Quality (DQI)</h2>
+                    <p class="panel-sub">Supports physical activity, spend-based EEIO (<span class="mono">USD</span>), and statistical outlier / gap estimation controls.</p>
+                  </div>
+                  <span class="tag tag-neutral tnum" id="dqiTierBadge">DQI 2.0 · Physical</span>
+                </div>
+                <div class="panel-body">
+                  <div class="form-fields">
+                    <div class="field">
+                      <label for="fScope">GHG Protocol Scope (<span class="mono">scope</span>)</label>
+                      <select id="fScope" class="control-select" required>
+                        <option value="SCOPE_1">SCOPE_1 (Direct Combustion, Fleet &amp; Fugitive)</option>
+                        <option value="SCOPE_2">SCOPE_2 (Purchased Electricity, Steam &amp; Cooling)</option>
+                        <option value="SCOPE_3">SCOPE_3 (Value Chain Categories 1–15)</option>
+                      </select>
+                    </div>
+
+                    <div class="field" id="scope3CatField" style="display:none;">
+                      <label for="fScope3Category">Scope 3 Category (<span class="mono">1..15</span>)</label>
+                      <select id="fScope3Category" class="control-select">
+                        <option value="1">Cat 1 — Purchased Goods &amp; Services</option>
+                        <option value="2">Cat 2 — Capital Goods</option>
+                        <option value="3">Cat 3 — Fuel- &amp; Energy-Related Activities</option>
+                        <option value="4">Cat 4 — Upstream Transportation &amp; Distribution</option>
+                        <option value="5">Cat 5 — Waste Generated in Operations</option>
+                        <option value="6">Cat 6 — Business Travel</option>
+                        <option value="7">Cat 7 — Employee Commuting</option>
+                        <option value="8">Cat 8 — Upstream Leased Assets</option>
+                        <option value="9">Cat 9 — Downstream Transportation &amp; Distribution</option>
+                        <option value="10">Cat 10 — Processing of Sold Products</option>
+                        <option value="11">Cat 11 — Use of Sold Products</option>
+                        <option value="12">Cat 12 — End-of-Life Treatment of Sold Products</option>
+                        <option value="13">Cat 13 — Downstream Leased Assets</option>
+                        <option value="14">Cat 14 — Franchises</option>
+                        <option value="15">Cat 15 — Investments</option>
+                      </select>
+                    </div>
+
+                    <div class="field">
+                      <label for="fRawQty">Activity Quantity (<span class="mono">rawQuantity</span>)</label>
+                      <input type="number" step="any" min="0" id="fRawQty" class="control-input tnum" placeholder="0.00" required />
+                      <span class="field-error" id="errRawQty">Enter a non-negative quantity.</span>
+                    </div>
+
+                    <div class="field">
+                      <label for="fRawUnit">Activity Unit (<span class="mono">rawUnit</span>)</label>
+                      <select id="fRawUnit" class="control-select">
+                        <option value="therm">therm (Natural Gas)</option>
+                        <option value="gallon">gallon (Diesel / Gasoline)</option>
+                        <option value="kg">kg (Refrigerants / Mass)</option>
+                        <option value="MWh">MWh (Grid Electricity / Steam)</option>
+                        <option value="tonne">tonne (Physical Material Weight)</option>
+                        <option value="USD">USD (Spend-Based EEIO)</option>
+                        <option value="passenger_km">passenger_km (Business Travel)</option>
+                        <option value="tonne_km">tonne_km (Freight Logistics)</option>
+                      </select>
+                    </div>
+
+                    <div class="field">
+                      <label for="fSpendUsd">Spend Amount USD (<span class="mono">spendAmountUsd</span>)</label>
+                      <input type="number" step="0.01" min="0" id="fSpendUsd" class="control-input tnum" placeholder="0.00" />
+                    </div>
+
+                    <div class="field">
+                      <label for="fDqiInput">Data Quality Score (<span class="mono">1.0</span> Best – <span class="mono">5.0</span> Est.)</label>
+                      <div class="dqi-control">
+                        <input type="range" id="fDqiRange" min="1" max="5" step="0.1" value="2.0" aria-label="Data quality score slider" />
+                        <input type="number" id="fDqiInput" min="1" max="5" step="0.1" value="2.0" class="control-input tnum" />
+                      </div>
+                    </div>
+
+                    <div class="field full">
+                      <label class="check-row" for="fIsGapEstimate">
+                        <input type="checkbox" id="fIsGapEstimate" />
+                        <span>
+                          <strong>Flag as Statistical Gap Estimation (ESG-011)</strong><br />
+                          <span class="field-hint">Marks missing meter/invoice coverage estimated via prior-year intensity or floor-area proxy; documents estimation methodology for assurance review.</span>
+                        </span>
+                      </label>
+                    </div>
+
+                    <div class="field full" id="outlierAlertBox" style="display:none;">
+                      <div class="callout warning">
+                        <div>
+                          <strong>Statistical Outlier / Hold Detected (&gt;3&sigma;):</strong>
+                          <span id="outlierAlertText">This spend or quantity exceeds normal facility variance and blocks CSRD assurance until reviewed or upgraded to a supplier PCF.</span>
+                        </div>
+                        <button type="button" class="btn sm" id="btnRouteAnomalyWorkItem" data-write>Route Anomaly WorkItem</button>
+                      </div>
+                    </div>
+
+                    <div class="field full">
+                      <label for="fDescription">Activity Notes &amp; Methodology Context</label>
+                      <textarea id="fDescription" class="control-textarea" placeholder="Document meter ID, vehicle fleet batch, PO/bill reference, or gap estimation rationale..."></textarea>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Section 3: Emission Factor Pinning & Contact Verification -->
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="panel-title">3. Emission Factor Assignment &amp; Contact Verification</h2>
+                    <p class="panel-sub">Select a versioned <span class="mono">IndEmissionFactor</span> and verify the facility EHS or supplier sustainability contact phone.</p>
+                  </div>
+                  <a href="#/emission-factors" class="btn sm">Open Factor Library</a>
+                </div>
+                <div class="panel-body">
+                  <div class="form-fields">
+                    <div class="field full">
+                      <label for="fFactorSelect"><span>Pinned Emission Factor (<span class="mono">IndEmissionFactor</span>)</span><span id="factorUnitMatchBadge" class="tag tag-neutral">UNIT MATCH</span></label>
+                      <select id="fFactorSelect" class="control-select"></select>
+                      <span class="field-hint" id="factorHintText">Factors are ordered with matching Scope and Activity Unit at the top.</span>
+                    </div>
+
+                    <div class="field">
+                      <label for="fSupplierSelect">Supplier Profile (<span class="mono">OpsSupplierProfile</span>)</label>
+                      <select id="fSupplierSelect" class="control-select">
+                        <option value="">None (Internal Facility / Utility Feed)</option>
+                      </select>
+                    </div>
+
+                    <div class="field">
+                      <label for="fEvidenceRef">Evidence / Certificate Drive Reference</label>
+                      <input type="text" id="fEvidenceRef" class="control-input mono" placeholder="drive://ap/2026/BILL-2026-4675-helios.pdf" />
+                    </div>
+
+                    <div class="field full">
+                      <label for="contactPhoneInput">Facility EHS / Supplier Sustainability Verification Phone</label>
+                      <rapider-phone-input id="contactPhoneInput" default-country="US"></rapider-phone-input>
+                      <span class="field-hint">Canonical international E.164 phone verification for supplier PCF follow-up or facility meter sign-off.</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Sticky Footer Action Bar (Mandatory AC-12 Drawer Lifecycle) -->
+              <div class="composer-foot">
+                <div class="foot-status">
+                  <span class="tag tag-neutral" id="footModeBadge">MODE A · MANUAL LOG</span>
+                  <span id="composerDirtyHint">Ready to stage or map activity into active reporting boundary.</span>
+                </div>
+                <div class="foot-actions">
+                  <button type="button" class="btn" id="btnResetForm">Reset</button>
+                  <button type="button" class="btn" id="btnCancelDrawer">Cancel</button>
+                  <button type="submit" class="btn primary" id="btnSaveDrawer" data-write style="color: #ffffff !important;">Save &amp; Stage Activity</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Sticky Rail: Live Calculation Preview, Governance & AI Co-Pilot -->
+          <aside class="composer-rail" aria-label="Calculation preview and grounded AI factor co-pilot">
+            <!-- Live Dark Hero Carbon Calculation Preview -->
+            <section class="calc-hero" aria-label="Live carbon calculation preview">
+              <div class="calc-kicker">
+                <span>LIVE CALCULATION PREVIEW (DECIMAL128)</span>
+                <span class="tag tag-on-dark" id="heroGwpBadge">IPCC_AR6</span>
+              </div>
+              <div class="calc-figure-row">
+                <span class="calc-figure tnum" id="heroTonnesValue">0.00</span>
+                <span class="calc-unit">gross tCO2e</span>
+              </div>
+              <div class="formula-box mono" id="heroFormulaTrace">(0.00 unit * 0.0000 kgCO2e/unit) / 1000 * 100.00%</div>
+              <div>
+                <div class="gas-bar" aria-label="CO2, CH4, N2O breakdown">
+                  <div class="gas-co2" id="gasBarCo2" style="width:98%"></div>
+                  <div class="gas-ch4" id="gasBarCh4" style="width:1%"></div>
+                  <div class="gas-n2o" id="gasBarN2o" style="width:1%"></div>
+                </div>
+                <div class="gas-legend" style="margin-top:6px;">
+                  <span id="gasLegendCo2">CO2: 98.0%</span>
+                  <span id="gasLegendCh4">CH4: 1.0%</span>
+                  <span id="gasLegendN2o">N2O: 1.0%</span>
+                </div>
+              </div>
+              <div class="dual-scope2-box" id="dualScope2Preview" style="display:none;">
+                <div style="font-weight:700; color:#ffffff;">Dual Scope 2 Mandatory Output (AC-2)</div>
+                <div class="dual-row">
+                  <span>Location-Based Grid Avg:</span>
+                  <strong class="tnum" id="dualLocTonnes">0.00 tCO2e</strong>
+                </div>
+                <div class="dual-row">
+                  <span>Market-Based (Residual / EAC):</span>
+                  <strong class="tnum" id="dualMktTonnes">0.00 tCO2e</strong>
+                </div>
+                <a href="#/eac-certificates" style="color:#cfc5ff; font-size:11.5px; font-weight:600; text-decoration:underline;">Allocate RECs / GOs in Renewable EACs &rarr;</a>
+              </div>
+              <div class="dual-scope2-box" id="equityShareCallout" style="display:none;">
+                <div style="font-weight:700; color:#ffffff;">Equity-Share Consolidation (AC-4)</div>
+                <div id="equityShareDetail">Applying 49.50% ownership weight for Monterrey Powertrain JV (LE-JV-MX).</div>
+              </div>
+            </section>
+
+            <!-- Governance & Pre-Save Checklist -->
+            <section class="panel" aria-label="Pre-save governance checks">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Pre-Save Governance Checks</h2>
+                  <p class="panel-sub">Deterministic audit gates before staging.</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="check-list" id="governanceChecklist"></div>
+              </div>
+            </section>
+
+            <!-- Inline projectChannelMessage Grounded AI Factor Co-Pilot -->
+            <section class="panel" aria-label="Grounded AI spend-to-factor co-pilot">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Grounded AI Factor Co-Pilot</h2>
+                  <p class="panel-sub">Cites verified <span class="mono">EF-*</span>, <span class="mono">BILL-*</span> &amp; <span class="mono">ACT-*</span> records via <span class="mono">projectChannelMessage</span>.</p>
+                </div>
+                <span class="tag tag-primary">ESG-026</span>
+              </div>
+              <div class="panel-body">
+                <div class="ai-prompts">
+                  <button type="button" class="ai-prompt-btn" data-ai-prompt="Suggest the closest CEDA EEIO emission factor for BILL-2026-4675 (Helios Coolants, $78,400).">Suggest BILL-2026-4675 Factor</button>
+                  <button type="button" class="ai-prompt-btn" data-ai-prompt="Compare SPEND_EEIO vs EF-PCF-ARCSTEEL-2026 primary supplier PCF for BILL-2026-4410.">Compare BILL-2026-4410 PCF</button>
+                  <button type="button" class="ai-prompt-btn" data-ai-prompt="Recommend Scope 3 Category and factor for BILL-2026-4711 ($215,000 tooling).">Map BILL-2026-4711 Capex</button>
+                </div>
+                <div class="ai-thread" id="aiThreadMessages"></div>
+                <form class="ai-inline-form" id="aiInlineForm" data-ai-inline>
+                  <label class="sr-only" for="aiInlineInput">Ask ESG Factor Co-Pilot</label>
+                  <input type="text" id="aiInlineInput" class="control-input" placeholder="Ask about NAICS/CEDA factor or PCF..." />
+                  <button type="submit" class="btn primary" id="btnSendAiInline" style="color: #ffffff !important;">Ask</button>
+                </form>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Custom Confirmation Modal (Zero Native alert/confirm/prompt) -->
+  <dialog class="modal" id="confirmDialog" aria-labelledby="confirmTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="confirmTitle">Confirm Action</h2>
+        <p id="confirmSubtitle">Review before proceeding.</p>
+      </div>
+      <button type="button" class="btn sm ghost" data-close-dialog="confirmDialog" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body" id="confirmBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="btnCancelConfirm" data-close-dialog="confirmDialog">Cancel</button>
+      <button type="button" class="btn primary" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+    </div>
+  </dialog>
+
+  <div class="toast-rack" id="toastRack" aria-live="polite"></div>
+
+  <script data-collapsible-sidebar>
+    (function () {
+      var shell = document.getElementById('appShell');
+      var sidebar = document.getElementById('suiteSidebar');
+      var STORAGE_KEY = 'rapider_sidebar_collapsed';
+      function setCollapsed(collapsed) {
+        if (!shell || !sidebar) return;
+        shell.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+        sidebar.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+        shell.style.gridTemplateColumns = collapsed ? '68px minmax(0,1fr)' : '224px minmax(0,1fr)';
+        try { localStorage.setItem(STORAGE_KEY, collapsed ? 'true' : 'false'); } catch (_) {}
+      }
+      try { if (localStorage.getItem(STORAGE_KEY) === 'true') setCollapsed(true); } catch (_) {}
+      window.addEventListener('click', function (ev) {
+        var target = ev.target && ev.target.closest ? ev.target.closest('[data-action]') : null;
+        if (!target) return;
+        var action = target.getAttribute('data-action');
+        if (action === 'menu') { ev.preventDefault(); if (shell) shell.classList.toggle('mobile-nav-open'); }
+        else if (action === 'close-menu') { if (shell) shell.classList.remove('mobile-nav-open'); }
+        else if (action === 'collapse-sidebar') { ev.preventDefault(); ev.stopPropagation(); setCollapsed(true); }
+        else if (action === 'expand-sidebar') {
+          if (sidebar && sidebar.classList.contains('sidebar-collapsed')) { ev.preventDefault(); ev.stopPropagation(); setCollapsed(false); }
+        }
+      }, true);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var PREVIEW_SEED = {
+        periods: [
+          { id: 'pv-per-fy26-annual', code: 'FY2026-ANNUAL', name: 'FY2026 Corporate Carbon & CSRD Reporting Cycle', consolidationApproach: 'OPERATIONAL_CONTROL', gwpStandard: 'IPCC_AR6', status: 'INTERNAL_REVIEW', version: 2 },
+          { id: 'pv-per-fy26-eqshare', code: 'FY2026-EQSHARE', name: 'FY2026 Equity-Share JV Consolidation View', consolidationApproach: 'EQUITY_SHARE', gwpStandard: 'IPCC_AR6', status: 'DATA_COLLECTION', version: 1 },
+          { id: 'pv-per-fy25-annual', code: 'FY2025-ANNUAL', name: 'FY2025 Annual Statutory ESG Inventory', consolidationApproach: 'OPERATIONAL_CONTROL', gwpStandard: 'IPCC_AR6', status: 'EXTERNAL_ASSURANCE', version: 2 },
+          { id: 'pv-per-fy24-base', code: 'FY2024-BASE', name: 'FY2024 SBTi Base Year (Operational Control)', consolidationApproach: 'OPERATIONAL_CONTROL', gwpStandard: 'IPCC_AR6', status: 'LOCKED_PUBLISHED', version: 3 }
+        ],
+        legalEntities: [
+          { id: 'pv-le-us', code: 'LE-HQ-US', name: 'VeroGrid Industrial Systems Inc.', countryCode: 'US', ownershipPct: 100 },
+          { id: 'pv-le-de', code: 'LE-EU-DE', name: 'VeroGrid Precision GmbH', countryCode: 'DE', ownershipPct: 100 },
+          { id: 'pv-le-mx', code: 'LE-JV-MX', name: 'VeroGrid-Sierra Powertrain JV S.A. de C.V.', countryCode: 'MX', ownershipPct: 49.5 },
+          { id: 'pv-le-sg', code: 'LE-APAC-SG', name: 'VeroGrid Asia-Pacific Pte. Ltd.', countryCode: 'SG', ownershipPct: 100 }
+        ],
+        locations: [
+          { id: 'pv-loc-aus', code: 'LOC-AUS-01', name: 'Austin Advanced Manufacturing Plant', region: 'TX (US-ERCOT · High Water-Stress Basin)', legalEntityId: 'pv-le-us', contactPhone: '+15125550188' },
+          { id: 'pv-loc-chi', code: 'LOC-CHI-02', name: 'Chicago Corporate HQ & R&D Center', region: 'IL (US-RFCW)', legalEntityId: 'pv-le-us', contactPhone: '+13125550142' },
+          { id: 'pv-loc-mun', code: 'LOC-MUN-03', name: 'Munich Robotics Assembly Works', region: 'BY (DE-LU)', legalEntityId: 'pv-le-de', contactPhone: '+49895550192' },
+          { id: 'pv-loc-mty', code: 'LOC-MTY-04', name: 'Monterrey Powertrain JV Foundry', region: 'NL (MX-NE)', legalEntityId: 'pv-le-mx', contactPhone: '+52815550133' },
+          { id: 'pv-loc-sgp', code: 'LOC-SGP-05', name: 'Singapore Logistics & APAC Hub', region: 'SG (SG-EMA)', legalEntityId: 'pv-le-sg', contactPhone: '+6565550145' }
+        ],
+        suppliers: [
+          { id: 'pv-sup-stl', supplierCode: 'SUP-STL-001', name: 'ArcSteel Alloys North America', phoneE164: '+14125550171', verificationState: 'PCF_PENDING_REVIEW', categories: 'Structural Steel & Cold-Rolled Coil' },
+          { id: 'pv-sup-alu', supplierCode: 'SUP-ALU-002', name: 'NordAlu Smelting AG', phoneE164: '+492115550182', verificationState: 'VERIFIED', categories: 'Low-Carbon Primary Aluminum Billet' },
+          { id: 'pv-sup-log', supplierCode: 'SUP-LOG-003', name: 'Maersk-Pacific Intermodal Freight', phoneE164: '+6565550145', verificationState: 'VERIFIED', categories: 'Upstream Ocean & Intermodal Rail Freight' },
+          { id: 'pv-sup-cld', supplierCode: 'SUP-CLD-004', name: 'Stratus Cloud Infrastructure Inc.', phoneE164: '+12065550164', verificationState: 'VERIFIED', categories: 'Cloud Hosting & Enterprise Compute' },
+          { id: 'pv-sup-chm', supplierCode: 'SUP-CHM-005', name: 'Helios Industrial Lubricants & Coolants', phoneE164: '+52815550133', verificationState: 'SURVEY_DISPATCHED', categories: 'Industrial Coolants & Dielectric Fluids' }
+        ],
+        bills: [
+          { id: 'pv-bill-4675', billNumber: 'BILL-2026-4675', supplierId: 'pv-sup-chm', supplierRef: 'SUP-CHM-005', poNumber: 'PO-2026-2135', billDate: '2026-05-18', currency: 'USD', totalAmount: 78400, status: 'POSTED', matchedStatus: 'THREE_WAY_MATCHED', category: 'Industrial Chemicals & Coolants', ocrExtractionConfidence: 0.96, fileAttachmentRef: 'drive://ap/2026/BILL-2026-4675-helios.pdf', notes: 'Unmapped Scope 3 Cat 1 chemical spend queued for NAICS/CEDA factor assignment.' },
+          { id: 'pv-bill-4711', billNumber: 'BILL-2026-4711', supplierId: 'pv-sup-stl', supplierRef: 'SUP-STL-001', poNumber: 'PO-2026-2190', billDate: '2026-05-26', currency: 'USD', totalAmount: 215000, status: 'POSTED', matchedStatus: 'THREE_WAY_MATCHED', category: 'Capital Machinery Tooling - Cat 2', ocrExtractionConfidence: 0.97, fileAttachmentRef: 'drive://ap/2026/BILL-2026-4711-capex.pdf', notes: 'Capital stamping press dies queued for Scope 3 Category 2 mapping.' },
+          { id: 'pv-bill-4410', billNumber: 'BILL-2026-4410', supplierId: 'pv-sup-stl', supplierRef: 'SUP-STL-001', poNumber: 'PO-2026-1892', billDate: '2026-04-08', currency: 'USD', totalAmount: 480000, status: 'POSTED', matchedStatus: 'THREE_WAY_MATCHED', category: 'Raw Materials - Structural Steel', ocrExtractionConfidence: 0.99, fileAttachmentRef: 'drive://ap/2026/BILL-2026-4410-arcsteel.pdf', notes: '539.33 metric tons cold-rolled structural steel; ISO 14067 primary PCF submitted pending ESG review.' },
+          { id: 'pv-bill-4488', billNumber: 'BILL-2026-4488', supplierId: 'pv-sup-alu', supplierRef: 'SUP-ALU-002', poNumber: 'PO-2026-1940', billDate: '2026-04-18', currency: 'EUR', totalAmount: 312500, status: 'POSTED', matchedStatus: 'THREE_WAY_MATCHED', category: 'Raw Materials - Primary Aluminum', ocrExtractionConfidence: 0.98, fileAttachmentRef: 'drive://ap/2026/BILL-2026-4488-nordalu.pdf', notes: '210 tonnes hydro-smelted primary aluminum billet covered by verified supplier PCF.' },
+          { id: 'pv-bill-4602', billNumber: 'BILL-2026-4602', supplierId: 'pv-sup-cld', supplierRef: 'SUP-CLD-004', poNumber: 'PO-2026-2088', billDate: '2026-05-05', currency: 'USD', totalAmount: 142800, status: 'POSTED', matchedStatus: 'TWO_WAY_MATCHED', category: 'Cloud Hosting & Compute', ocrExtractionConfidence: 0.99, fileAttachmentRef: 'drive://ap/2026/BILL-2026-4602-stratus.pdf', notes: 'Enterprise ERP & telemetry cloud clusters; mapped via CEDA EEIO Cloud factor.' }
+        ],
+        assets: [
+          { id: 'pv-ast-flt', assetTag: 'AST-FLT-201', name: 'Midwest Regional Diesel Delivery Fleet (14 Trucks)', assetClass: 'Mobile Fleet', facilityId: 'pv-loc-chi', defaultUnit: 'gallon', defaultScope: 'SCOPE_1', defaultFactorCode: 'EF-EPA-DSL-2026', defaultQty: 38400 },
+          { id: 'pv-ast-chl', assetTag: 'AST-CHL-102', name: 'Austin Centrifugal Chiller Unit B (R-410A)', assetClass: 'HVAC & Refrigeration', facilityId: 'pv-loc-aus', defaultUnit: 'kg', defaultScope: 'SCOPE_1', defaultFactorCode: 'EF-IPCC-R410A-AR6', defaultQty: 18.5 },
+          { id: 'pv-ast-blr', assetTag: 'AST-BLR-101', name: 'Austin Natural Gas Steam Boiler #1', assetClass: 'Stationary Combustion', facilityId: 'pv-loc-aus', defaultUnit: 'therm', defaultScope: 'SCOPE_1', defaultFactorCode: 'EF-EPA-NG-2026', defaultQty: 145000 },
+          { id: 'pv-ast-gen', assetTag: 'AST-GEN-401', name: 'Monterrey Backup Diesel Generator 750 kVA', assetClass: 'Stationary Combustion', facilityId: 'pv-loc-mty', defaultUnit: 'gallon', defaultScope: 'SCOPE_1', defaultFactorCode: 'EF-EPA-DSL-2026', defaultQty: 6400 }
+        ],
+        workOrders: [
+          { id: 'pv-wo-0812', workOrderNumber: 'WO-2026-0812', assetId: 'pv-ast-chl', type: 'CORRECTIVE_REFRIGERANT_RECHARGE', facilityLocationId: 'pv-loc-aus', scheduledDate: '2026-04-14', actualPartsCost: 1480 },
+          { id: 'pv-wo-0944', workOrderNumber: 'WO-2026-0944', assetId: 'pv-ast-chl', type: 'PREVENTIVE_REFRIGERANT_CHECK', facilityLocationId: 'pv-loc-mun', scheduledDate: '2026-05-03', actualPartsCost: 420 }
+        ],
+        factors: [
+          { id: 'pv-ef-ng', factorCode: 'EF-EPA-NG-2026', name: 'EPA Stationary Natural Gas Combustion (2026 Hub)', sourceAuthority: 'EPA', releaseYear: 2026, scope: 'SCOPE_1', scope3Category: null, activityUnit: 'therm', co2Factor: 5.302, ch4Factor: 0.0028, n2oFactor: 0.0027, totalKgCo2ePerUnit: 5.3075, regionCode: 'US', status: 'ACTIVE', version: 2 },
+          { id: 'pv-ef-dsl', factorCode: 'EF-EPA-DSL-2026', name: 'EPA Mobile & Stationary Distillate Fuel Oil #2 (Diesel)', sourceAuthority: 'EPA', releaseYear: 2026, scope: 'SCOPE_1', scope3Category: null, activityUnit: 'gallon', co2Factor: 10.18, ch4Factor: 0.014, n2oFactor: 0.026, totalKgCo2ePerUnit: 10.22, regionCode: 'US', status: 'ACTIVE', version: 1 },
+          { id: 'pv-ef-r410', factorCode: 'EF-IPCC-R410A-AR6', name: 'IPCC AR6 Refrigerant Blend R-410A Fugitive Leakage', sourceAuthority: 'CUSTOM', releaseYear: 2026, scope: 'SCOPE_1', scope3Category: null, activityUnit: 'kg', co2Factor: 0, ch4Factor: 0, n2oFactor: 0, totalKgCo2ePerUnit: 2255.5, regionCode: 'GLOBAL', status: 'ACTIVE', version: 1 },
+          { id: 'pv-ef-ercot-loc', factorCode: 'EF-EGRID-ERCOT-LOC-2026', name: 'US EPA eGRID ERCOT Texas Grid Average (Location-Based)', sourceAuthority: 'EGRID', releaseYear: 2026, scope: 'SCOPE_2_LOCATION', scope3Category: null, activityUnit: 'MWh', co2Factor: 371.1, ch4Factor: 1.1, n2oFactor: 1.2, totalKgCo2ePerUnit: 373.4, regionCode: 'US-ERCOT', status: 'ACTIVE', version: 3 },
+          { id: 'pv-ef-ercot-res', factorCode: 'EF-EGRID-ERCOT-RES-2026', name: 'Green-e ERCOT Residual Mix Factor (Market-Based Uncovered)', sourceAuthority: 'EGRID', releaseYear: 2026, scope: 'SCOPE_2_RESIDUAL', scope3Category: null, activityUnit: 'MWh', co2Factor: 410.2, ch4Factor: 1.15, n2oFactor: 1.25, totalKgCo2ePerUnit: 412.6, regionCode: 'US-ERCOT', status: 'ACTIVE', version: 2 },
+          { id: 'pv-ef-iea-de', factorCode: 'EF-IEA-DE-LOC-2026', name: 'IEA Germany National Electricity Grid Factor (DE-LU)', sourceAuthority: 'IEA', releaseYear: 2026, scope: 'SCOPE_2_LOCATION', scope3Category: null, activityUnit: 'MWh', co2Factor: 347.2, ch4Factor: 0.85, n2oFactor: 0.95, totalKgCo2ePerUnit: 349.0, regionCode: 'DE', status: 'ACTIVE', version: 1 },
+          { id: 'pv-ef-steel', factorCode: 'EF-CEDA-STEEL-2026', name: 'CEDA v2026 EEIO Iron & Steel Mills Spend Factor (NAICS 331110)', sourceAuthority: 'CEDA_EEIO', releaseYear: 2026, scope: 'SCOPE_3', scope3Category: 1, activityUnit: 'USD', co2Factor: 1.142, ch4Factor: 0.029, n2oFactor: 0.014, totalKgCo2ePerUnit: 1.185, regionCode: 'US', status: 'ACTIVE', version: 1 },
+          { id: 'pv-ef-cloud', factorCode: 'EF-CEDA-CLOUD-2026', name: 'CEDA v2026 EEIO Data Processing & Cloud Hosting (NAICS 518210)', sourceAuthority: 'CEDA_EEIO', releaseYear: 2026, scope: 'SCOPE_3', scope3Category: 1, activityUnit: 'USD', co2Factor: 0.1815, ch4Factor: 0.0015, n2oFactor: 0.001, totalKgCo2ePerUnit: 0.184, regionCode: 'US', status: 'ACTIVE', version: 1 },
+          { id: 'pv-ef-air', factorCode: 'EF-DEFRA-AIR-2026', name: 'DEFRA Business Air Travel (International Avg w/ Radiative Forcing)', sourceAuthority: 'DEFRA', releaseYear: 2026, scope: 'SCOPE_3', scope3Category: 6, activityUnit: 'passenger_km', co2Factor: 0.1912, ch4Factor: 0.0001, n2oFactor: 0.0017, totalKgCo2ePerUnit: 0.193, regionCode: 'GLOBAL', status: 'ACTIVE', version: 1 },
+          { id: 'pv-ef-nordalu', factorCode: 'EF-PCF-NORDALU-2026', name: 'NordAlu Smelting AG — Hydro Primary Aluminum Billet PCF (ISO 14067)', sourceAuthority: 'SUPPLIER_PCF', releaseYear: 2026, scope: 'SCOPE_3', scope3Category: 1, activityUnit: 'tonne', co2Factor: 4095, ch4Factor: 18, n2oFactor: 7, totalKgCo2ePerUnit: 4120, regionCode: 'DE', supplierProfileId: 'pv-sup-alu', status: 'ACTIVE', version: 1 },
+          { id: 'pv-ef-arcsteel', factorCode: 'EF-PCF-ARCSTEEL-2026', name: 'ArcSteel Alloys — Electric Arc Furnace Structural Steel PCF (Pending Review)', sourceAuthority: 'SUPPLIER_PCF', releaseYear: 2026, scope: 'SCOPE_3', scope3Category: 1, activityUnit: 'tonne', co2Factor: 878, ch4Factor: 8.5, n2oFactor: 3.5, totalKgCo2ePerUnit: 890, regionCode: 'US', supplierProfileId: 'pv-sup-stl', status: 'DRAFT', version: 1 }
+        ],
+        activities: [
+          { id: 'pv-act-010', referenceNo: 'ACT-2026-010', reportingPeriodId: 'pv-per-fy26-annual', sourceType: 'AP_BILL', scope: 'SCOPE_3', scope3Category: 1, activityDate: '2026-05-18', rawQuantity: 78400, rawUnit: 'USD', spendAmountUsd: 78400, dataQualityScore: 4.5, mappingStatus: 'UNMAPPED', legalEntityId: 'pv-le-mx', locationId: 'pv-loc-mty', externalSourceId: 'BILL-2026-4675', description: 'Helios Industrial Coolants & Dielectric Fluids (BILL-2026-4675 · Needs Factor Mapping)', status: 'UNMAPPED', version: 1 },
+          { id: 'pv-act-009', referenceNo: 'ACT-2026-009', reportingPeriodId: 'pv-per-fy26-annual', sourceType: 'AP_BILL', scope: 'SCOPE_3', scope3Category: 1, activityDate: '2026-04-08', rawQuantity: 480000, rawUnit: 'USD', spendAmountUsd: 480000, dataQualityScore: 4.0, mappingStatus: 'ANOMALY_HOLD', legalEntityId: 'pv-le-us', locationId: 'pv-loc-aus', externalSourceId: 'BILL-2026-4410', description: 'ArcSteel Structural Steel ($480k · Outlier Hold pending ISO 14067 Primary PCF approval)', status: 'ANOMALY_HOLD', version: 1 },
+          { id: 'pv-act-011', referenceNo: 'ACT-2026-011', reportingPeriodId: 'pv-per-fy26-eqshare', sourceType: 'MANUAL_ESTIMATE', scope: 'SCOPE_1', scope3Category: null, activityDate: '2026-05-25', rawQuantity: 6400, rawUnit: 'gallon', spendAmountUsd: 24960, dataQualityScore: 2.8, mappingStatus: 'MAPPED', legalEntityId: 'pv-le-mx', locationId: 'pv-loc-mty', externalSourceId: 'AST-GEN-401', description: 'Monterrey JV Backup Generator Diesel Consumption (49.50% Equity-Share Boundary)', status: 'MAPPED', version: 1 },
+          { id: 'pv-act-001', referenceNo: 'ACT-2026-001', reportingPeriodId: 'pv-per-fy26-annual', sourceType: 'UTILITY_APP_194', scope: 'SCOPE_1', scope3Category: null, activityDate: '2026-05-31', rawQuantity: 145000, rawUnit: 'therm', spendAmountUsd: 112400, dataQualityScore: 1.2, mappingStatus: 'CALCULATED', legalEntityId: 'pv-le-us', locationId: 'pv-loc-aus', externalSourceId: 'UB-194-2026-8812', description: 'Austin Plant Stationary Natural Gas Steam Boilers (#194 validated meters)', status: 'CALCULATED', version: 1 },
+          { id: 'pv-act-002', referenceNo: 'ACT-2026-002', reportingPeriodId: 'pv-per-fy26-annual', sourceType: 'ASSET_FUEL_LOG', scope: 'SCOPE_1', scope3Category: null, activityDate: '2026-05-31', rawQuantity: 38400, rawUnit: 'gallon', spendAmountUsd: 147840, dataQualityScore: 1.5, mappingStatus: 'CALCULATED', legalEntityId: 'pv-le-us', locationId: 'pv-loc-chi', externalSourceId: 'AST-FLT-201', description: 'Midwest Regional Diesel Delivery Fleet (14 Trucks telematics fuel log)', status: 'CALCULATED', version: 1 },
+          { id: 'pv-act-003', referenceNo: 'ACT-2026-003', reportingPeriodId: 'pv-per-fy26-annual', sourceType: 'ASSET_FUEL_LOG', scope: 'SCOPE_1', scope3Category: null, activityDate: '2026-04-15', rawQuantity: 18.5, rawUnit: 'kg', spendAmountUsd: 1480, dataQualityScore: 1.3, mappingStatus: 'CALCULATED', legalEntityId: 'pv-le-us', locationId: 'pv-loc-aus', externalSourceId: 'WO-2026-0812', description: 'Austin Centrifugal Chiller Unit B R-410A refrigerant recharge (WO-2026-0812)', status: 'CALCULATED', version: 1 },
+          { id: 'pv-act-004', referenceNo: 'ACT-2026-004', reportingPeriodId: 'pv-per-fy26-annual', sourceType: 'UTILITY_APP_194', scope: 'SCOPE_2', scope3Category: null, activityDate: '2026-05-31', rawQuantity: 4200, rawUnit: 'MWh', spendAmountUsd: 386400, dataQualityScore: 1.1, mappingStatus: 'CALCULATED', legalEntityId: 'pv-le-us', locationId: 'pv-loc-aus', externalSourceId: 'UB-194-2026-8840', description: 'Austin Plant Purchased Grid Electricity (#194 interval meter M-AUS-E01)', status: 'CALCULATED', version: 1 }
+        ]
+      };
+
+      var state = {
+        liveMode: false,
+        isAuditor: false,
+        mode: 'manual',
+        editingId: null,
+        selectedBillId: null,
+        showMappedBills: false,
+        dirty: false,
+        periods: [],
+        legalEntities: [],
+        locations: [],
+        suppliers: [],
+        bills: [],
+        assets: [],
+        workOrders: [],
+        factors: [],
+        activities: [],
+        aiMessages: [],
+        confirmCallback: null
+      };
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function cleanList(arr) {
+        if (!Array.isArray(arr)) return [];
+        return arr.filter(function (item) { return item && item.isDeleted !== true; });
+      }
+
+      function fmtNum(val, dec) {
+        var n = Number(val || 0);
+        if (!isFinite(n)) n = 0;
+        return n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+
+      function showToast(message, type) {
+        var rack = document.getElementById('toastRack');
+        if (!rack) return;
+        var el = document.createElement('div');
+        el.className = 'toast ' + (type || '');
+        el.textContent = message;
+        rack.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 4200);
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try { window.rapiderApi.showNotification({ type: type || 'info', message: message }); } catch (_) {}
+        }
+      }
+      window.toast = showToast;
+
+      function clearSwrCache(entityName) {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+            window.rapiderApi.clearCache(entityName);
+          }
+          var keysToRemove = [];
+          for (var i = 0; i < sessionStorage.length; i++) {
+            var k = sessionStorage.key(i);
+            if (k && (k.indexOf('swr_find_' + entityName) === 0 || k.indexOf('swr_count_' + entityName) === 0 || k.indexOf('swr_find_') === 0 || k.indexOf('swr_count_') === 0)) {
+              keysToRemove.push(k);
+            }
+          }
+          keysToRemove.forEach(function (k) { sessionStorage.removeItem(k); });
+        } catch (_) {}
+      }
+
+      function closeDrawerContainer() {
+        if (window.rapiderApi && typeof window.rapiderApi.closePageDrawer === 'function') {
+          window.rapiderApi.closePageDrawer();
+          return true;
+        }
+        if (window.parent && window.parent !== window) {
+          try {
+            window.parent.postMessage({ type: 'RAPIDER_UI_ACTION', action: { type: 'closePageDrawer' } }, '*');
+            return true;
+          } catch (_) {}
+        }
+        return false;
+      }
+
+      function navigateTo(route, id) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(id ? [route, id] : [route]);
+          return;
+        }
+        window.location.hash = id ? '#/' + route + '/' + encodeURIComponent(id) : '#/' + route;
+      }
+
+      function openConfirm(opts) {
+        var dlg = document.getElementById('confirmDialog');
+        if (!dlg) return;
+        document.getElementById('confirmTitle').textContent = opts.title || 'Confirm Action';
+        document.getElementById('confirmSubtitle').textContent = opts.subtitle || 'Review before proceeding.';
+        document.getElementById('confirmBody').innerHTML = opts.html || esc(opts.message || '');
+        var okBtn = document.getElementById('rapiderConfirmOkBtn');
+        okBtn.textContent = opts.okText || 'Confirm';
+        okBtn.className = 'btn ' + (opts.isDanger ? 'danger' : 'primary');
+        okBtn.style.setProperty('color', '#ffffff', 'important');
+        state.confirmCallback = opts.onConfirm || null;
+        if (typeof dlg.showModal === 'function') dlg.showModal();
+        else dlg.setAttribute('open', 'open');
+      }
+
+      function closeDialogEl(dlg) {
+        if (!dlg) return;
+        if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+        else dlg.removeAttribute('open');
+      }
+
+      function getSelectedPeriod() {
+        var id = document.getElementById('fPeriod').value;
+        return state.periods.find(function (p) { return p.id === id; }) || state.periods[0] || null;
+      }
+
+      function getSelectedEntity() {
+        var id = document.getElementById('fLegalEntity').value;
+        return state.legalEntities.find(function (e) { return e.id === id; }) || state.legalEntities[0] || null;
+      }
+
+      function getSelectedFactor() {
+        var id = document.getElementById('fFactorSelect').value;
+        return state.factors.find(function (f) { return f.id === id; }) || null;
+      }
+
+      function getOwnershipWeightPct(period, entity) {
+        if (!period || !entity) return 100;
+        if (period.consolidationApproach === 'EQUITY_SHARE') {
+          return Number(entity.ownershipPct != null ? entity.ownershipPct : 100);
+        }
+        return 100;
+      }
+
+      function resolveBillActivity(bill) {
+        if (!bill) return null;
+        return state.activities.find(function (a) {
+          return a.externalSourceId === bill.billNumber || a.externalSourceId === bill.id;
+        }) || null;
+      }
+
+      function getRecommendedFactorForBill(bill) {
+        if (!bill) return null;
+        var cat = String(bill.category || '').toLowerCase();
+        if (cat.indexOf('steel') !== -1) {
+          return state.factors.find(function (f) { return f.factorCode === 'EF-CEDA-STEEL-2026'; }) || state.factors[0];
+        }
+        if (cat.indexOf('aluminum') !== -1) {
+          return state.factors.find(function (f) { return f.factorCode === 'EF-PCF-NORDALU-2026'; }) || state.factors[0];
+        }
+        if (cat.indexOf('cloud') !== -1) {
+          return state.factors.find(function (f) { return f.factorCode === 'EF-CEDA-CLOUD-2026'; }) || state.factors[0];
+        }
+        if (cat.indexOf('chemical') !== -1 || cat.indexOf('coolant') !== -1) {
+          return state.factors.find(function (f) { return f.factorCode === 'EF-CEDA-STEEL-2026'; }) || state.factors.find(function (f) { return f.activityUnit === 'USD'; });
+        }
+        return state.factors.find(function (f) { return f.scope === 'SCOPE_3' && f.activityUnit === 'USD'; }) || state.factors[0];
+      }
+
+      function setPhoneInputValue(val) {
+        var el = document.getElementById('contactPhoneInput');
+        if (!el) return;
+        try { el.value = val || ''; } catch (_) {}
+        el.setAttribute('value', val || '');
+      }
+
+      function getPhoneInputValue() {
+        var el = document.getElementById('contactPhoneInput');
+        if (!el) return '';
+        try {
+          if (el.value) return String(el.value).trim();
+          var inner = el.querySelector && el.querySelector('input');
+          if (inner && inner.value) return String(inner.value).trim();
+        } catch (_) {}
+        return String(el.getAttribute('value') || '').trim();
+      }
+
+      function checkAuditorMode() {
+        var auditor = false;
+        try {
+          auditor = sessionStorage.getItem('esg_auditor_mode') === 'true' || sessionStorage.getItem('esg_role') === 'EsgExternalAuditor';
+        } catch (_) {}
+        state.isAuditor = auditor;
+        var banner = document.getElementById('auditorBanner');
+        if (banner) banner.classList.toggle('show', auditor);
+        document.querySelectorAll('[data-write]').forEach(function (el) {
+          el.disabled = auditor;
+        });
+      }
+
+      function populateStaticSelectors() {
+        var recSel = document.getElementById('recordSwitcher');
+        var perSel = document.getElementById('fPeriod');
+        var locSel = document.getElementById('fLocation');
+        var entSel = document.getElementById('fLegalEntity');
+        var supSel = document.getElementById('fSupplierSelect');
+        var assetSel = document.getElementById('fAssetOrWo');
+
+        if (recSel) {
+          var recOpts = ['<option value="">+ New Activity Record</option>'];
+          state.activities.forEach(function (a) {
+            recOpts.push('<option value="' + esc(a.id) + '">' + esc(a.referenceNo) + ' (' + esc(a.mappingStatus || a.status) + ')</option>');
+          });
+          recSel.innerHTML = recOpts.join('');
+          if (state.editingId) recSel.value = state.editingId;
+        }
+
+        if (perSel) {
+          perSel.innerHTML = state.periods.map(function (p) {
+            return '<option value="' + esc(p.id) + '">' + esc(p.code) + ' — ' + esc(p.consolidationApproach) + ' (' + esc(p.status) + ')</option>';
+          }).join('');
+        }
+
+        if (locSel) {
+          locSel.innerHTML = state.locations.map(function (l) {
+            return '<option value="' + esc(l.id) + '">' + esc(l.code) + ' · ' + esc(l.name) + '</option>';
+          }).join('');
+        }
+
+        if (entSel) {
+          entSel.innerHTML = state.legalEntities.map(function (e) {
+            return '<option value="' + esc(e.id) + '">' + esc(e.code) + ' · ' + esc(e.name) + ' (' + fmtNum(e.ownershipPct, 2) + '%)</option>';
+          }).join('');
+        }
+
+        if (supSel) {
+          var supOpts = ['<option value="">None (Internal Facility / Utility Feed)</option>'];
+          state.suppliers.forEach(function (s) {
+            supOpts.push('<option value="' + esc(s.id) + '">' + esc(s.supplierCode) + ' · ' + esc(s.name) + '</option>');
+          });
+          supSel.innerHTML = supOpts.join('');
+        }
+
+        if (assetSel) {
+          var astOpts = ['<option value="">None — Enter external source reference manually</option>'];
+          state.assets.forEach(function (a) {
+            astOpts.push('<option value="asset:' + esc(a.id) + '">' + esc(a.assetTag) + ' · ' + esc(a.name) + ' (' + esc(a.assetClass) + ')</option>');
+          });
+          state.workOrders.forEach(function (w) {
+            astOpts.push('<option value="wo:' + esc(w.id) + '">' + esc(w.workOrderNumber) + ' · ' + esc(w.type) + '</option>');
+          });
+          assetSel.innerHTML = astOpts.join('');
+        }
+
+        populateFactorOptions();
+      }
+
+      function populateFactorOptions() {
+        var fSel = document.getElementById('fFactorSelect');
+        if (!fSel) return;
+        var prevVal = fSel.value;
+        var scope = document.getElementById('fScope').value;
+        var unit = document.getElementById('fRawUnit').value;
+
+        var sorted = state.factors.slice().sort(function (a, b) {
+          var aScopeHit = (scope === 'SCOPE_2' ? String(a.scope).indexOf('SCOPE_2') === 0 : a.scope === scope) ? 1 : 0;
+          var bScopeHit = (scope === 'SCOPE_2' ? String(b.scope).indexOf('SCOPE_2') === 0 : b.scope === scope) ? 1 : 0;
+          var aUnitHit = a.activityUnit === unit ? 2 : 0;
+          var bUnitHit = b.activityUnit === unit ? 2 : 0;
+          return (bScopeHit + bUnitHit) - (aScopeHit + aUnitHit);
+        });
+
+        fSel.innerHTML = sorted.map(function (f) {
+          var statusNote = f.status === 'DRAFT' ? ' [DRAFT PCF — Approval Pending]' : (f.status === 'SUPERSEDED' ? ' [SUPERSEDED]' : '');
+          return '<option value="' + esc(f.id) + '">' + esc(f.factorCode) + ' v' + esc(f.version || 1) + ' · ' + fmtNum(f.totalKgCo2ePerUnit, 4) + ' kgCO2e/' + esc(f.activityUnit) + statusNote + ' — ' + esc(f.name) + '</option>';
+        }).join('');
+
+        if (prevVal && sorted.some(function (f) { return f.id === prevVal; })) {
+          fSel.value = prevVal;
+        } else if (sorted.length > 0) {
+          fSel.value = sorted[0].id;
+        }
+      }
+
+      function switchComposerMode(mode) {
+        state.mode = mode === 'bill-mapper' ? 'bill-mapper' : 'manual';
+        var isBill = state.mode === 'bill-mapper';
+
+        document.getElementById('tabModeManual').classList.toggle('active', !isBill);
+        document.getElementById('tabModeManual').setAttribute('aria-selected', String(!isBill));
+        document.getElementById('tabModeBillMapper').classList.toggle('active', isBill);
+        document.getElementById('tabModeBillMapper').setAttribute('aria-selected', String(isBill));
+
+        document.getElementById('panelModeBillMapper').style.display = isBill ? 'flex' : 'none';
+        document.getElementById('manualPresetsBar').style.display = isBill ? 'none' : 'flex';
+        document.getElementById('assetWoPickerField').style.display = isBill ? 'none' : 'flex';
+
+        var footBadge = document.getElementById('footModeBadge');
+        var saveBtn = document.getElementById('btnSaveDrawer');
+        if (isBill) {
+          footBadge.textContent = 'MODE B · FIN SUPPLIER BILL MAPPER';
+          footBadge.className = 'tag tag-primary';
+          saveBtn.textContent = 'Confirm Mapping & Close';
+          if (!state.selectedBillId) {
+            var firstUnmapped = getVisibleBills()[0];
+            if (firstUnmapped) selectSupplierBill(firstUnmapped.id);
+          }
+          renderBillQueue();
+          renderSelectedBillPanel();
+        } else {
+          footBadge.textContent = 'MODE A · MANUAL / FACILITY LOG';
+          footBadge.className = 'tag tag-neutral';
+          saveBtn.textContent = state.editingId ? 'Save Changes & Close' : 'Save & Stage Activity';
+        }
+        saveBtn.style.setProperty('color', '#ffffff', 'important');
+        updateLiveCalculationsAndChecks();
+      }
+
+      function getVisibleBills() {
+        return state.bills.filter(function (b) {
+          if (state.showMappedBills) return true;
+          var act = resolveBillActivity(b);
+          if (!act) return true;
+          return act.mappingStatus === 'UNMAPPED' || act.mappingStatus === 'ANOMALY_HOLD';
+        });
+      }
+
+      function renderBillQueue() {
+        var grid = document.getElementById('billQueueGrid');
+        var empty = document.getElementById('billQueueEmpty');
+        var badge = document.getElementById('unmappedBillsBadge');
+        var unmappedCount = state.bills.filter(function (b) {
+          var act = resolveBillActivity(b);
+          return !act || act.mappingStatus === 'UNMAPPED' || act.mappingStatus === 'ANOMALY_HOLD';
+        }).length;
+        if (badge) badge.textContent = String(unmappedCount);
+
+        var list = getVisibleBills();
+        if (!grid) return;
+        if (list.length === 0) {
+          grid.innerHTML = '';
+          if (empty) empty.style.display = 'block';
+          return;
+        }
+        if (empty) empty.style.display = 'none';
+
+        grid.innerHTML = list.map(function (b) {
+          var sup = state.suppliers.find(function (s) { return s.id === b.supplierId || s.supplierCode === b.supplierRef; });
+          var act = resolveBillActivity(b);
+          var st = act ? (act.mappingStatus || act.status) : 'NOT_STAGED';
+          var tagCls = st === 'ANOMALY_HOLD' ? 'tag-danger' : (st === 'UNMAPPED' || st === 'NOT_STAGED' ? 'tag-warning' : 'tag-success');
+          var isSel = state.selectedBillId === b.id;
+          return (
+            '<button type="button" class="bill-card' + (isSel ? ' selected' : '') + '" data-select-bill="' + esc(b.id) + '">' +
+              '<div class="bill-card-top">' +
+                '<span class="bill-num mono">' + esc(b.billNumber) + '</span>' +
+                '<span class="tag ' + tagCls + '">' + esc(st) + '</span>' +
+              '</div>' +
+              '<div class="bill-supplier">' + esc(sup ? sup.name : b.supplierRef) + '</div>' +
+              '<div class="bill-cat">' + esc(b.category) + '</div>' +
+              '<div class="bill-card-foot">' +
+                '<strong class="tnum">' + esc(b.currency || 'USD') + ' ' + fmtNum(b.totalAmount, 2) + '</strong>' +
+                '<span class="tag tag-neutral tnum">OCR ' + Math.round((b.ocrExtractionConfidence || 0.96) * 100) + '%</span>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderSelectedBillPanel() {
+        var titleEl = document.getElementById('selectedBillTitle');
+        var subEl = document.getElementById('selectedBillSub');
+        var bodyEl = document.getElementById('selectedBillBody');
+        var bill = state.bills.find(function (b) { return b.id === state.selectedBillId; });
+        if (!bill) {
+          titleEl.textContent = 'Select a Supplier Bill Above';
+          subEl.textContent = 'Choose an unmapped or anomaly-held FinSupplierBill to classify and assign an emission factor.';
+          bodyEl.innerHTML = '<div class="empty-state"><strong>No bill selected</strong><p>Click any bill card above to inspect line provenance and apply an AI-recommended CEDA EEIO or primary PCF factor.</p></div>';
+          return;
+        }
+        var sup = state.suppliers.find(function (s) { return s.id === bill.supplierId || s.supplierCode === bill.supplierRef; });
+        var act = resolveBillActivity(bill);
+        var recFactor = getRecommendedFactorForBill(bill);
+        var isArcSteel = bill.billNumber === 'BILL-2026-4410';
+
+        titleEl.textContent = bill.billNumber + ' — ' + (sup ? sup.name : bill.supplierRef);
+        subEl.textContent = 'PO ' + (bill.poNumber || '—') + ' · Date ' + (bill.billDate || '2026-05-18') + ' · ' + (bill.matchedStatus || 'THREE_WAY_MATCHED');
+
+        var html = '<div style="display:flex; flex-direction:column; gap:10px;">' +
+          '<div class="callout ' + (act && act.mappingStatus === 'ANOMALY_HOLD' ? 'warning' : 'info') + '">' +
+            '<div>' +
+              '<strong>Provenance:</strong> ' + esc(bill.notes || bill.category) + '<br/>' +
+              '<span class="mono" style="font-size:11.5px;">Evidence: ' + esc(bill.fileAttachmentRef || 'drive://ap/2026/bill.pdf') + '</span>' +
+            '</div>' +
+            '<span class="tag tag-neutral tnum">' + esc(act ? act.referenceNo : 'NEW STAGE') + '</span>' +
+          '</div>';
+
+        if (isArcSteel) {
+          html += '<div style="border:1px solid var(--primary-soft-border); background:var(--primary-soft-bg); border-radius:10px; padding:12px;">' +
+            '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">' +
+              '<strong style="font-size:12.5px; color:var(--primary-soft-text);">Journey 3: SPEND_EEIO vs. Primary Supplier PCF Upgrade</strong>' +
+              '<a href="#/emission-factors" class="btn xs">Review EF-PCF-ARCSTEEL-2026</a>' +
+            '</div>' +
+            '<div class="delta-grid">' +
+              '<div class="delta-box"><div class="lbl">Current Spend EEIO</div><div class="val tnum">568.80 tCO2e</div><div class="sub">DQI 4.0 · EF-CEDA-STEEL-2026</div></div>' +
+              '<div class="delta-box"><div class="lbl">Primary Supplier PCF</div><div class="val tnum" style="color:var(--success-text);">480.00 tCO2e</div><div class="sub">DQI 1.5 · 539.33 t @ 890 kg/t</div></div>' +
+              '<div class="delta-box"><div class="lbl">Audit Footprint Delta</div><div class="val tnum" style="color:var(--primary);">-88.80 tCO2e</div><div class="sub">-15.6% abatement accuracy</div></div>' +
+            '</div>' +
+          '</div>';
+        } else if (recFactor) {
+          var estTonnes = (Number(bill.totalAmount || 0) * Number(recFactor.totalKgCo2ePerUnit || 0)) / 1000;
+          html += '<div class="callout success">' +
+            '<div>' +
+              '<strong>Suggested CEDA Match (94% Confidence):</strong> <span class="mono">' + esc(recFactor.factorCode) + '</span> (' + fmtNum(recFactor.totalKgCo2ePerUnit, 4) + ' kgCO2e/' + esc(recFactor.activityUnit) + ') &rarr; <strong class="tnum">' + fmtNum(estTonnes, 2) + ' tCO2e</strong>' +
+            '</div>' +
+            '<button type="button" class="btn sm primary" id="btnApplySuggestedBillFactor" style="color: #ffffff !important;">Apply Factor</button>' +
+          '</div>';
+        }
+
+        html += '</div>';
+        bodyEl.innerHTML = html;
+
+        var applyBtn = document.getElementById('btnApplySuggestedBillFactor');
+        if (applyBtn && recFactor) {
+          applyBtn.addEventListener('click', function () {
+            document.getElementById('fFactorSelect').value = recFactor.id;
+            document.getElementById('fMappingStatus').value = 'MAPPED';
+            document.getElementById('fDqiInput').value = '3.8';
+            document.getElementById('fDqiRange').value = '3.8';
+            state.dirty = true;
+            updateLiveCalculationsAndChecks();
+            showToast('Applied ' + recFactor.factorCode + ' to ' + bill.billNumber + '.', 'success');
+          });
+        }
+      }
+
+      function selectSupplierBill(billId) {
+        var bill = state.bills.find(function (b) { return b.id === billId; });
+        if (!bill) return;
+        state.selectedBillId = bill.id;
+        var existingAct = resolveBillActivity(bill);
+        var sup = state.suppliers.find(function (s) { return s.id === bill.supplierId || s.supplierCode === bill.supplierRef; });
+        var recFactor = getRecommendedFactorForBill(bill);
+        var isCat2 = String(bill.category || '').toLowerCase().indexOf('cat 2') !== -1 || String(bill.category || '').toLowerCase().indexOf('capital') !== -1;
+
+        if (existingAct) {
+          loadRecordIntoForm(existingAct, true);
+        } else {
+          state.editingId = null;
+          document.getElementById('recordSwitcher').value = '';
+          document.getElementById('fPeriod').value = state.periods[0] ? state.periods[0].id : '';
+          document.getElementById('fSourceType').value = 'AP_BILL';
+          var mty = state.locations.find(function (l) { return l.code === 'LOC-MTY-04'; }) || state.locations[0];
+          if (mty) {
+            document.getElementById('fLocation').value = mty.id;
+            document.getElementById('fLegalEntity').value = mty.legalEntityId;
+          }
+          document.getElementById('fReferenceNo').value = 'ACT-2026-' + String(state.activities.length + 12).padStart(3, '0');
+          document.getElementById('fExternalRef').value = bill.billNumber;
+          document.getElementById('fActivityDate').value = bill.billDate || '2026-05-26';
+          document.getElementById('fMappingStatus').value = 'MAPPED';
+          document.getElementById('fScope').value = 'SCOPE_3';
+          document.getElementById('fScope3Category').value = isCat2 ? '2' : '1';
+          document.getElementById('fRawQty').value = String(bill.totalAmount || 0);
+          document.getElementById('fRawUnit').value = 'USD';
+          document.getElementById('fSpendUsd').value = String(bill.totalAmount || 0);
+          document.getElementById('fDqiInput').value = '3.8';
+          document.getElementById('fDqiRange').value = '3.8';
+          document.getElementById('fIsGapEstimate').checked = false;
+          document.getElementById('fDescription').value = bill.category + ' (' + bill.billNumber + ' · ' + (sup ? sup.name : bill.supplierRef) + ')';
+        }
+
+        if (sup) {
+          document.getElementById('fSupplierSelect').value = sup.id;
+          setPhoneInputValue(sup.phoneE164 || '');
+        }
+        document.getElementById('fEvidenceRef').value = bill.fileAttachmentRef || '';
+        populateFactorOptions();
+        if (recFactor) document.getElementById('fFactorSelect').value = recFactor.id;
+
+        renderBillQueue();
+        renderSelectedBillPanel();
+        updateLiveCalculationsAndChecks();
+      }
+
+      function loadRecordIntoForm(act, keepBillMode) {
+        if (!act) return;
+        state.editingId = act.id;
+        document.getElementById('recordSwitcher').value = act.id;
+        if (act.reportingPeriodId) document.getElementById('fPeriod').value = act.reportingPeriodId;
+        if (act.sourceType) document.getElementById('fSourceType').value = act.sourceType;
+        if (act.locationId) document.getElementById('fLocation').value = act.locationId;
+        if (act.legalEntityId) document.getElementById('fLegalEntity').value = act.legalEntityId;
+        document.getElementById('fReferenceNo').value = act.referenceNo || '';
+        document.getElementById('fExternalRef').value = act.externalSourceId || '';
+        document.getElementById('fActivityDate').value = act.activityDate || '2026-05-31';
+        document.getElementById('fMappingStatus').value = act.mappingStatus || act.status || 'MAPPED';
+        document.getElementById('fScope').value = act.scope || 'SCOPE_1';
+        if (act.scope3Category) document.getElementById('fScope3Category').value = String(act.scope3Category);
+        document.getElementById('fRawQty').value = act.rawQuantity != null ? String(act.rawQuantity) : '0';
+        if (act.rawUnit) document.getElementById('fRawUnit').value = act.rawUnit;
+        document.getElementById('fSpendUsd').value = act.spendAmountUsd != null ? String(act.spendAmountUsd) : '0';
+        var dqi = act.dataQualityScore != null ? Number(act.dataQualityScore) : 2.0;
+        document.getElementById('fDqiInput').value = dqi.toFixed(1);
+        document.getElementById('fDqiRange').value = dqi.toFixed(1);
+        document.getElementById('fIsGapEstimate').checked = act.sourceType === 'MANUAL_ESTIMATE';
+        document.getElementById('fDescription').value = act.description || '';
+
+        var loc = state.locations.find(function (l) { return l.id === act.locationId; });
+        var linkedBill = state.bills.find(function (b) { return b.billNumber === act.externalSourceId || b.id === act.externalSourceId; });
+        if (linkedBill) {
+          state.selectedBillId = linkedBill.id;
+          var sup = state.suppliers.find(function (s) { return s.id === linkedBill.supplierId || s.supplierCode === linkedBill.supplierRef; });
+          if (sup) {
+            document.getElementById('fSupplierSelect').value = sup.id;
+            setPhoneInputValue(sup.phoneE164 || '');
+          }
+          document.getElementById('fEvidenceRef').value = linkedBill.fileAttachmentRef || '';
+        } else if (loc) {
+          setPhoneInputValue(loc.contactPhone || '+15125550188');
+        }
+
+        populateFactorOptions();
+        var bestFactor = state.factors.find(function (f) {
+          return f.activityUnit === act.rawUnit && (act.scope === 'SCOPE_2' ? String(f.scope).indexOf('SCOPE_2') === 0 : f.scope === act.scope);
+        }) || state.factors[0];
+        if (bestFactor) document.getElementById('fFactorSelect').value = bestFactor.id;
+
+        document.getElementById('composerRecordTag').textContent = 'EDITING ' + (act.referenceNo || 'RECORD');
+        if (!keepBillMode && act.sourceType === 'AP_BILL' && (act.mappingStatus === 'UNMAPPED' || act.mappingStatus === 'ANOMALY_HOLD')) {
+          switchComposerMode('bill-mapper');
+        } else {
+          updateLiveCalculationsAndChecks();
+        }
+      }
+
+      function applyPreset(presetKey) {
+        state.editingId = null;
+        document.getElementById('recordSwitcher').value = '';
+        document.getElementById('composerRecordTag').textContent = 'NEW RECORD · PRESET';
+        document.querySelectorAll('.preset-chip').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-preset') === presetKey);
+        });
+
+        var fy26 = state.periods.find(function (p) { return p.code === 'FY2026-ANNUAL'; }) || state.periods[0];
+        var eqShare = state.periods.find(function (p) { return p.code === 'FY2026-EQSHARE'; }) || fy26;
+        var nextSeq = 'ACT-2026-' + String(state.activities.length + 12).padStart(3, '0');
+        document.getElementById('fReferenceNo').value = nextSeq;
+        document.getElementById('fActivityDate').value = '2026-06-04';
+        document.getElementById('fMappingStatus').value = 'MAPPED';
+        document.getElementById('fIsGapEstimate').checked = false;
+
+        if (presetKey === 'gas') {
+          var aus = state.locations.find(function (l) { return l.code === 'LOC-AUS-01'; }) || state.locations[0];
+          document.getElementById('fPeriod').value = fy26.id;
+          document.getElementById('fSourceType').value = 'UTILITY_APP_194';
+          document.getElementById('fLocation').value = aus.id;
+          document.getElementById('fLegalEntity').value = aus.legalEntityId;
+          document.getElementById('fScope').value = 'SCOPE_1';
+          document.getElementById('fRawQty').value = '24500';
+          document.getElementById('fRawUnit').value = 'therm';
+          document.getElementById('fSpendUsd').value = '19200';
+          document.getElementById('fExternalRef').value = 'UB-194-2026-9210';
+          document.getElementById('fDqiInput').value = '1.2';
+          document.getElementById('fDqiRange').value = '1.2';
+          document.getElementById('fDescription').value = 'Austin Plant June natural gas meter feed (#194 validated sub-meter).';
+          setPhoneInputValue(aus.contactPhone || '+15125550188');
+        } else if (presetKey === 'fleet') {
+          var chi = state.locations.find(function (l) { return l.code === 'LOC-CHI-02'; }) || state.locations[0];
+          document.getElementById('fPeriod').value = fy26.id;
+          document.getElementById('fSourceType').value = 'ASSET_FUEL_LOG';
+          document.getElementById('fLocation').value = chi.id;
+          document.getElementById('fLegalEntity').value = chi.legalEntityId;
+          document.getElementById('fAssetOrWo').value = 'asset:pv-ast-flt';
+          document.getElementById('fScope').value = 'SCOPE_1';
+          document.getElementById('fRawQty').value = '4850';
+          document.getElementById('fRawUnit').value = 'gallon';
+          document.getElementById('fSpendUsd').value = '18672';
+          document.getElementById('fExternalRef').value = 'AST-FLT-201-JUN';
+          document.getElementById('fDqiInput').value = '1.5';
+          document.getElementById('fDqiRange').value = '1.5';
+          document.getElementById('fDescription').value = 'Midwest Regional Diesel Delivery Fleet monthly telematics fuel card batch.';
+          setPhoneInputValue(chi.contactPhone || '+13125550142');
+        } else if (presetKey === 'refrigerant') {
+          var ausR = state.locations.find(function (l) { return l.code === 'LOC-AUS-01'; }) || state.locations[0];
+          document.getElementById('fPeriod').value = fy26.id;
+          document.getElementById('fSourceType').value = 'ASSET_FUEL_LOG';
+          document.getElementById('fLocation').value = ausR.id;
+          document.getElementById('fLegalEntity').value = ausR.legalEntityId;
+          document.getElementById('fAssetOrWo').value = 'wo:pv-wo-0812';
+          document.getElementById('fScope').value = 'SCOPE_1';
+          document.getElementById('fRawQty').value = '6.5';
+          document.getElementById('fRawUnit').value = 'kg';
+          document.getElementById('fSpendUsd').value = '540';
+          document.getElementById('fExternalRef').value = 'WO-2026-1190';
+          document.getElementById('fDqiInput').value = '1.3';
+          document.getElementById('fDqiRange').value = '1.3';
+          document.getElementById('fDescription').value = 'Chiller Unit B fugitive R-410A top-up logged from maintenance work order.';
+          setPhoneInputValue(ausR.contactPhone || '+15125550188');
+        } else if (presetKey === 'electricity') {
+          var ausE = state.locations.find(function (l) { return l.code === 'LOC-AUS-01'; }) || state.locations[0];
+          document.getElementById('fPeriod').value = fy26.id;
+          document.getElementById('fSourceType').value = 'UTILITY_APP_194';
+          document.getElementById('fLocation').value = ausE.id;
+          document.getElementById('fLegalEntity').value = ausE.legalEntityId;
+          document.getElementById('fScope').value = 'SCOPE_2';
+          document.getElementById('fRawQty').value = '850';
+          document.getElementById('fRawUnit').value = 'MWh';
+          document.getElementById('fSpendUsd').value = '78200';
+          document.getElementById('fExternalRef').value = 'UB-194-2026-9305';
+          document.getElementById('fDqiInput').value = '1.1';
+          document.getElementById('fDqiRange').value = '1.1';
+          document.getElementById('fDescription').value = 'Austin Plant June grid electricity interval meter feed (dual Scope 2 enabled).';
+          setPhoneInputValue(ausE.contactPhone || '+15125550188');
+        } else if (presetKey === 'jv') {
+          var mty = state.locations.find(function (l) { return l.code === 'LOC-MTY-04'; }) || state.locations[0];
+          document.getElementById('fPeriod').value = eqShare.id;
+          document.getElementById('fSourceType').value = 'MANUAL_ESTIMATE';
+          document.getElementById('fLocation').value = mty.id;
+          document.getElementById('fLegalEntity').value = mty.legalEntityId;
+          document.getElementById('fScope').value = 'SCOPE_1';
+          document.getElementById('fRawQty').value = '1200';
+          document.getElementById('fRawUnit').value = 'gallon';
+          document.getElementById('fSpendUsd').value = '4680';
+          document.getElementById('fExternalRef').value = 'AST-GEN-401-JUN';
+          document.getElementById('fDqiInput').value = '2.8';
+          document.getElementById('fDqiRange').value = '2.8';
+          document.getElementById('fIsGapEstimate').checked = true;
+          document.getElementById('fDescription').value = 'Monterrey JV standby diesel generator consumption under 49.50% Equity-Share boundary.';
+          setPhoneInputValue(mty.contactPhone || '+52815550133');
+        }
+
+        populateFactorOptions();
+        state.dirty = true;
+        updateLiveCalculationsAndChecks();
+      }
+
+      function resetComposerForm() {
+        state.editingId = null;
+        state.selectedBillId = null;
+        state.dirty = false;
+        document.getElementById('recordSwitcher').value = '';
+        document.getElementById('composerRecordTag').textContent = 'NEW RECORD';
+        document.querySelectorAll('.preset-chip').forEach(function (b) { b.classList.remove('active'); });
+        applyPreset('gas');
+        state.dirty = false;
+        updateLiveCalculationsAndChecks();
+      }
+
+      function updateLiveCalculationsAndChecks() {
+        var period = getSelectedPeriod();
+        var entity = getSelectedEntity();
+        var factor = getSelectedFactor();
+        var scope = document.getElementById('fScope').value;
+        var unit = document.getElementById('fRawUnit').value;
+        var qty = Number(document.getElementById('fRawQty').value || 0);
+        var spend = Number(document.getElementById('fSpendUsd').value || 0);
+        var dqi = Number(document.getElementById('fDqiInput').value || 2.0);
+        var status = document.getElementById('fMappingStatus').value;
+        var srcType = document.getElementById('fSourceType').value;
+        var extRef = document.getElementById('fExternalRef').value.trim();
+
+        // Scope 3 Category visibility
+        document.getElementById('scope3CatField').style.display = scope === 'SCOPE_3' ? 'flex' : 'none';
+
+        // Period badges
+        var pStatus = period ? period.status : 'INTERNAL_REVIEW';
+        var pApproach = period ? period.consolidationApproach : 'OPERATIONAL_CONTROL';
+        var weightPct = getOwnershipWeightPct(period, entity);
+        document.getElementById('headerPeriodBadge').textContent = (period ? period.code : 'FY2026-ANNUAL') + ' · ' + pApproach;
+        document.getElementById('sidebarPeriodText').textContent = (period ? period.code : 'FY2026-ANNUAL') + ' · ' + pStatus;
+        document.getElementById('boundaryWeightTag').textContent = fmtNum(weightPct, 2) + '% ' + pApproach;
+
+        var pBadge = document.getElementById('periodStatusBadge');
+        pBadge.textContent = pStatus;
+        pBadge.className = 'tag ' + (pStatus === 'LOCKED_PUBLISHED' ? 'tag-danger' : (pStatus === 'EXTERNAL_ASSURANCE' ? 'tag-warning' : 'tag-neutral'));
+
+        var isLockedPeriod = pStatus === 'LOCKED_PUBLISHED';
+        document.getElementById('periodLockHint').textContent = isLockedPeriod
+          ? 'LOCKED_PUBLISHED period: saving new or edited activity is blocked to preserve assured ledger immutability (AC-5).'
+          : 'Period open for staging under ' + pApproach + ' (' + fmtNum(weightPct, 2) + '% weight).';
+
+        // DQI tier badge
+        var dqiTier = dqi <= 1.5 ? 'Primary / Metered' : (dqi <= 2.5 ? 'Physical Activity' : (dqi <= 3.5 ? 'Hybrid / Gap Est.' : 'Spend EEIO'));
+        var dqiBadge = document.getElementById('dqiTierBadge');
+        dqiBadge.textContent = 'DQI ' + dqi.toFixed(1) + ' · ' + dqiTier;
+        dqiBadge.className = 'tag tnum ' + (dqi <= 2.0 ? 'tag-success' : (dqi <= 3.5 ? 'tag-info' : 'tag-warning'));
+
+        // Statistical outlier notice (>3 sigma or ANOMALY_HOLD)
+        var isOutlier = status === 'ANOMALY_HOLD' || spend >= 350000;
+        document.getElementById('outlierAlertBox').style.display = isOutlier ? 'flex' : 'none';
+        if (isOutlier) {
+          document.getElementById('outlierAlertText').textContent = spend >= 350000
+            ? 'High-value spend ($' + fmtNum(spend, 2) + ') exceeds 3-sigma threshold. Route a Home WorkItem or verify primary supplier PCF before posting.'
+            : 'Record is currently in ANOMALY_HOLD and blocks CSRD disclosure sign-off until resolved via Home WorkItem.';
+        }
+
+        // Factor unit match badge
+        var unitMatchBadge = document.getElementById('factorUnitMatchBadge');
+        var unitMatches = factor && factor.activityUnit === unit;
+        if (unitMatches) {
+          unitMatchBadge.textContent = 'UNIT MATCH (' + unit + ')';
+          unitMatchBadge.className = 'tag tag-success';
+        } else {
+          unitMatchBadge.textContent = factor ? ('CONVERT ' + unit + ' / ' + factor.activityUnit) : 'NO FACTOR';
+          unitMatchBadge.className = 'tag tag-warning';
+        }
+        document.getElementById('factorHintText').textContent = factor
+          ? (factor.sourceAuthority + ' ' + factor.releaseYear + ' · ' + fmtNum(factor.totalKgCo2ePerUnit, 4) + ' kgCO2e/' + factor.activityUnit + (factor.status === 'DRAFT' ? ' (DRAFT — Pending EsgAdmin Approval)' : ''))
+          : 'Select an emission factor.';
+
+        // Dedupe check (reportingPeriodId, sourceType, externalSourceId)
+        var dupMatch = extRef ? state.activities.find(function (a) {
+          return a.id !== state.editingId &&
+            a.reportingPeriodId === (period ? period.id : null) &&
+            a.sourceType === srcType &&
+            String(a.externalSourceId || '').toLowerCase() === extRef.toLowerCase();
+        }) : null;
+        document.getElementById('dedupeKeyPreview').textContent = (period ? period.code : 'PERIOD') + ' · ' + srcType + ' · ' + (extRef || 'NONE');
+        var dedupeBanner = document.getElementById('dedupeBanner');
+        var dedupeTag = document.getElementById('dedupeStatusTag');
+        if (dupMatch) {
+          dedupeBanner.className = 'callout danger';
+          dedupeTag.textContent = 'DUPLICATE (' + dupMatch.referenceNo + ')';
+          dedupeTag.className = 'tag tag-danger';
+        } else {
+          dedupeBanner.className = 'callout info';
+          dedupeTag.textContent = 'UNIQUE';
+          dedupeTag.className = 'tag tag-success';
+        }
+
+        // Decimal128-style live calculation preview
+        var rate = factor ? Number(factor.totalKgCo2ePerUnit || 0) : 0;
+        var grossTonnes = ((qty * rate) / 1000) * (weightPct / 100);
+        document.getElementById('heroTonnesValue').textContent = fmtNum(grossTonnes, 2);
+        document.getElementById('heroGwpBadge').textContent = (period && period.gwpStandard) || 'IPCC_AR6';
+        document.getElementById('heroFormulaTrace').textContent =
+          '(' + fmtNum(qty, 2) + ' ' + unit + ' * ' + fmtNum(rate, 4) + ' kgCO2e/' + (factor ? factor.activityUnit : unit) + ') / 1000 * ' + fmtNum(weightPct, 2) + '% = ' + fmtNum(grossTonnes, 2) + ' tCO2e';
+
+        // Gas breakdown bar
+        var co2 = factor ? Number(factor.co2Factor || 0) : 0;
+        var ch4 = factor ? Number(factor.ch4Factor || 0) : 0;
+        var n2o = factor ? Number(factor.n2oFactor || 0) : 0;
+        var sumGases = co2 + ch4 + n2o;
+        if (sumGases > 0) {
+          var pCo2 = (co2 / sumGases) * 100;
+          var pCh4 = (ch4 / sumGases) * 100;
+          var pN2o = (n2o / sumGases) * 100;
+          document.getElementById('gasBarCo2').style.width = pCo2.toFixed(1) + '%';
+          document.getElementById('gasBarCh4').style.width = pCh4.toFixed(1) + '%';
+          document.getElementById('gasBarN2o').style.width = pN2o.toFixed(1) + '%';
+          document.getElementById('gasLegendCo2').textContent = 'CO2: ' + pCo2.toFixed(1) + '%';
+          document.getElementById('gasLegendCh4').textContent = 'CH4: ' + pCh4.toFixed(1) + '%';
+          document.getElementById('gasLegendN2o').textContent = 'N2O: ' + pN2o.toFixed(1) + '%';
+        } else {
+          document.getElementById('gasBarCo2').style.width = '100%';
+          document.getElementById('gasBarCh4').style.width = '0%';
+          document.getElementById('gasBarN2o').style.width = '0%';
+          document.getElementById('gasLegendCo2').textContent = 'HFC / Blended GWP: 100%';
+          document.getElementById('gasLegendCh4').textContent = 'CH4: 0.0%';
+          document.getElementById('gasLegendN2o').textContent = 'N2O: 0.0%';
+        }
+
+        // Dual Scope 2 Preview (AC-2)
+        var dualBox = document.getElementById('dualScope2Preview');
+        if (scope === 'SCOPE_2') {
+          dualBox.style.display = 'flex';
+          var locFactor = state.factors.find(function (f) { return f.factorCode === 'EF-EGRID-ERCOT-LOC-2026'; }) || factor;
+          var resFactor = state.factors.find(function (f) { return f.factorCode === 'EF-EGRID-ERCOT-RES-2026'; }) || factor;
+          var locT = ((qty * Number(locFactor ? locFactor.totalKgCo2ePerUnit : rate)) / 1000) * (weightPct / 100);
+          var mktT = ((qty * Number(resFactor ? resFactor.totalKgCo2ePerUnit : rate)) / 1000) * (weightPct / 100);
+          document.getElementById('dualLocTonnes').textContent = fmtNum(locT, 2) + ' tCO2e';
+          document.getElementById('dualMktTonnes').textContent = fmtNum(mktT, 2) + ' tCO2e';
+        } else {
+          dualBox.style.display = 'none';
+        }
+
+        // Equity Share Callout (AC-4)
+        var eqBox = document.getElementById('equityShareCallout');
+        if (weightPct < 100) {
+          eqBox.style.display = 'flex';
+          document.getElementById('equityShareDetail').textContent =
+            'Applying ' + fmtNum(weightPct, 2) + '% equity share for ' + (entity ? entity.code + ' (' + entity.name + ')' : 'JV entity') + '.';
+        } else {
+          eqBox.style.display = 'none';
+        }
+
+        // Governance Checklist
+        var checks = [
+          {
+            ok: !isLockedPeriod,
+            err: isLockedPeriod,
+            title: isLockedPeriod ? 'Period Locked (LOCKED_PUBLISHED)' : 'Reporting Period Open (' + pStatus + ')',
+            desc: isLockedPeriod ? 'Select FY2026-ANNUAL or FY2026-EQSHARE to stage records.' : 'Ready for staging under ' + (period ? period.code : 'FY2026-ANNUAL') + '.'
+          },
+          {
+            ok: !dupMatch,
+            err: Boolean(dupMatch),
+            title: dupMatch ? 'Duplicate Ingestion Key Detected' : 'Deduplication Key Verified',
+            desc: dupMatch ? 'Matches ' + dupMatch.referenceNo + '; update existing record or change external source ref.' : 'No conflicting (period, source, externalSourceId) entry.'
+          },
+          {
+            ok: unitMatches && (!factor || factor.status === 'ACTIVE'),
+            warn: !unitMatches || (factor && factor.status === 'DRAFT'),
+            title: factor && factor.status === 'DRAFT' ? 'Draft Supplier PCF Selected' : (unitMatches ? 'Factor & Unit Aligned' : 'Unit / Factor Mismatch'),
+            desc: factor && factor.status === 'DRAFT' ? 'Requires EsgAdmin approval before ledger posting.' : (unitMatches ? factor.factorCode + ' matches ' + unit + '.' : 'Verify unit conversion before ledger calculation.')
+          },
+          {
+            ok: status === 'MAPPED' || status === 'CALCULATED',
+            warn: status === 'UNMAPPED' || status === 'ANOMALY_HOLD',
+            title: status === 'ANOMALY_HOLD' ? 'Assurance Gate Blocked (ANOMALY_HOLD)' : (status === 'UNMAPPED' ? 'Blocks Assurance Until Mapped' : 'Assurance Blocker Clear'),
+            desc: status === 'MAPPED' || status === 'CALCULATED' ? 'Eligible for GHG calculation and ESRS E1-6 binding.' : 'Must reach MAPPED before disclosure ASSURANCE_READY.'
+          }
+        ];
+
+        document.getElementById('governanceChecklist').innerHTML = checks.map(function (c) {
+          var cls = c.err ? 'err' : (c.warn ? 'warn' : 'ok');
+          var glyph = c.err ? '!' : (c.warn ? '?' : '&#10003;');
+          return '<div class="check-item">' +
+            '<span class="check-dot ' + cls + '" aria-hidden="true">' + glyph + '</span>' +
+            '<div><strong>' + esc(c.title) + '</strong><div style="color:var(--muted); margin-top:2px;">' + esc(c.desc) + '</div></div>' +
+          '</div>';
+        }).join('');
+
+        // Save button state
+        var saveBtn = document.getElementById('btnSaveDrawer');
+        if (saveBtn) {
+          saveBtn.disabled = state.isAuditor || isLockedPeriod || Boolean(dupMatch);
+        }
+      }
+
+      function buildAiSuggestion(promptText) {
+        var q = String(promptText || '').toLowerCase();
+        var bill4675 = state.bills.find(function (b) { return b.billNumber === 'BILL-2026-4675'; });
+        var bill4410 = state.bills.find(function (b) { return b.billNumber === 'BILL-2026-4410'; });
+        var bill4711 = state.bills.find(function (b) { return b.billNumber === 'BILL-2026-4711'; });
+
+        if (q.indexOf('4410') !== -1 || q.indexOf('arcsteel') !== -1 || q.indexOf('pcf') !== -1) {
+          var pcf = state.factors.find(function (f) { return f.factorCode === 'EF-PCF-ARCSTEEL-2026'; });
+          return {
+            author: 'Rapider ESG Co-Pilot (projectChannelMessage)',
+            text: 'For BILL-2026-4410 ($480,000, 539.33 t ArcSteel), current SPEND_EEIO (EF-CEDA-STEEL-2026 @ 1.1850 kgCO2e/USD) yields 568.80 tCO2e (DQI 4.0). Upgrading to EF-PCF-ARCSTEEL-2026 (890.00 kgCO2e/tonne, ISO 14067) yields 480.00 tCO2e (DQI 1.5, -88.80 tCO2e delta). Note: EF-PCF-ARCSTEEL-2026 is currently DRAFT pending EsgAdmin approval.',
+            applyFactorId: pcf ? pcf.id : null,
+            applyScope: 'SCOPE_3',
+            applyCat: '1',
+            applyUnit: 'tonne',
+            applyQty: '539.33',
+            applyDqi: '1.5',
+            applyLabel: 'Apply EF-PCF-ARCSTEEL-2026 (539.33 t)'
+          };
+        }
+        if (q.indexOf('4711') !== -1 || q.indexOf('capex') !== -1 || q.indexOf('tooling') !== -1) {
+          var steel = state.factors.find(function (f) { return f.factorCode === 'EF-CEDA-STEEL-2026'; });
+          return {
+            author: 'Rapider ESG Co-Pilot (projectChannelMessage)',
+            text: 'BILL-2026-4711 ($215,000.00 Capital Stamping Press Dies) classifies under Scope 3 Category 2 (Capital Goods). Closest active factor is EF-CEDA-STEEL-2026 (1.1850 kgCO2e/USD, 91% confidence) -> 254.78 tCO2e at DQI 3.8.',
+            applyFactorId: steel ? steel.id : null,
+            applyScope: 'SCOPE_3',
+            applyCat: '2',
+            applyUnit: 'USD',
+            applyQty: bill4711 ? String(bill4711.totalAmount) : '215000',
+            applyDqi: '3.8',
+            applyLabel: 'Apply Cat 2 + EF-CEDA-STEEL-2026'
+          };
+        }
+        var chemFactor = state.factors.find(function (f) { return f.factorCode === 'EF-CEDA-STEEL-2026'; }) || state.factors[0];
+        return {
+          author: 'Rapider ESG Co-Pilot (projectChannelMessage)',
+          text: 'For BILL-2026-4675 (Helios Industrial Coolants, $78,400.00), Scope 3 Category 1 (Purchased Goods & Services) applies. Recommended active EEIO baseline: EF-CEDA-STEEL-2026 (1.1850 kgCO2e/USD, 94% match) yielding 92.90 tCO2e (DQI 3.8) while supplier survey SRV-PCF-2026 is pending.',
+          applyFactorId: chemFactor ? chemFactor.id : null,
+          applyScope: 'SCOPE_3',
+          applyCat: '1',
+          applyUnit: 'USD',
+          applyQty: bill4675 ? String(bill4675.totalAmount) : '78400',
+          applyDqi: '3.8',
+          applyLabel: 'Apply Suggested Factor to Form'
+        };
+      }
+
+      function renderAiThread() {
+        var box = document.getElementById('aiThreadMessages');
+        if (!box) return;
+        if (state.aiMessages.length === 0) {
+          state.aiMessages.push({
+            role: 'assistant',
+            author: 'Rapider ESG Co-Pilot (projectChannelMessage)',
+            text: 'Ready to classify unmapped FinSupplierBill lines (BILL-2026-4675, BILL-2026-4711) or validate Scope 1/2 unit conversions. Recommendations require your explicit click before updating form fields.'
+          });
+        }
+        box.innerHTML = state.aiMessages.map(function (msg, idx) {
+          var isAi = msg.role === 'assistant';
+          return '<div class="ai-msg ' + (isAi ? 'assistant' : 'user') + '">' +
+            '<div class="ai-msg-head"><span>' + esc(msg.author) + '</span><span>' + (isAi ? 'Grounded' : 'You') + '</span></div>' +
+            '<div>' + esc(msg.text) + '</div>' +
+            (msg.applyFactorId ? '<div style="margin-top:8px;"><button type="button" class="btn xs primary" data-apply-ai-idx="' + idx + '" style="color: #ffffff !important;">' + esc(msg.applyLabel || 'Apply Factor') + '</button></div>' : '') +
+          '</div>';
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function sendAiPrompt(promptText) {
+        var clean = String(promptText || '').trim();
+        if (!clean) return;
+        state.aiMessages.push({ role: 'user', author: state.isAuditor ? 'External Auditor' : 'ESG Analyst', text: clean });
+        var reply = buildAiSuggestion(clean);
+        state.aiMessages.push(Object.assign({ role: 'assistant' }, reply));
+        renderAiThread();
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          try {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'environmental-and-sustainability-esg-reporting',
+              route: 'activity-record-drawer',
+              recordId: state.editingId,
+              prompt: clean
+            });
+          } catch (_) {}
+        }
+      }
+
+      function applyAiRecommendation(idx) {
+        if (state.isAuditor) {
+          showToast('External Assurance Read-Only Mode blocks applying suggestions.', 'warning');
+          return;
+        }
+        var msg = state.aiMessages[idx];
+        if (!msg || !msg.applyFactorId) return;
+        if (msg.applyScope) document.getElementById('fScope').value = msg.applyScope;
+        if (msg.applyCat) document.getElementById('fScope3Category').value = msg.applyCat;
+        if (msg.applyUnit) document.getElementById('fRawUnit').value = msg.applyUnit;
+        if (msg.applyQty) document.getElementById('fRawQty').value = msg.applyQty;
+        if (msg.applyDqi) {
+          document.getElementById('fDqiInput').value = msg.applyDqi;
+          document.getElementById('fDqiRange').value = msg.applyDqi;
+        }
+        document.getElementById('fMappingStatus').value = 'MAPPED';
+        populateFactorOptions();
+        document.getElementById('fFactorSelect').value = msg.applyFactorId;
+        state.dirty = true;
+        updateLiveCalculationsAndChecks();
+        showToast('Applied grounded AI recommendation to composer — review and save.', 'success');
+      }
+
+      function resolveIncomingContext() {
+        var payload = null;
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.getDrawerPayload === 'function') {
+            payload = window.rapiderApi.getDrawerPayload();
+          }
+        } catch (_) {}
+
+        var routeId = null;
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.getRouteParam === 'function') {
+            routeId = window.rapiderApi.getRouteParam('id');
+          }
+        } catch (_) {}
+
+        if (!routeId && window.location.hash) {
+          var parts = window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/');
+          if (parts[0] === 'activity-record-drawer' && parts[1]) {
+            routeId = decodeURIComponent(parts[1]);
+          }
+        }
+
+        var params = new URLSearchParams(window.location.search || '');
+        var id = (payload && payload.id) || routeId || params.get('id') || null;
+        var mode = (payload && payload.mode) || params.get('mode') || null;
+        var periodId = (payload && payload.reportingPeriodId) || params.get('reportingPeriodId') || null;
+        return { id: id, mode: mode, reportingPeriodId: periodId };
+      }
+
+      async function handleSaveSubmit(ev) {
+        ev.preventDefault();
+        if (state.isAuditor) {
+          showToast('External Assurance Read-Only Mode blocks saving activity records.', 'error');
+          return;
+        }
+
+        var refInput = document.getElementById('fReferenceNo');
+        var qtyInput = document.getElementById('fRawQty');
+        var errRef = document.getElementById('errReferenceNo');
+        var errQty = document.getElementById('errRawQty');
+
+        var refVal = refInput.value.trim();
+        var qtyVal = Number(qtyInput.value);
+        errRef.classList.toggle('show', !refVal);
+        errQty.classList.toggle('show', !isFinite(qtyVal) || qtyVal < 0);
+        if (!refVal || !isFinite(qtyVal) || qtyVal < 0) {
+          showToast('Please correct the highlighted validation errors before saving.', 'error');
+          return;
+        }
+
+        var period = getSelectedPeriod();
+        if (period && period.status === 'LOCKED_PUBLISHED') {
+          showToast('Cannot stage activity into a LOCKED_PUBLISHED period (AC-5).', 'error');
+          return;
+        }
+
+        var scopeVal = document.getElementById('fScope').value;
+        var catVal = document.getElementById('fScope3Category').value;
+        var statusVal = document.getElementById('fMappingStatus').value;
+        var existing = state.editingId ? state.activities.find(function (a) { return a.id === state.editingId; }) : null;
+
+        // Strictly schema-compliant IndActivityRecord payload matching app.manifest.json
+        var payload = {
+          referenceNo: refVal,
+          reportingPeriodId: document.getElementById('fPeriod').value || (period ? period.id : ''),
+          sourceType: document.getElementById('fSourceType').value,
+          scope: scopeVal,
+          scope3Category: scopeVal === 'SCOPE_3' ? Number(catVal || 1) : null,
+          activityDate: document.getElementById('fActivityDate').value || '2026-06-04',
+          rawQuantity: Number(qtyVal || 0),
+          rawUnit: document.getElementById('fRawUnit').value,
+          spendAmountUsd: Number(document.getElementById('fSpendUsd').value || 0),
+          dataQualityScore: Number(document.getElementById('fDqiInput').value || 2.0),
+          mappingStatus: statusVal,
+          version: existing ? Number(existing.version || 1) + 1 : 1,
+          status: statusVal,
+          isDeleted: false
+        };
+
+        var btn = document.getElementById('btnSaveDrawer');
+        var origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = state.mode === 'bill-mapper' ? 'Confirming Mapping...' : 'Saving Activity...';
+
+        try {
+          var savedRecord = null;
+          if (state.liveMode && window.rapiderApi) {
+            if (state.editingId && typeof window.rapiderApi.updateById === 'function') {
+              savedRecord = await window.rapiderApi.updateById('IndActivityRecord', state.editingId, payload);
+            } else if (typeof window.rapiderApi.create === 'function') {
+              savedRecord = await window.rapiderApi.create('IndActivityRecord', payload);
+            }
+            clearSwrCache('IndActivityRecord');
+          }
+
+          var localUpdated = Object.assign(
+            {
+              id: (savedRecord && savedRecord.id) || state.editingId || ('act-local-' + Date.now()),
+              legalEntityId: document.getElementById('fLegalEntity').value,
+              locationId: document.getElementById('fLocation').value,
+              externalSourceId: document.getElementById('fExternalRef').value.trim(),
+              description: document.getElementById('fDescription').value.trim(),
+              contactPhone: getPhoneInputValue()
+            },
+            payload
+          );
+
+          if (state.editingId) {
+            state.activities = state.activities.map(function (a) { return a.id === state.editingId ? localUpdated : a; });
+          } else {
+            state.activities.unshift(localUpdated);
+            state.editingId = localUpdated.id;
+          }
+
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast(existing ? 'RECORD_UPDATED' : 'RECORD_CREATED', {
+              entityName: 'IndActivityRecord',
+              recordId: localUpdated.id,
+              referenceNo: localUpdated.referenceNo,
+              mappingStatus: localUpdated.mappingStatus
+            });
+          }
+
+          state.dirty = false;
+          populateStaticSelectors();
+          renderBillQueue();
+          updateLiveCalculationsAndChecks();
+          showToast((existing ? 'Updated ' : 'Staged ') + payload.referenceNo + ' (' + payload.mappingStatus + ').', 'success');
+          closeDrawerContainer();
+        } catch (err) {
+          showToast('Failed to save activity record: ' + (err && err.message ? err.message : 'Server error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+          btn.style.setProperty('color', '#ffffff', 'important');
+        }
+      }
+
+      function bindEvents() {
+        document.getElementById('tabModeManual').addEventListener('click', function () { switchComposerMode('manual'); });
+        document.getElementById('tabModeBillMapper').addEventListener('click', function () { switchComposerMode('bill-mapper'); });
+        document.getElementById('btnSwitchManualFromEmpty').addEventListener('click', function () { switchComposerMode('manual'); });
+
+        document.getElementById('chkShowMappedBills').addEventListener('change', function (ev) {
+          state.showMappedBills = Boolean(ev.target.checked);
+          renderBillQueue();
+        });
+
+        document.getElementById('billQueueGrid').addEventListener('click', function (ev) {
+          var card = ev.target && ev.target.closest ? ev.target.closest('[data-select-bill]') : null;
+          if (card) selectSupplierBill(card.getAttribute('data-select-bill'));
+        });
+
+        document.getElementById('btnAiSuggestFactor').addEventListener('click', function () {
+          var bill = state.bills.find(function (b) { return b.id === state.selectedBillId; });
+          var prompt = bill
+            ? ('Suggest the closest CEDA EEIO emission factor for ' + bill.billNumber + ' (' + bill.category + ', $' + bill.totalAmount + ').')
+            : 'Suggest the closest CEDA EEIO emission factor for BILL-2026-4675.';
+          sendAiPrompt(prompt);
+        });
+
+        document.querySelectorAll('.preset-chip').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyPreset(btn.getAttribute('data-preset'));
+          });
+        });
+
+        document.getElementById('recordSwitcher').addEventListener('change', function (ev) {
+          var val = ev.target.value;
+          if (!val) {
+            resetComposerForm();
+            return;
+          }
+          var act = state.activities.find(function (a) { return a.id === val; });
+          if (act) loadRecordIntoForm(act, false);
+        });
+
+        document.getElementById('fLocation').addEventListener('change', function (ev) {
+          var loc = state.locations.find(function (l) { return l.id === ev.target.value; });
+          if (loc) {
+            if (loc.legalEntityId) document.getElementById('fLegalEntity').value = loc.legalEntityId;
+            if (loc.contactPhone) setPhoneInputValue(loc.contactPhone);
+          }
+          state.dirty = true;
+          updateLiveCalculationsAndChecks();
+        });
+
+        document.getElementById('fSupplierSelect').addEventListener('change', function (ev) {
+          var sup = state.suppliers.find(function (s) { return s.id === ev.target.value; });
+          if (sup && sup.phoneE164) setPhoneInputValue(sup.phoneE164);
+          state.dirty = true;
+          updateLiveCalculationsAndChecks();
+        });
+
+        document.getElementById('fAssetOrWo').addEventListener('change', function (ev) {
+          var val = ev.target.value;
+          if (!val) return;
+          if (val.indexOf('asset:') === 0) {
+            var ast = state.assets.find(function (a) { return a.id === val.slice(6); });
+            if (ast) {
+              document.getElementById('fSourceType').value = 'ASSET_FUEL_LOG';
+              document.getElementById('fScope').value = ast.defaultScope || 'SCOPE_1';
+              document.getElementById('fRawUnit').value = ast.defaultUnit || 'gallon';
+              document.getElementById('fRawQty').value = String(ast.defaultQty || 0);
+              document.getElementById('fExternalRef').value = ast.assetTag;
+              if (ast.facilityId) {
+                document.getElementById('fLocation').value = ast.facilityId;
+                var locA = state.locations.find(function (l) { return l.id === ast.facilityId; });
+                if (locA) document.getElementById('fLegalEntity').value = locA.legalEntityId;
+              }
+              document.getElementById('fDescription').value = ast.name + ' (' + ast.assetTag + ' fuel/activity log)';
+              populateFactorOptions();
+            }
+          } else if (val.indexOf('wo:') === 0) {
+            var wo = state.workOrders.find(function (w) { return w.id === val.slice(3); });
+            if (wo) {
+              document.getElementById('fSourceType').value = 'ASSET_FUEL_LOG';
+              document.getElementById('fScope').value = 'SCOPE_1';
+              document.getElementById('fRawUnit').value = 'kg';
+              document.getElementById('fRawQty').value = '18.5';
+              document.getElementById('fSpendUsd').value = String(wo.actualPartsCost || 0);
+              document.getElementById('fExternalRef').value = wo.workOrderNumber;
+              if (wo.facilityLocationId) {
+                document.getElementById('fLocation').value = wo.facilityLocationId;
+                var locW = state.locations.find(function (l) { return l.id === wo.facilityLocationId; });
+                if (locW) document.getElementById('fLegalEntity').value = locW.legalEntityId;
+              }
+              document.getElementById('fDescription').value = 'Refrigerant recharge work order ' + wo.workOrderNumber + ' (' + wo.type + ')';
+              populateFactorOptions();
+            }
+          }
+          state.dirty = true;
+          updateLiveCalculationsAndChecks();
+        });
+
+        document.getElementById('fScope').addEventListener('change', function () {
+          populateFactorOptions();
+          state.dirty = true;
+          updateLiveCalculationsAndChecks();
+        });
+        document.getElementById('fRawUnit').addEventListener('change', function () {
+          populateFactorOptions();
+          state.dirty = true;
+          updateLiveCalculationsAndChecks();
+        });
+
+        document.getElementById('fDqiRange').addEventListener('input', function (ev) {
+          document.getElementById('fDqiInput').value = Number(ev.target.value).toFixed(1);
+          state.dirty = true;
+          updateLiveCalculationsAndChecks();
+        });
+        document.getElementById('fDqiInput').addEventListener('input', function (ev) {
+          var v = Math.min(5, Math.max(1, Number(ev.target.value || 1)));
+          document.getElementById('fDqiRange').value = v.toFixed(1);
+          state.dirty = true;
+          updateLiveCalculationsAndChecks();
+        });
+
+        ['fPeriod', 'fLegalEntity', 'fSourceType', 'fReferenceNo', 'fExternalRef', 'fActivityDate', 'fMappingStatus', 'fScope3Category', 'fRawQty', 'fSpendUsd', 'fFactorSelect', 'fIsGapEstimate', 'fDescription'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('input', function () { state.dirty = true; updateLiveCalculationsAndChecks(); });
+          el.addEventListener('change', function () { state.dirty = true; updateLiveCalculationsAndChecks(); });
+        });
+
+        document.getElementById('activityComposerForm').addEventListener('submit', handleSaveSubmit);
+
+        document.getElementById('btnRouteAnomalyWorkItem').addEventListener('click', function () {
+          var refNo = document.getElementById('fReferenceNo').value.trim() || 'ACT-NEW';
+          openConfirm({
+            title: 'Route Anomaly Review WorkItem',
+            subtitle: 'Creates a canonical Rapider Home WorkItem (SHARED-06)',
+            message: 'Dispatch an outlier & PCF review WorkItem for "' + refNo + '" to Sustainable Procurement Lead (Sofia Mendoza)?',
+            okText: 'Dispatch WorkItem',
+            onConfirm: function () {
+              document.getElementById('fMappingStatus').value = 'ANOMALY_HOLD';
+              updateLiveCalculationsAndChecks();
+              if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+                window.rapiderApi.broadcast('WORKITEM_CREATED', {
+                  entityName: 'IndActivityRecord',
+                  recordId: state.editingId,
+                  referenceNo: refNo,
+                  assignee: 'Sofia Mendoza'
+                });
+              }
+              showToast('Routed Anomaly WorkItem for ' + refNo + ' to Rapider Home.', 'success');
+            }
+          });
+        });
+
+        document.getElementById('btnResetForm').addEventListener('click', function () {
+          openConfirm({
+            title: 'Reset Activity Composer',
+            subtitle: 'Restores default Gas Preset fields',
+            message: 'Discard unsaved edits in the composer and start a clean activity entry?',
+            okText: 'Reset Form',
+            onConfirm: function () {
+              resetComposerForm();
+              showToast('Composer reset to clean state.', 'info');
+            }
+          });
+        });
+
+        document.getElementById('btnCancelDrawer').addEventListener('click', function () {
+          if (!closeDrawerContainer()) navigateTo('activity-ingestion');
+        });
+        document.getElementById('btnCloseDrawerTop').addEventListener('click', function () {
+          if (!closeDrawerContainer()) navigateTo('activity-ingestion');
+        });
+        document.getElementById('btnBackToFeeds').addEventListener('click', function () {
+          if (!closeDrawerContainer()) navigateTo('activity-ingestion');
+        });
+
+        document.getElementById('btnAskRapider').addEventListener('click', function () {
+          sendAiPrompt('Suggest the appropriate Scope 3 Category and CEDA EEIO emission factor for this unmapped supplier bill line.');
+          var aiPanel = document.getElementById('aiInlineInput');
+          if (aiPanel) aiPanel.focus();
+        });
+
+        document.querySelectorAll('[data-ai-prompt]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            sendAiPrompt(btn.getAttribute('data-ai-prompt'));
+          });
+        });
+
+        document.getElementById('aiThreadMessages').addEventListener('click', function (ev) {
+          var applyBtn = ev.target && ev.target.closest ? ev.target.closest('[data-apply-ai-idx]') : null;
+          if (applyBtn) {
+            applyAiRecommendation(Number(applyBtn.getAttribute('data-apply-ai-idx')));
+          }
+        });
+
+        document.getElementById('aiInlineForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var input = document.getElementById('aiInlineInput');
+          var val = input.value.trim();
+          if (!val) return;
+          input.value = '';
+          sendAiPrompt(val);
+        });
+
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', function () {
+          var cb = state.confirmCallback;
+          state.confirmCallback = null;
+          closeDialogEl(document.getElementById('confirmDialog'));
+          if (typeof cb === 'function') cb();
+        });
+
+        document.querySelectorAll('[data-close-dialog]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            closeDialogEl(btn.closest('dialog'));
+          });
+        });
+
+        var confirmDlg = document.getElementById('confirmDialog');
+        if (confirmDlg) {
+          confirmDlg.addEventListener('click', function (ev) {
+            if (ev.target === confirmDlg) closeDialogEl(confirmDlg);
+          });
+        }
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape' && confirmDlg && confirmDlg.open) closeDialogEl(confirmDlg);
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          try {
+            window.rapiderApi.on('RECORD_UPDATED', loadData);
+            window.rapiderApi.on('RECORD_CREATED', loadData);
+          } catch (_) {}
+        }
+      }
+
+      function hydratePreviewSeed() {
+        state.periods = PREVIEW_SEED.periods.slice();
+        state.legalEntities = PREVIEW_SEED.legalEntities.slice();
+        state.locations = PREVIEW_SEED.locations.slice();
+        state.suppliers = PREVIEW_SEED.suppliers.slice();
+        state.bills = PREVIEW_SEED.bills.slice();
+        state.assets = PREVIEW_SEED.assets.slice();
+        state.workOrders = PREVIEW_SEED.workOrders.slice();
+        state.factors = PREVIEW_SEED.factors.slice();
+        state.activities = PREVIEW_SEED.activities.map(function (a) { return Object.assign({}, a); });
+      }
+
+      async function loadData() {
+        var hasSdk = Boolean(window.rapiderApi && typeof window.rapiderApi.findSWR === 'function');
+        state.liveMode = hasSdk;
+
+        if (hasSdk) {
+          try {
+            var res = await Promise.all([
+              window.rapiderApi.findSWR('IndEsgReportingPeriod', { order: ['startDate DESC'] }),
+              window.rapiderApi.findSWR('FinLegalEntity', { order: ['code ASC'] }),
+              window.rapiderApi.findSWR('HrLocation', { order: ['code ASC'] }),
+              window.rapiderApi.findSWR('OpsSupplierProfile', { order: ['supplierCode ASC'] }),
+              window.rapiderApi.findSWR('FinSupplierBill', { order: ['billNumber ASC'] }),
+              window.rapiderApi.findSWR('OpsOperationsAsset', { order: ['assetTag ASC'] }),
+              window.rapiderApi.findSWR('OpsMaintenanceWorkOrder', { order: ['workOrderNumber ASC'] }),
+              window.rapiderApi.findSWR('IndEmissionFactor', { order: ['factorCode ASC'] }),
+              window.rapiderApi.findSWR('IndActivityRecord', { order: ['referenceNo DESC'] }),
+              typeof window.rapiderApi.countSWR === 'function' ? window.rapiderApi.countSWR('IndActivityRecord', {}) : Promise.resolve(0)
+            ]);
+            var liveActs = cleanList(res[8]);
+            var livePeriods = cleanList(res[0]);
+            if (livePeriods.length > 0 || liveActs.length > 0) {
+              state.periods = livePeriods.length ? livePeriods : PREVIEW_SEED.periods.slice();
+              state.legalEntities = cleanList(res[1]).length ? cleanList(res[1]) : PREVIEW_SEED.legalEntities.slice();
+              state.locations = cleanList(res[2]).length ? cleanList(res[2]) : PREVIEW_SEED.locations.slice();
+              state.suppliers = cleanList(res[3]).length ? cleanList(res[3]) : PREVIEW_SEED.suppliers.slice();
+              state.bills = cleanList(res[4]).length ? cleanList(res[4]) : PREVIEW_SEED.bills.slice();
+              state.assets = cleanList(res[5]).length ? cleanList(res[5]) : PREVIEW_SEED.assets.slice();
+              state.workOrders = cleanList(res[6]).length ? cleanList(res[6]) : PREVIEW_SEED.workOrders.slice();
+              state.factors = cleanList(res[7]).length ? cleanList(res[7]) : PREVIEW_SEED.factors.slice();
+              state.activities = liveActs;
+            } else {
+              hydratePreviewSeed();
+            }
+          } catch (_) {
+            hydratePreviewSeed();
+          }
+        } else {
+          hydratePreviewSeed();
+        }
+
+        populateStaticSelectors();
+        renderBillQueue();
+        renderAiThread();
+
+        var ctx = resolveIncomingContext();
+        if (ctx.id) {
+          var targetAct = state.activities.find(function (a) { return a.id === ctx.id; });
+          if (targetAct) {
+            loadRecordIntoForm(targetAct, false);
+            return;
+          }
+        }
+        if (ctx.mode === 'bill-mapper') {
+          switchComposerMode('bill-mapper');
+          return;
+        }
+        applyPreset('gas');
+        if (ctx.reportingPeriodId && state.periods.some(function (p) { return p.id === ctx.reportingPeriodId; })) {
+          document.getElementById('fPeriod').value = ctx.reportingPeriodId;
+        }
+        state.dirty = false;
+        updateLiveCalculationsAndChecks();
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        checkAuditorMode();
+        bindEvents();
+        loadData();
+      });
+    })();
+  </script>
+</body>
+</html>

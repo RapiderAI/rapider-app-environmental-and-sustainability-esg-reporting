@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Net-Zero &amp; Abatement — Rapider Environmental &amp; Sustainability / ESG Reporting</title>
+  <script src="/assets/js/rapider-components.js" defer></script>
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5641cf;
+      --primary-soft-bg: #f3f0ff;
+      --primary-soft-text: #53389e;
+      --primary-soft-border: #e1dafc;
+      --hero-bg: #252840;
+      --hero-border: #343857;
+      --hero-muted: rgba(255, 255, 255, 0.72);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --line-strong: #d7dce8;
+      --success-text: #1f7a5c;
+      --success-bg: #e7f3ec;
+      --success-border: #c3e4d2;
+      --success-solid: #2f9b74;
+      --warning-text: #9a6714;
+      --warning-bg: #fff2e2;
+      --warning-border: #f5dbb2;
+      --warning-solid: #e0a43a;
+      --danger-text: #b43b52;
+      --danger-bg: #fbecee;
+      --danger-border: #f3cbd3;
+      --danger-solid: #c93b55;
+      --danger-solid-hover: #af2e46;
+      --info-text: #2e6699;
+      --info-bg: #e9f1fb;
+      --info-border: #cfe0f5;
+      --neutral-text: #59647a;
+      --neutral-bg: #f1f3f8;
+      --bau-line: #9aa3b8;
+      --scope1-color: #252840;
+      --scope3-color: #26836b;
+      --radius-card: 14px;
+      --radius-btn: 9px;
+      --radius-tag: 5px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--canvas); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Shell */
+    .shell { display: grid; grid-template-columns: 224px minmax(0, 1fr); min-height: 100vh; width: 100%; background: var(--canvas); transition: grid-template-columns 0.18s ease; }
+    .shell.sidebar-collapsed { grid-template-columns: 68px minmax(0, 1fr); }
+    aside.sidebar { background: var(--card); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 16px 12px; position: sticky; top: 0; height: 100vh; overflow-y: auto; z-index: 30; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 16px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+    button.brand { display: flex; align-items: center; gap: 10px; background: transparent; border: 0; padding: 4px; border-radius: 8px; cursor: pointer; color: var(--ink); text-align: left; min-width: 0; flex: 1; font-family: inherit; }
+    button.brand:hover { background: var(--subtle); }
+    .suite-icon-container { width: 32px; height: 32px; border-radius: 9px; background: var(--hero-bg); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .suite-expand-icon { display: none; }
+    aside.sidebar.sidebar-collapsed .suite-icon-container:hover .suite-logo-svg { display: none; }
+    aside.sidebar.sidebar-collapsed .suite-icon-container:hover .suite-expand-icon { display: inline-flex; }
+    .suite-meta { display: flex; flex-direction: column; min-width: 0; }
+    .suite-title { font-size: 13.5px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .suite-sub { font-size: 10.5px; color: var(--muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .sidebar-collapse-btn { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--line); background: var(--card); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .sidebar-collapse-btn:hover { color: var(--ink); background: var(--subtle); }
+    aside.sidebar.sidebar-collapsed .suite-meta, aside.sidebar.sidebar-collapsed .sidebar-collapse-btn, aside.sidebar.sidebar-collapsed .nav-section-title, aside.sidebar.sidebar-collapsed .sidebar-label, aside.sidebar.sidebar-collapsed .sidebar-footer-text { display: none !important; }
+    aside.sidebar.sidebar-collapsed .brand-row { justify-content: center; padding-left: 0; padding-right: 0; }
+    aside.sidebar.sidebar-collapsed .nav-link { justify-content: center; padding: 9px; }
+    .nav-section { margin-bottom: 16px; }
+    .nav-section-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0 10px 6px; }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; }
+    .nav-link { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: #5b657d; font-size: 13px; font-weight: 500; }
+    .nav-link:hover { background: var(--subtle); color: var(--ink); }
+    .nav-link.active { background: var(--primary-soft-bg); color: var(--primary-soft-text); font-weight: 600; }
+    .nav-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .sidebar-footer { margin-top: auto; padding: 12px 10px 4px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warning-text); flex-shrink: 0; }
+    .shade { display: none; position: fixed; inset: 0; background: rgba(23, 33, 55, 0.42); z-index: 25; }
+
+    main { min-width: 0; width: 100%; box-sizing: border-box; background: var(--canvas); }
+    .page { width: 100%; max-width: 1520px; margin: 0 auto; padding: 28px 32px 48px; box-sizing: border-box; }
+
+    /* Header */
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+    .head-left { min-width: 0; flex: 1 1 360px; }
+    .eyebrow-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    h1.page-title { margin: 0 0 6px; font-size: 30px; line-height: 1.15; letter-spacing: -0.9px; font-weight: 700; }
+    .subtitle { margin: 0; font-size: 14px; color: var(--muted); max-width: 760px; }
+    .head-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .mobile-menu { display: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); align-items: center; justify-content: center; cursor: pointer; }
+
+    /* Controls */
+    .control-select, .control-input { height: 38px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-btn); background: var(--card); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 600; width: auto; }
+    .control-input { font-weight: 500; }
+    .control-select.sm, .control-input.sm { height: 34px; font-size: 12.5px; font-weight: 500; }
+    .control-input:focus, .control-select:focus { outline: 2px solid var(--primary-soft-border); border-color: var(--primary); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: var(--radius-btn); border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; }
+    .btn:hover { background: var(--subtle); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn.sm { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 7px; }
+    .btn.icon-only { width: 30px; padding: 0; }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #ffffff !important; }
+    .btn.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn.danger { background: var(--danger-solid); border-color: var(--danger-solid); color: #ffffff !important; }
+    .btn.danger:hover { background: var(--danger-solid-hover); }
+    .btn.danger-ghost { color: var(--danger-text); border-color: var(--danger-border); }
+    .btn.danger-ghost:hover { background: var(--danger-bg); }
+    .btn.on-dark { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #ffffff; }
+    .btn.on-dark:hover { background: rgba(255,255,255,0.16); }
+
+    /* Tags */
+    .tag { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: var(--radius-tag); font-size: 11px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; border: 1px solid transparent; flex-shrink: 0; }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral-text); }
+    .tag-info { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+    .tag-success { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+    .tag-warning { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+    .tag-primary { background: var(--primary-soft-bg); color: var(--primary-soft-text); border-color: var(--primary-soft-border); }
+    .tag-on-dark { background: rgba(255,255,255,0.1); color: #ffffff; border-color: rgba(255,255,255,0.18); }
+
+    .auditor-banner { display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; margin-bottom: 16px; border-radius: 10px; background: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-text); font-size: 12.5px; }
+    .auditor-banner.show { display: flex; }
+
+    /* Target ribbon (dark hero) */
+    .target-ribbon { display: grid; grid-template-columns: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr)); background: var(--hero-bg); border: 1px solid var(--hero-border); border-radius: var(--radius-card); color: #ffffff; margin-bottom: 18px; overflow: hidden; }
+    .tr-cell { padding: 18px 20px; min-width: 0; border-left: 1px solid var(--hero-border); display: flex; flex-direction: column; gap: 8px; }
+    .tr-cell:first-child { border-left: 0; }
+    .tr-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hero-muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tr-value { font-size: 30px; font-weight: 700; letter-spacing: -1px; line-height: 1.05; }
+    .tr-value small { font-size: 13px; font-weight: 600; color: var(--hero-muted); letter-spacing: 0; margin-left: 4px; }
+    .tr-sub { font-size: 12px; color: var(--hero-muted); }
+    .tr-sub strong { color: #ffffff; font-weight: 600; }
+    .glide { position: relative; height: 10px; border-radius: 6px; background: rgba(255,255,255,0.12); margin: 6px 0 2px; }
+    .glide-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: linear-gradient(90deg, #8f7cf0, #c8beff); }
+    .glide-target { position: absolute; top: -5px; bottom: -5px; width: 2px; background: #7fe0bb; }
+    .glide-legend { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--hero-muted); }
+    .glide-legend strong { color: #ffffff; }
+    .tr-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+
+    /* Analytics stage */
+    .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; margin-bottom: 18px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); min-width: 0; }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .panel-title { margin: 0; font-size: 14.5px; font-weight: 700; letter-spacing: -0.2px; }
+    .panel-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+    .panel-body { padding: 14px 16px; }
+    .seg { display: inline-flex; background: var(--card); border: 1px solid var(--line-strong); border-radius: 9px; padding: 2px; gap: 2px; flex-wrap: wrap; }
+    .seg button { border: 0; background: transparent; font-family: inherit; font-size: 12px; font-weight: 600; color: var(--muted); padding: 5px 10px; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .seg button:hover { color: var(--ink); }
+    .seg button.active { background: var(--primary-soft-bg); color: var(--primary-soft-text); }
+    .seg .count { font-size: 10.5px; opacity: 0.75; }
+    .chart-wrap { width: 100%; }
+    .chart-wrap svg { display: block; width: 100%; height: auto; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+    .chart-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+    .chart-legend i.dash { background: repeating-linear-gradient(90deg, var(--bau-line) 0 4px, transparent 4px 7px); }
+    .chart-legend i.box { height: 10px; width: 10px; border-radius: 2px; }
+    .burn-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .fact { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--subtle); min-width: 0; }
+    .fact-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .fact-value { font-size: 16px; font-weight: 700; margin-top: 2px; }
+    .fact-value.good { color: var(--success-text); }
+    .fact-value.bad { color: var(--danger-text); }
+    .fact-sub { font-size: 11px; color: var(--muted); }
+
+    .macc-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--subtle); }
+    .icp { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); flex: 1 1 260px; }
+    .icp input[type="range"] { flex: 1; accent-color: var(--primary); }
+    .icp strong { color: var(--ink); min-width: 74px; text-align: right; }
+    .macc-bar { cursor: pointer; transition: opacity 0.12s ease; }
+    .macc-bar:hover { opacity: 0.85; }
+    .macc-bar.dim { opacity: 0.35; }
+    .lever-inspector { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: start; margin-top: 12px; padding: 12px 14px; border: 1px solid var(--primary-soft-border); background: var(--primary-soft-bg); border-radius: 12px; }
+    .lever-inspector.empty { display: block; background: var(--subtle); border-color: var(--line); color: var(--muted); font-size: 12.5px; }
+    .li-title { font-weight: 700; font-size: 13.5px; }
+    .li-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .li-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    .li-grid div { font-size: 11px; color: var(--muted); }
+    .li-grid strong { display: block; font-size: 13.5px; color: var(--ink); }
+    .li-actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+
+    /* Lower workspace */
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+    .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--subtle); }
+    .search-wrap { position: relative; flex: 1 1 220px; min-width: 180px; }
+    .search-wrap svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+    .search-wrap input { width: 100%; padding-left: 34px; }
+    .active-tags { display: none; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+    .active-tags.show { display: flex; }
+    .active-tags .lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 6px 0 10px; border-radius: 6px; background: var(--primary-soft-bg); color: var(--primary-soft-text); border: 1px solid var(--primary-soft-border); font-size: 12px; font-weight: 600; }
+    .chip button { border: 0; background: transparent; color: inherit; cursor: pointer; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; padding: 0; }
+    .chip button:hover { background: rgba(104, 84, 223, 0.15); }
+    .clear-all { margin-left: auto; border: 0; background: transparent; color: var(--primary); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .clear-all:hover { text-decoration: underline; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table.register { width: 100%; border-collapse: collapse; min-width: 1040px; }
+    table.register th { text-align: left; font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    table.register th.num, table.register td.num { text-align: right; }
+    table.register td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 12.5px; }
+    table.register tr.data-row:hover td { background: #fbfbfe; }
+    table.register tr.data-row.selected td { background: var(--primary-soft-bg); }
+    table.register tr.data-row.selected td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
+    .code-link { background: transparent; border: 0; padding: 0; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--primary); cursor: pointer; text-align: left; white-space: nowrap; }
+    .code-link:hover { text-decoration: underline; }
+    .cell-title { font-weight: 600; max-width: 280px; }
+    .cell-meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 4px; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .scope-pill { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: var(--neutral-bg); color: var(--neutral-text); }
+    .scope-pill.s1 { background: #e8e9f1; color: var(--scope1-color); }
+    .scope-pill.s2 { background: var(--primary-soft-bg); color: var(--primary-soft-text); }
+    .scope-pill.s3 { background: #e3f2ed; color: #1f6b57; }
+    .lever { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; white-space: nowrap; }
+    .lever-ic { width: 24px; height: 24px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--neutral-bg); color: var(--neutral-text); flex-shrink: 0; }
+    .abate-cell strong { font-size: 13px; }
+    .abate-bar { height: 4px; border-radius: 3px; background: var(--neutral-bg); margin-top: 6px; overflow: hidden; width: 110px; margin-left: auto; }
+    .abate-bar span { display: block; height: 100%; background: var(--success-solid); }
+    .money { white-space: nowrap; }
+    .money small { display: block; font-size: 11px; color: var(--muted); }
+    .money .save { color: var(--success-text); }
+    .money .cost { color: var(--danger-text); }
+    .mac { font-weight: 700; white-space: nowrap; }
+    .mac.neg { color: var(--success-text); }
+    .mac.pos { color: var(--ink); }
+    .mac.over { color: var(--warning-text); }
+    .mac small { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+    .apm-cell { font-size: 12px; max-width: 210px; }
+    .apm-cell .prj { font-weight: 700; white-space: nowrap; }
+    .apm-cell .prj-sub { color: var(--muted); font-size: 11.5px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .apm-none { color: var(--muted); font-size: 12px; font-style: italic; }
+    .row-actions { display: flex; gap: 6px; justify-content: flex-end; align-items: center; flex-wrap: nowrap; }
+    .empty-state { padding: 40px 20px; text-align: center; color: var(--muted); }
+    .empty-state strong { display: block; color: var(--ink); font-size: 14px; margin-bottom: 4px; }
+    .table-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 16px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+    .table-foot strong { color: var(--ink); }
+
+    /* Right rail */
+    .rail { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 16px; }
+    .pareto-list { display: flex; flex-direction: column; gap: 10px; }
+    .pareto-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+    .pareto-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .pr-name { font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pr-name small { display: block; font-size: 11px; color: var(--muted); font-weight: 500; }
+    .pr-spend { text-align: right; font-size: 12.5px; font-weight: 700; }
+    .pr-spend small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .pr-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; }
+    .pr-track { flex: 1; height: 6px; border-radius: 4px; background: var(--neutral-bg); position: relative; overflow: hidden; }
+    .pr-track span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--scope3-color); }
+    .pr-track span.tail { background: var(--bau-line); }
+    .pareto-cut { font-size: 11.5px; color: var(--muted); padding: 8px 10px; border-radius: 8px; background: var(--subtle); border: 1px solid var(--line); margin-bottom: 10px; }
+    .pareto-cut strong { color: var(--ink); }
+    .campaign { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .campaign + .campaign { margin-top: 8px; }
+    .cp-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+    .cp-code { font-size: 12.5px; font-weight: 700; }
+    .cp-title { font-size: 11.5px; color: var(--muted); }
+    .cp-meter { height: 5px; border-radius: 3px; background: var(--neutral-bg); overflow: hidden; }
+    .cp-meter span { display: block; height: 100%; background: var(--primary); }
+    .cp-foot { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+    .apm-list { display: flex; flex-direction: column; gap: 8px; }
+    .apm-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; }
+    .apm-item .ai-code { font-size: 12.5px; font-weight: 700; }
+    .apm-item .ai-sub { grid-column: 1 / -1; font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rail-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--primary); text-decoration: none; margin-top: 10px; }
+    .rail-link:hover { text-decoration: underline; }
+    .note { padding: 10px 12px; border-radius: 9px; font-size: 12px; margin-bottom: 12px; }
+    .note.warn { background: var(--warning-bg); border: 1px solid var(--warning-border); color: var(--warning-text); }
+    .note.ok { background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-text); }
+    .note.info { background: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-text); }
+
+    /* Dialogs */
+    dialog.modal { border: 1px solid var(--line); border-radius: 16px; padding: 0; width: min(640px, calc(100vw - 32px)); box-shadow: 0 24px 60px rgba(23, 33, 55, 0.24); color: var(--ink); background: var(--card); }
+    dialog.modal.wide { width: min(780px, calc(100vw - 32px)); }
+    dialog.modal::backdrop { background: rgba(23, 33, 55, 0.45); }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 20px 12px; border-bottom: 1px solid var(--line); }
+    .modal-head h2 { margin: 0; font-size: 17px; letter-spacing: -0.3px; }
+    .modal-head p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+    .modal-body { padding: 16px 20px; max-height: 66vh; overflow-y: auto; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 20px 16px; border-top: 1px solid var(--line); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 600; }
+    .field .hint { font-size: 11px; color: var(--muted); }
+    .field .control-input, .field .control-select { width: 100%; }
+    .calc-box { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 12px; border-radius: 10px; background: var(--subtle); border: 1px solid var(--line); }
+    .calc-box div { font-size: 11px; color: var(--muted); }
+    .calc-box strong { display: block; font-size: 15px; color: var(--ink); }
+    .ambition-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .ambition { border: 1px solid var(--line); border-radius: 10px; padding: 10px; cursor: pointer; background: var(--card); text-align: left; font-family: inherit; color: var(--ink); }
+    .ambition.active { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft-bg); }
+    .ambition strong { display: block; font-size: 18px; }
+    .ambition small { font-size: 11px; color: var(--muted); }
+    .check-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .check-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 12.5px; cursor: pointer; }
+    .check-card input { accent-color: var(--primary); }
+    .check-card small { display: block; color: var(--muted); font-size: 11px; }
+    .ai-answer { display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; }
+    .ai-prompt { padding: 10px 12px; background: var(--primary-soft-bg); border: 1px solid var(--primary-soft-border); color: var(--primary-soft-text); border-radius: 10px; font-size: 12.5px; }
+    .ai-item { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+    .ai-item .cite { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .ai-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ai-chip { border: 1px solid var(--line-strong); background: var(--card); border-radius: 7px; padding: 5px 9px; font-size: 11.5px; font-family: inherit; cursor: pointer; color: var(--ink); }
+    .ai-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+    .toast-rack { position: fixed; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 8px; z-index: 80; }
+    .toast { min-width: 240px; max-width: 380px; padding: 10px 14px; border-radius: 10px; background: var(--hero-bg); color: #ffffff; font-size: 12.5px; box-shadow: 0 10px 30px rgba(23,33,55,0.25); }
+    .toast.success { background: #1f6b52; }
+    .toast.error { background: var(--danger-solid); }
+    .toast.warning { background: #8a5d12; }
+
+    body.auditor-mode [data-write] { display: none !important; }
+
+    @media (max-width: 1280px) {
+      .target-ribbon { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tr-cell:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--hero-border); }
+      .tr-cell:nth-child(2) { border-left: 0; }
+      .stage { grid-template-columns: minmax(0, 1fr); }
+      .workspace { grid-template-columns: minmax(0, 1fr); }
+      .rail { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .shell { grid-template-columns: minmax(0, 1fr); }
+      aside.sidebar { position: fixed; left: 0; top: 0; width: 240px; transform: translateX(-100%); transition: transform 0.2s ease; }
+      .shell.mobile-nav-open aside.sidebar { transform: translateX(0); }
+      .shell.mobile-nav-open .shade { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 20px 16px 40px; }
+      .target-ribbon { grid-template-columns: minmax(0, 1fr); }
+      .tr-cell { border-left: 0; border-top: 1px solid var(--hero-border); }
+      .tr-cell:first-child { border-top: 0; }
+      .burn-facts, .li-grid, .calc-box, .ambition-grid { grid-template-columns: 1fr 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .lever-inspector { grid-template-columns: 1fr; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="appShell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" data-action="expand-sidebar" title="ESG Reporting">
+          <span class="suite-icon-container" aria-hidden="true">
+            <svg class="suite-logo-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            <svg class="suite-expand-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
+          <span class="suite-meta">
+            <span class="suite-title">ESG Reporting</span>
+            <span class="suite-sub">IND · Carbon Ledger</span>
+          </span>
+        </button>
+        <button type="button" class="sidebar-collapse-btn" data-action="collapse-sidebar" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+
+      <nav aria-label="Primary sections">
+        <div class="nav-section">
+          <div class="nav-section-title">Overview</div>
+          <div class="nav-list">
+            <a href="#/esg-dashboard" class="nav-link" data-route="esg-dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span class="sidebar-label">Climate &amp; ESG Command</span>
+            </a>
+            <a href="#/ghg-ledger" class="nav-link" data-route="ghg-ledger">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span class="sidebar-label">GHG Emissions Ledger</span>
+            </a>
+            <a href="#/activity-ingestion" class="nav-link" data-route="activity-ingestion">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span class="sidebar-label">Activity &amp; Spend Feeds</span>
+            </a>
+          </div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Disclosures &amp; Targets</div>
+          <div class="nav-list">
+            <a href="#/esg-metrics" class="nav-link" data-route="esg-metrics">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span class="sidebar-label">E, S &amp; G Metric Hub</span>
+            </a>
+            <a href="#/disclosure-hub" class="nav-link" data-route="disclosure-hub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span class="sidebar-label">CSRD / ISSB Disclosures</span>
+            </a>
+            <a href="#/decarbonization-plan" class="nav-link active" data-route="decarbonization-plan" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+              <span class="sidebar-label">Net-Zero &amp; Abatement</span>
+            </a>
+          </div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Governance</div>
+          <div class="nav-list">
+            <a href="#/emission-factors" class="nav-link" data-route="emission-factors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <span class="sidebar-label">Emission Factor Library</span>
+            </a>
+            <a href="#/eac-certificates" class="nav-link" data-route="eac-certificates">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+              <span class="sidebar-label">Renewable EACs &amp; Offsets</span>
+            </a>
+            <a href="#/reporting-periods" class="nav-link" data-route="reporting-periods">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span class="sidebar-label">Boundaries &amp; Assurance</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="sidebar-footer-text" id="sidebarPeriodText">FY2026-ANNUAL · Internal review</span>
+      </div>
+    </aside>
+
+    <div class="shade" data-action="close-menu"></div>
+
+    <main id="main-content" style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <div class="auditor-banner" id="auditorBanner" role="status">
+          <span><strong>External Assurance Read-Only Mode (EsgExternalAuditor):</strong> Target edits, initiative changes, APM launches and supplier survey dispatch are locked. Trajectory, MACC and register inspection remain available.</span>
+          <a href="#/reporting-periods" class="btn sm">Manage in Boundaries &amp; Assurance</a>
+        </div>
+
+        <header class="page-head">
+          <div class="head-left">
+            <div class="eyebrow-row">
+              <button type="button" class="mobile-menu" data-action="menu" aria-label="Open navigation">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              </button>
+              <span class="eyebrow">IND Suite · SBTi Targets &amp; Decarbonization Planning</span>
+              <span class="tag tag-warning" id="periodStatusBadge">INTERNAL_REVIEW</span>
+              <span class="tag tag-primary" id="targetBadge">1.5&deg;C near-term · Scope 1+2</span>
+            </div>
+            <h1 class="page-title">Net-Zero &amp; Abatement</h1>
+            <p class="subtitle">Track the Scope 1+2 science-based pathway against the base year, rank every abatement lever by its marginal cost per tonne, hand approved levers to APM for execution, and pull the heaviest Scope 3 suppliers onto primary product footprints.</p>
+          </div>
+          <div class="head-actions">
+            <label class="sr-only" for="periodSelect">Reporting period</label>
+            <select id="periodSelect" class="control-select" aria-label="Select ESG reporting period"></select>
+            <button type="button" id="btnAskRapider" class="btn" data-action="ai">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" id="btnModelTarget" class="btn" data-write>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <span>Model Target</span>
+            </button>
+            <button type="button" id="btnNewInitiative" class="btn primary" data-write style="color: #ffffff !important;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>New Abatement Lever</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- SBTi Target Ribbon -->
+        <section class="target-ribbon" aria-label="SBTi target progress and abatement portfolio">
+          <div class="tr-cell">
+            <div class="tr-label"><span id="trTargetLabel">2030 SBTi Target · Scope 1+2 absolute</span><span class="tag tag-on-dark" id="trTrackTag">Assessing</span></div>
+            <div class="tr-value tnum" id="trTargetValue">-42.0%<small>vs FY2024-BASE</small></div>
+            <div class="glide" aria-hidden="true"><div class="glide-fill" id="glideFill" style="width:0%"></div><div class="glide-target" id="glideTarget" style="left:100%"></div></div>
+            <div class="glide-legend tnum">
+              <span>Base <strong id="glBase">—</strong></span>
+              <span>Current <strong id="glCurrent">—</strong></span>
+              <span>Target <strong id="glTarget">—</strong></span>
+            </div>
+            <div class="tr-sub" id="trTargetSub">Computing reduction from posted ledger entries…</div>
+          </div>
+          <div class="tr-cell">
+            <div class="tr-label">Identified Annual Abatement</div>
+            <div class="tr-value tnum" id="trAbatement">—<small>tCO2e/yr</small></div>
+            <div class="tr-sub" id="trAbatementSub">—</div>
+          </div>
+          <div class="tr-cell">
+            <div class="tr-label">Portfolio CAPEX Committed</div>
+            <div class="tr-value tnum" id="trCapex">—</div>
+            <div class="tr-sub" id="trCapexSub">—</div>
+          </div>
+          <div class="tr-cell">
+            <div class="tr-label">Lowest-Cost Lever</div>
+            <div class="tr-value tnum" id="trLowest">—<small>/tCO2e</small></div>
+            <div class="tr-sub" id="trLowestSub">—</div>
+          </div>
+        </section>
+
+        <!-- Analytics Stage: SBTi Burndown + MACC -->
+        <section class="stage">
+          <article class="panel" aria-labelledby="burnTitle">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="burnTitle">SBTi 2024–2030 Trajectory Burndown</h2>
+                <p class="panel-sub">Scope 1 + market-based Scope 2, tCO2e. Wedge = risk-weighted Scope 1+2 levers against business-as-usual growth.</p>
+              </div>
+              <div class="seg" role="tablist" aria-label="Pathway basis" id="burnBasisSeg">
+                <button type="button" class="active" data-basis="ABSOLUTE">Absolute</button>
+                <button type="button" data-basis="INTENSITY">tCO2e / $1M</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="chart-wrap" id="burnChart" role="img" aria-label="SBTi trajectory burndown chart"></div>
+              <div class="chart-legend">
+                <span><i class="dash"></i>Business-as-usual (+<span id="bauRateLabel">2.5</span>%/yr)</span>
+                <span><i style="background:var(--primary)"></i>Science-based pathway</span>
+                <span><i style="background:var(--success-solid)"></i>Planned with abatement</span>
+                <span><i class="box" style="background:rgba(47,155,116,0.18);border:1px solid var(--success-border)"></i>Abatement wedge</span>
+                <span><i class="box" style="background:var(--hero-bg);border-radius:50%"></i>Posted actuals</span>
+              </div>
+              <div class="burn-facts">
+                <div class="fact">
+                  <div class="fact-label">2030 planned vs pathway</div>
+                  <div class="fact-value tnum" id="factHeadroom">—</div>
+                  <div class="fact-sub" id="factHeadroomSub">—</div>
+                </div>
+                <div class="fact">
+                  <div class="fact-label">Remaining to target</div>
+                  <div class="fact-value tnum" id="factGap">—</div>
+                  <div class="fact-sub" id="factGapSub">—</div>
+                </div>
+                <div class="fact">
+                  <div class="fact-label">Scope 3 levers (tracked separately)</div>
+                  <div class="fact-value tnum" id="factScope3">—</div>
+                  <div class="fact-sub" id="factScope3Sub">Outside the Scope 1+2 near-term boundary</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel" aria-labelledby="maccTitle">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="maccTitle">Marginal Abatement Cost Curve</h2>
+                <p class="panel-sub">Bar width = annual tCO2e abated · bar height = $/tCO2e. Click a bar to inspect the lever.</p>
+              </div>
+              <div class="seg" role="tablist" aria-label="MACC scope filter" id="maccScopeSeg">
+                <button type="button" class="active" data-mscope="ALL">All scopes</button>
+                <button type="button" data-mscope="S12">Scope 1+2</button>
+                <button type="button" data-mscope="S3">Scope 3</button>
+              </div>
+            </div>
+            <div class="macc-tools">
+              <label class="icp" for="icpRange">
+                <span>Internal carbon price</span>
+                <input type="range" id="icpRange" min="0" max="120" step="5" value="35" />
+                <strong class="tnum" id="icpValue">$35.00/t</strong>
+              </label>
+              <span class="tag tag-success" id="icpEconomic">— economic</span>
+            </div>
+            <div class="panel-body">
+              <div class="chart-wrap" id="maccChart" role="img" aria-label="Marginal abatement cost curve"></div>
+              <div class="lever-inspector empty" id="leverInspector">Select a bar in the curve or a lever code in the register to inspect payback, annual net cost and the linked APM project.</div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Register + Rail -->
+        <section class="workspace">
+          <article class="panel" aria-labelledby="registerTitle">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="registerTitle">Abatement Initiative Register</h2>
+                <p class="panel-sub">Levers move Proposed → Approved → In execution (linked APM project) → Realized. Only approved levers without a project can be launched.</p>
+              </div>
+              <div class="seg" role="tablist" aria-label="Initiative status filter" id="statusSeg"></div>
+            </div>
+            <div class="toolbar">
+              <div class="search-wrap">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <label class="sr-only" for="searchInput">Search initiatives</label>
+                <input type="search" id="searchInput" class="control-input sm" placeholder="Search code, initiative, facility or APM project" autocomplete="off" />
+              </div>
+              <label class="sr-only" for="leverFilter">Lever category</label>
+              <select id="leverFilter" class="control-select sm"></select>
+              <label class="sr-only" for="scopeFilter">Target scope</label>
+              <select id="scopeFilter" class="control-select sm">
+                <option value="ALL">All target scopes</option>
+                <option value="SCOPE_1">Scope 1</option>
+                <option value="SCOPE_2">Scope 2</option>
+                <option value="SCOPE_3">Scope 3</option>
+              </select>
+            </div>
+            <div class="active-tags" id="activeFilterTagsBar" aria-live="polite"></div>
+            <div class="table-wrap">
+              <table class="register" aria-describedby="registerTitle">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Initiative &amp; Scope</th>
+                    <th>Lever Category</th>
+                    <th class="num">Annual Abatement (tCO2e)</th>
+                    <th class="num">CAPEX / OPEX Delta</th>
+                    <th class="num">MACC ($/tCO2e)</th>
+                    <th>Linked ApmProject</th>
+                    <th>Status</th>
+                    <th class="num">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="registerBody"></tbody>
+              </table>
+            </div>
+            <div class="table-foot" id="registerFoot"></div>
+          </article>
+
+          <aside class="rail" aria-label="Supplier engagement and APM execution">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Pareto Scope 3 Supplier Engagement</h2>
+                  <p class="panel-sub">Suppliers ranked by FY2026 AP spend; top-80% cohort targeted for ISO 14067 PCFs.</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="pareto-cut" id="paretoCut">—</div>
+                <div class="pareto-list" id="paretoList"></div>
+                <button type="button" class="btn primary" id="btnDispatchSurvey" data-write style="color: #ffffff !important; width:100%; margin-top:12px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  <span>Dispatch PCF Survey (MktSurvey)</span>
+                </button>
+                <a href="#/emission-factors" class="rail-link">Review received supplier PCFs in Emission Factor Library →</a>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Supplier Data Campaigns</h2>
+                  <p class="panel-sub">Active surveys feeding the supplier PCF campaign workflow.</p>
+                </div>
+                <span class="tag tag-info" id="campaignWfTag">Workflow idle</span>
+              </div>
+              <div class="panel-body" id="campaignList"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">APM Execution Handoff</h2>
+                  <p class="panel-sub">Projects carrying lever milestones in the APM app.</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="apm-list" id="apmList"></div>
+                <a href="#/ghg-ledger" class="rail-link">Verify realized reductions in the GHG Ledger →</a>
+              </div>
+            </section>
+          </aside>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Initiative create / edit -->
+  <dialog class="modal wide" id="initiativeDialog" aria-labelledby="initiativeDialogTitle">
+    <form id="initiativeForm" method="dialog">
+      <div class="modal-head">
+        <div>
+          <h2 id="initiativeDialogTitle">New abatement lever</h2>
+          <p id="initiativeDialogSub">Model the reduction, cost and facility. The MACC value is suggested from annualized CAPEX plus the OPEX delta.</p>
+        </div>
+        <button type="button" class="btn sm icon-only" data-close-dialog="initiativeDialog" aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field">
+            <label for="fCode">Initiative code</label>
+            <input id="fCode" class="control-input" required placeholder="ABT-2026-06" />
+          </div>
+          <div class="field">
+            <label for="fStatus">Status</label>
+            <select id="fStatus" class="control-select"></select>
+          </div>
+          <div class="field full">
+            <label for="fTitle">Initiative title</label>
+            <input id="fTitle" class="control-input" required placeholder="e.g. Singapore hub LED &amp; BMS optimisation" />
+          </div>
+          <div class="field">
+            <label for="fScope">Target scope</label>
+            <select id="fScope" class="control-select">
+              <option value="SCOPE_1">Scope 1 · direct</option>
+              <option value="SCOPE_2">Scope 2 · purchased energy</option>
+              <option value="SCOPE_3">Scope 3 · value chain</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fLever">Lever category</label>
+            <select id="fLever" class="control-select"></select>
+          </div>
+          <div class="field">
+            <label for="fLocation">Facility (HrLocation)</label>
+            <select id="fLocation" class="control-select"></select>
+          </div>
+          <div class="field" id="fSupplierField">
+            <label for="fSupplier">Supplier (Scope 3 only)</label>
+            <select id="fSupplier" class="control-select"></select>
+          </div>
+          <div class="field">
+            <label for="fTonnes">Estimated annual abatement (tCO2e/yr)</label>
+            <input id="fTonnes" class="control-input tnum" type="number" min="0" step="0.01" required />
+          </div>
+          <div class="field">
+            <label for="fLife">Asset life for annualization (years)</label>
+            <input id="fLife" class="control-input tnum" type="number" min="1" step="1" value="15" />
+          </div>
+          <div class="field">
+            <label for="fCapex">CAPEX (USD)</label>
+            <input id="fCapex" class="control-input tnum" type="number" min="0" step="1" />
+          </div>
+          <div class="field">
+            <label for="fOpex">Annual OPEX delta (USD, negative = saving)</label>
+            <input id="fOpex" class="control-input tnum" type="number" step="1" />
+          </div>
+          <div class="calc-box">
+            <div>Suggested MACC<strong class="tnum" id="calcMac">—</strong></div>
+            <div>Annual net cost<strong class="tnum" id="calcNet">—</strong></div>
+            <div>Simple payback<strong class="tnum" id="calcPayback">—</strong></div>
+          </div>
+          <div class="field">
+            <label for="fMac">Marginal abatement cost ($/tCO2e)</label>
+            <input id="fMac" class="control-input tnum" type="number" step="0.01" />
+            <span class="hint">Leave as suggested or override with the engineering study value.</span>
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <button type="button" class="btn sm" id="btnUseSuggestedMac">Use suggested MACC</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-dialog="initiativeDialog">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSaveInitiative" style="color: #ffffff !important;">Save lever</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Launch APM project -->
+  <dialog class="modal" id="launchDialog" aria-labelledby="launchDialogTitle">
+    <form id="launchForm" method="dialog">
+      <div class="modal-head">
+        <div>
+          <h2 id="launchDialogTitle">Launch execution project</h2>
+          <p id="launchDialogSub">Creates a linked ApmProject and moves the lever to In execution.</p>
+        </div>
+        <button type="button" class="btn sm icon-only" data-close-dialog="launchDialog" aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="note info" id="launchSummary">—</div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="lCode">APM project code</label>
+            <input id="lCode" class="control-input mono" required />
+          </div>
+          <div class="field">
+            <label for="lStatus">Initial project status</label>
+            <select id="lStatus" class="control-select">
+              <option value="PLANNED">Planned</option>
+              <option value="IN_PROGRESS">In progress</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="lName">Project title</label>
+            <input id="lName" class="control-input" required />
+          </div>
+          <div class="field full">
+            <label for="lDesc">Execution scope &amp; milestones</label>
+            <textarea id="lDesc" class="control-input" rows="3" style="height:auto;padding:10px 12px;"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-dialog="launchDialog">Cancel</button>
+        <button type="submit" class="btn primary" id="btnConfirmLaunch" style="color: #ffffff !important;">Create ApmProject &amp; launch</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dispatch survey -->
+  <dialog class="modal" id="surveyDialog" aria-labelledby="surveyDialogTitle">
+    <form id="surveyForm" method="dialog">
+      <div class="modal-head">
+        <div>
+          <h2 id="surveyDialogTitle">Dispatch supplier PCF survey</h2>
+          <p>Sends the MktSurvey questionnaire and starts the supplier PCF campaign workflow. Responses land as draft supplier factors for approval.</p>
+        </div>
+        <button type="button" class="btn sm icon-only" data-close-dialog="surveyDialog" aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field" style="margin-bottom:12px;">
+          <label for="sSurvey">Questionnaire</label>
+          <select id="sSurvey" class="control-select"></select>
+        </div>
+        <div class="field" style="margin-bottom:6px;"><label>Recipients (OpsSupplierProfile)</label></div>
+        <div class="check-list" id="surveyRecipients"></div>
+        <div class="field">
+          <label for="sDue">Response due</label>
+          <input id="sDue" class="control-input" type="date" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-dialog="surveyDialog">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSendSurvey" style="color: #ffffff !important;">Dispatch survey</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Target model -->
+  <dialog class="modal" id="targetDialog" aria-labelledby="targetDialogTitle">
+    <form id="targetForm" method="dialog">
+      <div class="modal-head">
+        <div>
+          <h2 id="targetDialogTitle">Model near-term SBTi target</h2>
+          <p>Scope 1 + market-based Scope 2 absolute contraction against the locked base year.</p>
+        </div>
+        <button type="button" class="btn sm icon-only" data-close-dialog="targetDialog" aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="ambition-grid" id="ambitionGrid">
+          <button type="button" class="ambition" data-ambition="42"><strong>-42%</strong><small>1.5&deg;C · 4.2%/yr linear</small></button>
+          <button type="button" class="ambition" data-ambition="25"><strong>-25%</strong><small>Well-below 2&deg;C · 2.5%/yr</small></button>
+          <button type="button" class="ambition" data-ambition="custom"><strong>Custom</strong><small>Board-set ambition</small></button>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="tPct">Reduction vs base year (%)</label>
+            <input id="tPct" class="control-input tnum" type="number" min="1" max="100" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="tYear">Target year</label>
+            <select id="tYear" class="control-select">
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+              <option value="2030">2030</option>
+              <option value="2032">2032</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tBau">BAU growth assumption (%/yr)</label>
+            <input id="tBau" class="control-input tnum" type="number" min="0" max="15" step="0.1" />
+          </div>
+          <div class="field">
+            <label>Base period</label>
+            <input class="control-input" id="tBasePeriod" disabled />
+          </div>
+        </div>
+        <div class="note warn" style="margin-top:12px;margin-bottom:0;" id="tPreview">—</div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-dialog="targetDialog">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSaveTarget" style="color: #ffffff !important;">Apply target</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirm -->
+  <dialog class="modal" id="confirmDialog" aria-labelledby="confirmTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="confirmTitle">Confirm</h2>
+        <p id="confirmMessage"></p>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="rapiderConfirmCancelBtn">Cancel</button>
+      <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- Ask Rapider -->
+  <dialog class="modal wide" id="aiDialog" aria-labelledby="aiDialogTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="aiDialogTitle">Ask Rapider · Decarbonization co-pilot</h2>
+        <p>Answers cite IndAbatementInitiative codes from this workspace only. Nothing is changed without your click.</p>
+      </div>
+      <button type="button" class="btn sm icon-only" data-close-dialog="aiDialog" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="ai-chips" style="margin-bottom:12px;">
+        <button type="button" class="ai-chip" data-ai-q="rank">Rank levers by MACC &amp; total abated by 2028</button>
+        <button type="button" class="ai-chip" data-ai-q="gap">What closes the remaining gap to target?</button>
+        <button type="button" class="ai-chip" data-ai-q="pareto">Which suppliers still lack primary PCFs?</button>
+      </div>
+      <div class="ai-answer" id="aiAnswer"></div>
+    </div>
+  </dialog>
+
+  <div class="toast-rack" id="toastRack" aria-live="polite"></div>
+
+  <script data-collapsible-sidebar>
+    (function () {
+      var shell = document.getElementById('appShell');
+      var sidebar = document.getElementById('suiteSidebar');
+      var STORAGE_KEY = 'rapider_sidebar_collapsed';
+      function setCollapsed(collapsed) {
+        if (!shell || !sidebar) return;
+        shell.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+        sidebar.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+        shell.style.gridTemplateColumns = collapsed ? '68px minmax(0,1fr)' : '224px minmax(0,1fr)';
+        try { localStorage.setItem(STORAGE_KEY, collapsed ? 'true' : 'false'); } catch (_) {}
+      }
+      try { if (localStorage.getItem(STORAGE_KEY) === 'true') setCollapsed(true); } catch (_) {}
+      window.addEventListener('click', function (ev) {
+        var target = ev.target && ev.target.closest ? ev.target.closest('[data-action]') : null;
+        if (!target) return;
+        var action = target.getAttribute('data-action');
+        if (action === 'menu') { ev.preventDefault(); if (shell) shell.classList.toggle('mobile-nav-open'); }
+        else if (action === 'close-menu') { if (shell) shell.classList.remove('mobile-nav-open'); }
+        else if (action === 'collapse-sidebar') { ev.preventDefault(); ev.stopPropagation(); setCollapsed(true); }
+        else if (action === 'expand-sidebar') {
+          if (sidebar && sidebar.classList.contains('sidebar-collapsed')) { ev.preventDefault(); ev.stopPropagation(); setCollapsed(false); }
+        }
+      }, true);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var FILTER_KEY = 'esg_decarbonization_filters';
+      var TARGET_KEY = 'esg_sbti_target_model';
+      var FALLBACK_BASE_S12 = 2980.00; /* FY2024-BASE restated Scope 1 + market Scope 2 inventory */
+
+      var LEVERS = {
+        RENEWABLE_PPA: { label: 'Renewable PPA', color: 'var(--primary)', icon: '<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/><circle cx="12" cy="12" r="4"/>' },
+        HVAC_ELECTRIFICATION: { label: 'HVAC electrification', color: 'var(--info-text)', icon: '<path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>' },
+        FLEET_EV: { label: 'Fleet EV', color: 'var(--scope1-color)', icon: '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>' },
+        SUPPLIER_ENGAGEMENT: { label: 'Supplier engagement', color: 'var(--scope3-color)', icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>' },
+        PROCESS_EFFICIENCY: { label: 'Process efficiency', color: 'var(--warning-text)', icon: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>' },
+        FUEL_SWITCH: { label: 'Fuel switch', color: 'var(--danger-text)', icon: '<path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M15 12h2a2 2 0 0 1 2 2v3a2 2 0 0 0 4 0V9l-3-3"/><line x1="3" y1="22" x2="15" y2="22"/>' },
+        ONSITE_RENEWABLES: { label: 'On-site renewables', color: 'var(--success-text)', icon: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' }
+      };
+      var STATUS = {
+        PROPOSED: { label: 'Proposed', cls: 'tag-neutral', weight: 0.5 },
+        APPROVED: { label: 'Approved', cls: 'tag-info', weight: 0.75 },
+        IN_EXECUTION: { label: 'In execution', cls: 'tag-primary', weight: 1 },
+        REALIZED: { label: 'Realized', cls: 'tag-success', weight: 1 },
+        ON_HOLD: { label: 'On hold', cls: 'tag-warning', weight: 0 }
+      };
+      var STATUS_ORDER = ['PROPOSED', 'APPROVED', 'IN_EXECUTION', 'REALIZED', 'ON_HOLD'];
+      var SCOPE_LABEL = { SCOPE_1: 'Scope 1', SCOPE_2: 'Scope 2', SCOPE_3: 'Scope 3' };
+      var SUPPLIER_STATE = {
+        VERIFIED: { label: 'Primary PCF verified', cls: 'tag-success' },
+        PCF_PENDING_REVIEW: { label: 'PCF in review', cls: 'tag-warning' },
+        SURVEY_DISPATCHED: { label: 'Survey sent', cls: 'tag-info' }
+      };
+      var APM_STATUS = {
+        PLANNED: 'tag-neutral', IN_PROGRESS: 'tag-primary', ACTIVE: 'tag-primary', COMPLETED: 'tag-success', ON_HOLD: 'tag-warning'
+      };
+
+      /* Preview hydration aligned with sample-data.json — used only when window.rapiderApi is unavailable or empty */
+      var PREVIEW_SEED = {
+        periods: [
+          { id: 'pv-per-fy24-base', code: 'FY2024-BASE', name: 'FY2024 SBTi Base Year (Operational Control)', startDate: '2024-01-01', status: 'LOCKED_PUBLISHED', revenueDenominatorUsd: 248000000, fteDenominator: 1080 },
+          { id: 'pv-per-fy25-annual', code: 'FY2025-ANNUAL', name: 'FY2025 Annual Statutory ESG Inventory', startDate: '2025-01-01', status: 'EXTERNAL_ASSURANCE', revenueDenominatorUsd: 274500000, fteDenominator: 1150, baseYearPeriodId: 'pv-per-fy24-base' },
+          { id: 'pv-per-fy26-annual', code: 'FY2026-ANNUAL', name: 'FY2026 Corporate Carbon & CSRD Reporting Cycle', startDate: '2026-01-01', status: 'INTERNAL_REVIEW', revenueDenominatorUsd: 298000000, fteDenominator: 1210, baseYearPeriodId: 'pv-per-fy24-base' },
+          { id: 'pv-per-fy26-eqshare', code: 'FY2026-EQSHARE', name: 'FY2026 Equity-Share JV Consolidation View', startDate: '2026-01-01', status: 'DATA_COLLECTION', revenueDenominatorUsd: 312400000, fteDenominator: 1285, baseYearPeriodId: 'pv-per-fy24-base' }
+        ],
+        initiatives: [
+          { id: 'pv-abt-01', code: 'ABT-2026-01', title: 'Austin 3.5 MW Rooftop Solar & VPPA PPA', targetScope: 'SCOPE_2', leverCategory: 'RENEWABLE_PPA', estimatedAnnualAbatementTonnes: 1420, capexUsd: 420000, annualOpexDeltaUsd: -68270, marginalAbatementCostPerTonne: -18.5, locationId: 'pv-loc-aus', apmProjectId: 'pv-prj-sol', status: 'IN_EXECUTION', version: 2 },
+          { id: 'pv-abt-02', code: 'ABT-2026-02', title: 'Munich Heat-Pump & Chiller Electrification', targetScope: 'SCOPE_1', leverCategory: 'HVAC_ELECTRIFICATION', estimatedAnnualAbatementTonnes: 480, capexUsd: 690000, annualOpexDeltaUsd: -14200, marginalAbatementCostPerTonne: 28.4, locationId: 'pv-loc-mun', apmProjectId: 'pv-prj-hvc', status: 'APPROVED', version: 1 },
+          { id: 'pv-abt-03', code: 'ABT-2026-03', title: 'Midwest Class-6 Electric Delivery Fleet Phase 1', targetScope: 'SCOPE_1', leverCategory: 'FLEET_EV', estimatedAnnualAbatementTonnes: 310, capexUsd: 980000, annualOpexDeltaUsd: -41500, marginalAbatementCostPerTonne: 45.2, locationId: 'pv-loc-chi', apmProjectId: 'pv-prj-evf', status: 'IN_EXECUTION', version: 1 },
+          { id: 'pv-abt-04', code: 'ABT-2026-04', title: 'Top-20 Supplier Low-Carbon PCF Switch (EAF Steel & Hydro Alu)', targetScope: 'SCOPE_3', leverCategory: 'SUPPLIER_ENGAGEMENT', estimatedAnnualAbatementTonnes: 960, capexUsd: 185000, annualOpexDeltaUsd: 12000, marginalAbatementCostPerTonne: 14.8, locationId: 'pv-loc-aus', apmProjectId: 'pv-prj-sup', supplierProfileId: 'pv-sup-stl', status: 'IN_EXECUTION', version: 1 },
+          { id: 'pv-abt-05', code: 'ABT-2026-05', title: 'Compressed-Air Leak Recovery & Boiler Economizer Retrofit', targetScope: 'SCOPE_1', leverCategory: 'PROCESS_EFFICIENCY', estimatedAnnualAbatementTonnes: 225, capexUsd: 140000, annualOpexDeltaUsd: -29400, marginalAbatementCostPerTonne: -34.1, locationId: 'pv-loc-aus', status: 'REALIZED', version: 2 }
+        ],
+        projects: [
+          { id: 'pv-prj-sol', name: 'PRJ-SOL-2026 · Austin 3.5 MW Rooftop Solar & VPPA Commissioning', description: 'Execution milestones for Austin plant rooftop PV array and ERCOT Wind REC/VPPA grid tie-in.', status: 'IN_PROGRESS' },
+          { id: 'pv-prj-evf', name: 'PRJ-EVF-2026 · Midwest Class-6 Electric Delivery Fleet Phase 1', description: 'Replace 8 regional diesel box trucks at Chicago hub with Class-6 battery-electric vehicles and depot DC chargers.', status: 'IN_PROGRESS' },
+          { id: 'pv-prj-hvc', name: 'PRJ-HVC-2026 · Munich Heat-Pump & Chiller Electrification Retrofit', description: 'Decommission fossil-gas process heating and replace R-134a chillers with low-GWP industrial heat pumps.', status: 'PLANNED' },
+          { id: 'pv-prj-sup', name: 'PRJ-SUP-2026 · Top-20 Supplier SBTi & Primary PCF Onboarding', description: 'Cross-functional procurement program transitioning top 80% Scope 3 spend from CEDA EEIO to ISO 14067 supplier PCFs.', status: 'ACTIVE' }
+        ],
+        locations: [
+          { id: 'pv-loc-aus', code: 'LOC-AUS-01', name: 'Austin Advanced Manufacturing Plant', city: 'Austin' },
+          { id: 'pv-loc-chi', code: 'LOC-CHI-02', name: 'Chicago Corporate HQ & R&D Center', city: 'Chicago' },
+          { id: 'pv-loc-mun', code: 'LOC-MUN-03', name: 'Munich Robotics Assembly Works', city: 'Munich' },
+          { id: 'pv-loc-mty', code: 'LOC-MTY-04', name: 'Monterrey Powertrain JV Foundry', city: 'Monterrey' },
+          { id: 'pv-loc-sgp', code: 'LOC-SGP-05', name: 'Singapore Logistics & APAC Hub', city: 'Singapore' }
+        ],
+        suppliers: [
+          { id: 'pv-sup-stl', supplierCode: 'SUP-STL-001', name: 'ArcSteel Alloys North America', email: 'sustainability@arcsteel-na.com', categories: 'Structural Steel & Cold-Rolled Coil', verificationState: 'PCF_PENDING_REVIEW', riskTier: 'HIGH' },
+          { id: 'pv-sup-alu', supplierCode: 'SUP-ALU-002', name: 'NordAlu Smelting AG', email: 'esg-pcf@nordalu.de', categories: 'Low-Carbon Primary Aluminum Billet', verificationState: 'VERIFIED', riskTier: 'HIGH' },
+          { id: 'pv-sup-log', supplierCode: 'SUP-LOG-003', name: 'Maersk-Pacific Intermodal Freight', email: 'carbon-desk@maerskpacific-logistics.com', categories: 'Upstream Ocean & Intermodal Rail Freight', verificationState: 'VERIFIED', riskTier: 'MEDIUM' },
+          { id: 'pv-sup-cld', supplierCode: 'SUP-CLD-004', name: 'Stratus Cloud Infrastructure Inc.', email: 'cloud-sustainability@stratuscloud.io', categories: 'Cloud Hosting & Enterprise Compute', verificationState: 'VERIFIED', riskTier: 'LOW' },
+          { id: 'pv-sup-chm', supplierCode: 'SUP-CHM-005', name: 'Helios Industrial Lubricants & Coolants', email: 'compliance@helioslubricants.mx', categories: 'Industrial Coolants & Dielectric Fluids', verificationState: 'SURVEY_DISPATCHED', riskTier: 'MEDIUM' }
+        ],
+        bills: [
+          { id: 'pv-bill-4410', billNumber: 'BILL-2026-4410', supplierId: 'pv-sup-stl', totalAmount: 480000 },
+          { id: 'pv-bill-4488', billNumber: 'BILL-2026-4488', supplierId: 'pv-sup-alu', totalAmount: 312500 },
+          { id: 'pv-bill-4519', billNumber: 'BILL-2026-4519', supplierId: 'pv-sup-log', totalAmount: 164200 },
+          { id: 'pv-bill-4602', billNumber: 'BILL-2026-4602', supplierId: 'pv-sup-cld', totalAmount: 142800 },
+          { id: 'pv-bill-4675', billNumber: 'BILL-2026-4675', supplierId: 'pv-sup-chm', totalAmount: 78400 },
+          { id: 'pv-bill-4711', billNumber: 'BILL-2026-4711', supplierId: 'pv-sup-stl', totalAmount: 215000 }
+        ],
+        surveys: [
+          { id: 'pv-srv-pcf', name: 'SRV-PCF-2026 · FY2026 Top-20 Pareto Supplier Primary PCF & SBTi Survey', purpose: 'Collect ISO 14067 product carbon footprints and SBTi commitment dates from top Scope 3 Cat 1 suppliers.', status: 'ACTIVE', channel: 'SUPPLIER_PORTAL_EMAIL', openAt: '2026-03-01', closeAt: '2026-07-31', responseLimit: 50 },
+          { id: 'pv-srv-trn', name: 'SRV-TRN-2026 · Carrier & Freight Logistics Well-to-Wheel Emissions Survey', purpose: 'Gather GLEC-accredited tonne-km fuel intensity metrics for Scope 3 Category 4 & Category 9.', status: 'ACTIVE', channel: 'EMAIL', openAt: '2026-04-01', closeAt: '2026-08-15', responseLimit: 25 },
+          { id: 'pv-srv-cmt', name: 'SRV-CMT-2026 · Annual Employee Commuting Mode & Remote-Work Survey', purpose: 'Privacy-safe anonymized travel-mode survey supporting Scope 3 Category 7.', status: 'COMPLETED', channel: 'INTRANET_LINK', openAt: '2026-02-01', closeAt: '2026-03-15', responseLimit: 1500 }
+        ],
+        activities: [
+          { id: 'pv-act-001', referenceNo: 'ACT-2026-001', scope: 'SCOPE_1' },
+          { id: 'pv-act-002', referenceNo: 'ACT-2026-002', scope: 'SCOPE_1' },
+          { id: 'pv-act-003', referenceNo: 'ACT-2026-003', scope: 'SCOPE_1' },
+          { id: 'pv-act-004', referenceNo: 'ACT-2026-004', scope: 'SCOPE_2' },
+          { id: 'pv-act-005', referenceNo: 'ACT-2026-005', scope: 'SCOPE_2' },
+          { id: 'pv-act-012', referenceNo: 'ACT-2026-012', scope: 'SCOPE_1' }
+        ],
+        entries: [
+          { id: 'pv-gce-001', entryNumber: 'GCE-2026-001', reportingPeriodId: 'pv-per-fy26-annual', activityRecordId: 'pv-act-001', accountingBasis: 'STANDARD', grossTonnesCo2e: 769.59, ledgerState: 'POSTED' },
+          { id: 'pv-gce-002', entryNumber: 'GCE-2026-002', reportingPeriodId: 'pv-per-fy26-annual', activityRecordId: 'pv-act-002', accountingBasis: 'STANDARD', grossTonnesCo2e: 392.45, ledgerState: 'POSTED' },
+          { id: 'pv-gce-003', entryNumber: 'GCE-2026-003', reportingPeriodId: 'pv-per-fy26-annual', activityRecordId: 'pv-act-003', accountingBasis: 'STANDARD', grossTonnesCo2e: 41.73, ledgerState: 'POSTED' },
+          { id: 'pv-gce-004', entryNumber: 'GCE-2026-004', reportingPeriodId: 'pv-per-fy26-annual', activityRecordId: 'pv-act-004', accountingBasis: 'LOCATION_BASED', grossTonnesCo2e: 1568.28, ledgerState: 'POSTED' },
+          { id: 'pv-gce-005', entryNumber: 'GCE-2026-005', reportingPeriodId: 'pv-per-fy26-annual', activityRecordId: 'pv-act-004', accountingBasis: 'MARKET_BASED', grossTonnesCo2e: 701.42, ledgerState: 'POSTED' },
+          { id: 'pv-gce-006', entryNumber: 'GCE-2026-006', reportingPeriodId: 'pv-per-fy26-annual', activityRecordId: 'pv-act-005', accountingBasis: 'LOCATION_BASED', grossTonnesCo2e: 994.65, ledgerState: 'POSTED' },
+          { id: 'pv-gce-007', entryNumber: 'GCE-2026-007', reportingPeriodId: 'pv-per-fy26-annual', activityRecordId: 'pv-act-005', accountingBasis: 'MARKET_BASED', grossTonnesCo2e: 0, ledgerState: 'POSTED' },
+          { id: 'pv-gce-012', entryNumber: 'GCE-2026-012', reportingPeriodId: 'pv-per-fy26-eqshare', activityRecordId: 'pv-act-012', accountingBasis: 'STANDARD', grossTonnesCo2e: 32.38, ledgerState: 'PROVISIONAL' }
+        ]
+      };
+
+      var state = {
+        live: false,
+        periods: [], initiatives: [], projects: [], locations: [], suppliers: [], bills: [], surveys: [], activities: [], entries: [],
+        periodId: '',
+        filters: { status: 'ALL', scope: 'ALL', lever: 'ALL', search: '' },
+        maccScope: 'ALL',
+        basis: 'ABSOLUTE',
+        carbonPrice: 35,
+        selectedId: '',
+        editingId: '',
+        launchId: '',
+        target: { pct: 42, year: 2030, bauPct: 2.5 },
+        campaignRun: null,
+        busy: false
+      };
+
+      /* ---------- helpers ---------- */
+      function esc(v) {
+        return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      window.esc = esc;
+      function rid(r) { return r ? String(r.id || r._id || '') : ''; }
+      function clean(arr) { return (Array.isArray(arr) ? arr : (arr && Array.isArray(arr.data) ? arr.data : [])).filter(function (x) { return x && x.isDeleted !== true; }); }
+      function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+      function fmt(n, d) { d = d == null ? 2 : d; return num(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+      function usd(n, d) { var v = num(n); return (v < 0 ? '-$' : '$') + fmt(Math.abs(v), d == null ? 2 : d); }
+      function usdShort(n) {
+        var v = num(n), a = Math.abs(v), s = v < 0 ? '-$' : '$';
+        if (a >= 1e6) return s + (a / 1e6).toFixed(3).replace(/0+$/, '').replace(/\.$/, '') + 'M';
+        if (a >= 1e3) return s + (a / 1e3).toFixed(1) + 'k';
+        return s + a.toFixed(0);
+      }
+      function signedMac(v) { var n = num(v); return (n < 0 ? '-$' : '+$') + fmt(Math.abs(n), 2); }
+      function toast(message, type) {
+        type = type || 'info';
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+            window.rapiderApi.showNotification({ type: type, message: message });
+            return;
+          }
+        } catch (_) {}
+        var rack = document.getElementById('toastRack');
+        var el = document.createElement('div');
+        el.className = 'toast ' + type;
+        el.textContent = message;
+        rack.appendChild(el);
+        setTimeout(function () { el.remove(); }, 3800);
+      }
+      window.toast = toast;
+      function isAuditor() {
+        try {
+          return sessionStorage.getItem('rapider_esg_auditor_mode') === 'true' ||
+            sessionStorage.getItem('esg_auditor_readonly_mode') === 'true' ||
+            sessionStorage.getItem('esg_active_role') === 'EsgExternalAuditor';
+        } catch (_) { return false; }
+      }
+      function clearSwr(entity) {
+        try { if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') window.rapiderApi.clearCache(entity); } catch (_) {}
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if ((k.indexOf('swr_find_') === 0 || k.indexOf('swr_count_') === 0) && k.indexOf(entity) !== -1) sessionStorage.removeItem(k);
+          });
+        } catch (_) {}
+      }
+      function broadcast(type, payload) {
+        try { if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') window.rapiderApi.broadcast(type, payload); } catch (_) {}
+      }
+      function api() { return window.rapiderApi && typeof window.rapiderApi.findSWR === 'function' ? window.rapiderApi : null; }
+      function idemKey(prefix) { return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); }
+      function openDialog(id) { var d = document.getElementById(id); if (d && !d.open) d.showModal(); }
+      function closeDialog(id) { var d = document.getElementById(id); if (d && d.open) d.close(); }
+
+      function byId(list) { var m = {}; list.forEach(function (r) { m[rid(r)] = r; }); return m; }
+      function projectParts(p) {
+        if (!p) return { code: '', title: '' };
+        var name = String(p.name || '');
+        var idx = name.indexOf(' · ');
+        return idx > -1 ? { code: name.slice(0, idx), title: name.slice(idx + 3) } : { code: name, title: p.description || '' };
+      }
+      function locLabel(id) { var l = byId(state.locations)[id]; return l ? (l.code || l.name) : 'Enterprise-wide'; }
+      function currentPeriod() { return state.periods.find(function (p) { return rid(p) === state.periodId; }) || null; }
+      function basePeriod() {
+        var cur = currentPeriod();
+        var pmap = byId(state.periods);
+        if (cur && cur.baseYearPeriodId && pmap[cur.baseYearPeriodId]) return pmap[cur.baseYearPeriodId];
+        return state.periods.find(function (p) { return p.code === 'FY2024-BASE'; }) || null;
+      }
+      function periodYear(p) {
+        if (!p) return 2026;
+        var y = parseInt(String(p.startDate || '').slice(0, 4), 10);
+        if (!y) { var m = String(p.code || '').match(/FY(\d{4})/); y = m ? parseInt(m[1], 10) : 2026; }
+        return y;
+      }
+
+      /* Scope 1 + market-based Scope 2 from posted/provisional ledger entries */
+      function s12For(periodId) {
+        var actMap = byId(state.activities);
+        var s1 = 0, s2 = 0, n = 0;
+        state.entries.forEach(function (e) {
+          if (e.reportingPeriodId !== periodId) return;
+          if (e.ledgerState === 'REVERSED_BY_RESTATEMENT') return;
+          var a = actMap[e.activityRecordId] || {};
+          var scope = e.scope || a.scope;
+          if (scope === 'SCOPE_1') { s1 += num(e.grossTonnesCo2e); n++; }
+          else if (scope === 'SCOPE_2' && e.accountingBasis === 'MARKET_BASED') { s2 += num(e.grossTonnesCo2e); n++; }
+        });
+        return { s1: s1, s2: s2, total: s1 + s2, entries: n };
+      }
+
+      function computeModel() {
+        var base = basePeriod();
+        var cur = currentPeriod();
+        var baseCalc = base ? s12For(rid(base)) : { total: 0, entries: 0 };
+        var baseTonnes = baseCalc.entries > 0 && baseCalc.total > 0 ? baseCalc.total : FALLBACK_BASE_S12;
+        var curCalc = cur ? s12For(rid(cur)) : { total: 0, entries: 0, s1: 0, s2: 0 };
+        var complete = curCalc.total > baseTonnes * 0.25;
+        var baseYear = base ? periodYear(base) : 2024;
+        var curYear = periodYear(cur);
+        var targetYear = num(state.target.year) || 2030;
+        var targetTonnes = baseTonnes * (1 - num(state.target.pct) / 100);
+        var bau = num(state.target.bauPct) / 100;
+
+        var active = state.initiatives.filter(function (i) { return i.status !== 'ON_HOLD'; });
+        var s12Levers = active.filter(function (i) { return i.targetScope !== 'SCOPE_3'; });
+        var wedge = s12Levers.reduce(function (s, i) { return s + num(i.estimatedAnnualAbatementTonnes) * ((STATUS[i.status] || STATUS.PROPOSED).weight); }, 0);
+        var s3 = active.filter(function (i) { return i.targetScope === 'SCOPE_3'; });
+
+        var years = [];
+        for (var y = baseYear; y <= targetYear; y++) years.push(y);
+        var span = Math.max(1, targetYear - baseYear);
+        var series = years.map(function (yr) {
+          var t = (yr - baseYear) / span;
+          var bauV = baseTonnes * Math.pow(1 + bau, yr - baseYear);
+          return { year: yr, bau: bauV, path: baseTonnes + (targetTonnes - baseTonnes) * t, planned: Math.max(0, bauV - wedge * t) };
+        });
+        var last = series[series.length - 1];
+        return {
+          base: base, cur: cur, baseTonnes: baseTonnes, baseFromLedger: baseCalc.entries > 0 && baseCalc.total > 0,
+          curCalc: curCalc, complete: complete, baseYear: baseYear, curYear: curYear, targetYear: targetYear,
+          targetTonnes: targetTonnes, wedge: wedge, series: series, planned2030: last.planned, path2030: last.path,
+          s3Tonnes: s3.reduce(function (s, i) { return s + num(i.estimatedAnnualAbatementTonnes); }, 0), s3Count: s3.length
+        };
+      }
+
+      /* ---------- renderers ---------- */
+      function renderPeriodSelect() {
+        var sel = document.getElementById('periodSelect');
+        var opts = state.periods.filter(function (p) { return p.code !== 'FY2024-BASE'; });
+        if (!opts.length) opts = state.periods;
+        sel.innerHTML = opts.map(function (p) {
+          return '<option value="' + esc(rid(p)) + '"' + (rid(p) === state.periodId ? ' selected' : '') + '>' + esc(p.code || p.name) + '</option>';
+        }).join('');
+        var cur = currentPeriod();
+        var badge = document.getElementById('periodStatusBadge');
+        var st = cur ? String(cur.status || '') : '';
+        badge.textContent = st || '—';
+        badge.className = 'tag ' + (st === 'LOCKED_PUBLISHED' ? 'tag-success' : st === 'EXTERNAL_ASSURANCE' ? 'tag-info' : st === 'INTERNAL_REVIEW' ? 'tag-warning' : 'tag-neutral');
+        document.getElementById('sidebarPeriodText').textContent = (cur ? cur.code : '—') + ' · ' + st.replace(/_/g, ' ').toLowerCase();
+      }
+
+      function renderRibbon(m) {
+        var pct = num(state.target.pct);
+        document.getElementById('trTargetLabel').textContent = m.targetYear + ' SBTi Target · Scope 1+2 absolute';
+        document.getElementById('trTargetValue').innerHTML = '-' + esc(fmt(pct, 1)) + '%<small>vs ' + esc(m.base ? m.base.code : 'base year') + '</small>';
+        document.getElementById('targetBadge').textContent = (pct >= 42 ? '1.5°C' : pct >= 25 ? 'WB2°C' : 'Custom') + ' near-term · Scope 1+2';
+        var curT = m.curCalc.total;
+        var reduction = m.baseTonnes > 0 ? (m.baseTonnes - curT) / m.baseTonnes * 100 : 0;
+        var progress = pct > 0 ? Math.max(0, Math.min(100, reduction / pct * 100)) : 0;
+        document.getElementById('glideFill').style.width = (m.complete ? progress : 0).toFixed(1) + '%';
+        document.getElementById('glBase').textContent = fmt(m.baseTonnes, 2);
+        document.getElementById('glCurrent').textContent = m.complete ? fmt(curT, 2) : 'incomplete';
+        document.getElementById('glTarget').textContent = fmt(m.targetTonnes, 2);
+        var tag = document.getElementById('trTrackTag');
+        var expectedPct = pct * Math.max(0, Math.min(1, (m.curYear - m.baseYear) / Math.max(1, m.targetYear - m.baseYear)));
+        if (!m.complete) { tag.textContent = 'Inventory incomplete'; }
+        else if (curT <= m.targetTonnes) { tag.textContent = 'Target met'; }
+        else if (reduction >= expectedPct) { tag.textContent = 'Ahead of pathway'; }
+        else { tag.textContent = 'Behind pathway'; }
+        document.getElementById('trTargetSub').innerHTML = m.complete
+          ? '<strong>' + esc(m.cur ? m.cur.code : '') + '</strong> is <strong>' + (reduction >= 0 ? '-' : '+') + esc(fmt(Math.abs(reduction), 1)) + '%</strong> vs base (' + esc(fmt(m.curCalc.s1, 2)) + ' S1 + ' + esc(fmt(m.curCalc.s2, 2)) + ' S2 mkt) · ' + esc(String(m.curCalc.entries)) + ' ledger entries' + (m.baseFromLedger ? '' : ' · base from restated FY2024 inventory')
+          : 'Only ' + esc(fmt(curT, 2)) + ' tCO2e posted for ' + esc(m.cur ? m.cur.code : 'this period') + ' — progress is withheld until Scope 1+2 collection completes.';
+
+        var all = state.initiatives;
+        var total = all.reduce(function (s, i) { return s + num(i.estimatedAnnualAbatementTonnes); }, 0);
+        var realized = all.filter(function (i) { return i.status === 'REALIZED'; }).reduce(function (s, i) { return s + num(i.estimatedAnnualAbatementTonnes); }, 0);
+        document.getElementById('trAbatement').innerHTML = esc(fmt(total, 2)) + '<small>tCO2e/yr</small>';
+        document.getElementById('trAbatementSub').innerHTML = 'across <strong>' + all.length + '</strong> modeled levers · <strong>' + esc(fmt(realized, 2)) + '</strong> already realized';
+
+        var capex = all.reduce(function (s, i) { return s + num(i.capexUsd); }, 0);
+        var opex = all.reduce(function (s, i) { return s + num(i.annualOpexDeltaUsd); }, 0);
+        document.getElementById('trCapex').textContent = usd(capex, 2);
+        document.getElementById('trCapexSub').innerHTML = 'net OPEX <strong>' + esc(usd(opex, 2)) + '/yr</strong> across energy &amp; efficiency levers';
+
+        var sorted = all.slice().sort(function (a, b) { return num(a.marginalAbatementCostPerTonne) - num(b.marginalAbatementCostPerTonne); });
+        if (sorted.length) {
+          var low = sorted[0];
+          document.getElementById('trLowest').innerHTML = esc(usd(low.marginalAbatementCostPerTonne, 2)) + '<small>/tCO2e</small>';
+          var second = sorted[1];
+          document.getElementById('trLowestSub').innerHTML = '<strong>' + esc(low.code) + '</strong> ' + esc(LEVERS[low.leverCategory] ? LEVERS[low.leverCategory].label.toLowerCase() : '') +
+            (second ? ' · next <strong>' + esc(second.code) + '</strong> at ' + esc(usd(second.marginalAbatementCostPerTonne, 2)) : '');
+        } else {
+          document.getElementById('trLowest').innerHTML = '—<small>/tCO2e</small>';
+          document.getElementById('trLowestSub').textContent = 'No levers modeled yet';
+        }
+      }
+
+      function renderBurndown(m) {
+        var wrap = document.getElementById('burnChart');
+        var intensity = state.basis === 'INTENSITY';
+        var rev = function (yr) {
+          var p = state.periods.find(function (x) { return periodYear(x) === yr && x.revenueDenominatorUsd && x.code.indexOf('EQSHARE') === -1; });
+          if (p) return num(p.revenueDenominatorUsd) / 1e6;
+          var b = m.base ? num(m.base.revenueDenominatorUsd) / 1e6 : 248;
+          return b * Math.pow(1.09, yr - m.baseYear);
+        };
+        var conv = function (v, yr) { return intensity ? v / rev(yr) : v; };
+        var W = 560, H = 270, pl = 52, pr = 18, pt = 16, pb = 32;
+        var series = m.series.map(function (s) { return { year: s.year, bau: conv(s.bau, s.year), path: conv(s.path, s.year), planned: conv(s.planned, s.year) }; });
+        var actuals = [{ year: m.baseYear, v: conv(m.baseTonnes, m.baseYear), code: m.base ? m.base.code : 'Base' }];
+        if (m.complete && m.cur) actuals.push({ year: m.curYear, v: conv(m.curCalc.total, m.curYear), code: m.cur.code });
+        var maxV = Math.max.apply(null, series.map(function (s) { return s.bau; }).concat(actuals.map(function (a) { return a.v; }))) * 1.1;
+        var x0 = series[0].year, x1 = series[series.length - 1].year;
+        var sx = function (yr) { return pl + (yr - x0) / Math.max(1, x1 - x0) * (W - pl - pr); };
+        var sy = function (v) { return pt + (1 - v / maxV) * (H - pt - pb); };
+        var line = function (key) { return series.map(function (s, i) { return (i ? 'L' : 'M') + sx(s.year).toFixed(1) + ' ' + sy(s[key]).toFixed(1); }).join(' '); };
+        var wedgePoly = series.map(function (s) { return sx(s.year).toFixed(1) + ',' + sy(s.bau).toFixed(1); }).concat(series.slice().reverse().map(function (s) { return sx(s.year).toFixed(1) + ',' + sy(s.planned).toFixed(1); })).join(' ');
+        var grid = '';
+        for (var g = 0; g <= 4; g++) {
+          var v = maxV * g / 4, yy = sy(v);
+          grid += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="var(--line)" />' +
+            '<text x="' + (pl - 8) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="var(--muted)">' + esc(intensity ? fmt(v, 1) : fmt(v, 0)) + '</text>';
+        }
+        var xl = series.map(function (s) { return '<text x="' + sx(s.year).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="10.5" fill="var(--muted)">' + s.year + '</text>'; }).join('');
+        var last = series[series.length - 1];
+        var tgt = '<line x1="' + sx(last.year).toFixed(1) + '" x2="' + sx(last.year).toFixed(1) + '" y1="' + pt + '" y2="' + (H - pb) + '" stroke="var(--primary-soft-border)" stroke-dasharray="3 3" />' +
+          '<circle cx="' + sx(last.year).toFixed(1) + '" cy="' + sy(last.path).toFixed(1) + '" r="5" fill="var(--card)" stroke="var(--primary)" stroke-width="2"><title>' + esc(m.targetYear + ' target ' + fmt(last.path, 2)) + '</title></circle>' +
+          '<text x="' + (sx(last.year) - 8).toFixed(1) + '" y="' + (sy(last.path) - 10).toFixed(1) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--primary)">Target ' + esc(fmt(last.path, intensity ? 2 : 0)) + '</text>';
+        var dots = actuals.map(function (a) {
+          return '<circle cx="' + sx(a.year).toFixed(1) + '" cy="' + sy(a.v).toFixed(1) + '" r="5" fill="var(--hero-bg)"><title>' + esc(a.code + ': ' + fmt(a.v, 2) + (intensity ? ' tCO2e/$1M' : ' tCO2e')) + '</title></circle>' +
+            '<text x="' + (sx(a.year) + 8).toFixed(1) + '" y="' + (sy(a.v) + 4).toFixed(1) + '" font-size="10.5" font-weight="700" fill="var(--ink)">' + esc(fmt(a.v, intensity ? 2 : 0)) + '</text>';
+        }).join('');
+        wrap.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="presentation">' + grid + xl +
+          '<polygon points="' + wedgePoly + '" fill="rgba(47,155,116,0.14)" />' +
+          '<path d="' + line('bau') + '" fill="none" stroke="var(--bau-line)" stroke-width="2" stroke-dasharray="5 4" />' +
+          '<path d="' + line('path') + '" fill="none" stroke="var(--primary)" stroke-width="2.5" />' +
+          '<path d="' + line('planned') + '" fill="none" stroke="var(--success-solid)" stroke-width="2.5" />' +
+          tgt + dots + '</svg>';
+        document.getElementById('bauRateLabel').textContent = fmt(state.target.bauPct, 1);
+
+        var head = m.path2030 - m.planned2030;
+        var fh = document.getElementById('factHeadroom');
+        fh.textContent = (head >= 0 ? '-' : '+') + fmt(Math.abs(head), 2) + ' t';
+        fh.className = 'fact-value tnum ' + (head >= 0 ? 'good' : 'bad');
+        document.getElementById('factHeadroomSub').textContent = head >= 0 ? 'Planned ' + m.targetYear + ' lands below the science-based pathway' : 'Planned ' + m.targetYear + ' overshoots — add levers';
+        var gap = m.curCalc.total - m.targetTonnes;
+        var fg = document.getElementById('factGap');
+        if (!m.complete) { fg.textContent = '—'; fg.className = 'fact-value tnum'; document.getElementById('factGapSub').textContent = 'Awaiting complete Scope 1+2 inventory'; }
+        else {
+          fg.textContent = gap > 0 ? fmt(gap, 2) + ' t' : 'Met';
+          fg.className = 'fact-value tnum ' + (gap > 0 ? '' : 'good');
+          var yrsLeft = Math.max(1, m.targetYear - m.curYear);
+          document.getElementById('factGapSub').textContent = gap > 0 ? fmt(gap / yrsLeft, 2) + ' tCO2e/yr needed through ' + m.targetYear : 'Already below the ' + m.targetYear + ' target level';
+        }
+        document.getElementById('factScope3').textContent = fmt(m.s3Tonnes, 2) + ' t/yr';
+        document.getElementById('factScope3Sub').textContent = m.s3Count + ' value-chain lever' + (m.s3Count === 1 ? '' : 's') + ' outside the Scope 1+2 boundary';
+      }
+
+      function maccLevers() {
+        return state.initiatives.filter(function (i) {
+          if (state.maccScope === 'S12') return i.targetScope !== 'SCOPE_3';
+          if (state.maccScope === 'S3') return i.targetScope === 'SCOPE_3';
+          return true;
+        }).slice().sort(function (a, b) { return num(a.marginalAbatementCostPerTonne) - num(b.marginalAbatementCostPerTonne); });
+      }
+
+      function renderMacc() {
+        var wrap = document.getElementById('maccChart');
+        var levers = maccLevers();
+        var price = num(state.carbonPrice);
+        document.getElementById('icpValue').textContent = usd(price, 2) + '/t';
+        var econ = levers.filter(function (i) { return num(i.marginalAbatementCostPerTonne) <= price; });
+        var econT = econ.reduce(function (s, i) { return s + num(i.estimatedAnnualAbatementTonnes); }, 0);
+        document.getElementById('icpEconomic').textContent = econ.length + ' of ' + levers.length + ' economic · ' + fmt(econT, 0) + ' t/yr';
+        if (!levers.length) {
+          wrap.innerHTML = '<div class="empty-state"><strong>No levers in this scope</strong>Model an abatement lever to build the curve.</div>';
+          return;
+        }
+        var W = 600, H = 280, pl = 52, pr = 16, pt = 22, pb = 36;
+        var totalT = levers.reduce(function (s, i) { return s + Math.max(0, num(i.estimatedAnnualAbatementTonnes)); }, 0) || 1;
+        var costs = levers.map(function (i) { return num(i.marginalAbatementCostPerTonne); });
+        var maxC = Math.max(price, Math.max.apply(null, costs), 10) * 1.15;
+        var minC = Math.min(0, Math.min.apply(null, costs)) * 1.25;
+        var sx = function (t) { return pl + t / totalT * (W - pl - pr); };
+        var sy = function (c) { return pt + (maxC - c) / (maxC - minC) * (H - pt - pb); };
+        var y0 = sy(0);
+        var grid = '';
+        var step = (maxC - minC) > 80 ? 20 : 10;
+        for (var c = Math.ceil(minC / step) * step; c <= maxC; c += step) {
+          grid += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + sy(c).toFixed(1) + '" y2="' + sy(c).toFixed(1) + '" stroke="var(--line)" />' +
+            '<text x="' + (pl - 8) + '" y="' + (sy(c) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="var(--muted)">' + (c < 0 ? '-$' : '$') + Math.abs(c) + '</text>';
+        }
+        var cum = 0;
+        var bars = levers.map(function (i) {
+          var t = Math.max(0, num(i.estimatedAnnualAbatementTonnes));
+          var cost = num(i.marginalAbatementCostPerTonne);
+          var x = sx(cum), w = Math.max(2, sx(cum + t) - x - 2);
+          cum += t;
+          var yTop = cost >= 0 ? sy(cost) : y0;
+          var h = Math.max(2, Math.abs(sy(cost) - y0));
+          var fill = cost < 0 ? 'var(--success-solid)' : cost <= price ? 'var(--primary)' : 'var(--warning-solid)';
+          var id = rid(i);
+          var dim = state.selectedId && state.selectedId !== id ? ' dim' : '';
+          var labelY = cost >= 0 ? yTop - 6 : y0 + h + 13;
+          var label = w > 34 ? '<text x="' + (x + w / 2).toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">' + esc(String(i.code || '').replace('ABT-', '')) + '</text>' : '';
+          return '<g class="macc-bar' + dim + '" data-macc-id="' + esc(id) + '" tabindex="0" role="button" aria-label="' + esc(i.code + ' ' + signedMac(cost) + ' per tonne, ' + fmt(t, 0) + ' tonnes') + '">' +
+            '<rect x="' + x.toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="' + fill + '"' + (state.selectedId === id ? ' stroke="var(--ink)" stroke-width="2"' : '') + '><title>' + esc(i.code + ' · ' + i.title + ' — ' + signedMac(cost) + '/tCO2e × ' + fmt(t, 2) + ' tCO2e/yr') + '</title></rect>' + label + '</g>';
+        }).join('');
+        var priceLine = '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + sy(price).toFixed(1) + '" y2="' + sy(price).toFixed(1) + '" stroke="var(--danger-text)" stroke-dasharray="5 4" stroke-width="1.5" />' +
+          '<text x="' + (W - pr) + '" y="' + (sy(price) - 6).toFixed(1) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--danger-text)">ICP ' + esc(usd(price, 0)) + '/t</text>';
+        var axis = '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y0.toFixed(1) + '" y2="' + y0.toFixed(1) + '" stroke="var(--ink)" stroke-width="1.2" />' +
+          '<text x="' + pl + '" y="' + (H - 8) + '" font-size="10.5" fill="var(--muted)">0</text>' +
+          '<text x="' + (W - pr) + '" y="' + (H - 8) + '" text-anchor="end" font-size="10.5" fill="var(--muted)">' + esc(fmt(totalT, 0)) + ' tCO2e/yr cumulative</text>';
+        wrap.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="presentation">' + grid + bars + axis + priceLine + '</svg>';
+      }
+
+      function renderInspector() {
+        var box = document.getElementById('leverInspector');
+        var i = state.initiatives.find(function (x) { return rid(x) === state.selectedId; });
+        if (!i) {
+          box.className = 'lever-inspector empty';
+          box.textContent = 'Select a bar in the curve or a lever code in the register to inspect payback, annual net cost and the linked APM project.';
+          return;
+        }
+        var t = num(i.estimatedAnnualAbatementTonnes), mac = num(i.marginalAbatementCostPerTonne);
+        var capex = num(i.capexUsd), opex = num(i.annualOpexDeltaUsd);
+        var payback = opex < 0 && capex > 0 ? fmt(capex / Math.abs(opex), 1) + ' yrs' : 'n/a';
+        var prj = byId(state.projects)[i.apmProjectId];
+        var pp = projectParts(prj);
+        var st = STATUS[i.status] || STATUS.PROPOSED;
+        var aud = isAuditor();
+        var actions = '';
+        if (!aud) {
+          if (i.status === 'PROPOSED') actions += '<button type="button" class="btn sm" data-approve="' + esc(rid(i)) + '">Approve lever</button>';
+          if (i.status === 'APPROVED' && !i.apmProjectId) actions += '<button type="button" class="btn sm primary" data-launch="' + esc(rid(i)) + '" style="color: #ffffff !important;">Launch Execution Project</button>';
+          actions += '<button type="button" class="btn sm" data-edit="' + esc(rid(i)) + '"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>Edit</span></button>';
+        }
+        box.className = 'lever-inspector';
+        box.innerHTML = '<div>' +
+          '<div class="li-title">' + esc(i.code) + ' · ' + esc(i.title) + '</div>' +
+          '<div class="li-meta"><span class="tag ' + st.cls + '">' + esc(st.label) + '</span><span>' + esc(SCOPE_LABEL[i.targetScope] || i.targetScope) + '</span><span>' + esc(locLabel(i.locationId)) + '</span>' +
+          (prj ? '<span>APM <strong>' + esc(pp.code) + '</strong> · ' + esc(String(prj.status || '').replace(/_/g, ' ').toLowerCase()) + '</span>' : '<span>No APM project yet</span>') + '</div>' +
+          '<div class="li-grid">' +
+          '<div>Annual abatement<strong class="tnum">' + esc(fmt(t, 2)) + ' t</strong></div>' +
+          '<div>MACC<strong class="tnum">' + esc(signedMac(mac)) + '/t</strong></div>' +
+          '<div>Annual net cost<strong class="tnum">' + esc(usd(mac * t, 2)) + '</strong></div>' +
+          '<div>Simple payback<strong class="tnum">' + esc(payback) + '</strong></div>' +
+          '</div></div>' +
+          '<div class="li-actions">' + actions + '</div>';
+      }
+
+      function filtered() {
+        var f = state.filters;
+        var q = f.search.trim().toLowerCase();
+        var pmap = byId(state.projects);
+        return state.initiatives.filter(function (i) {
+          if (f.status !== 'ALL' && i.status !== f.status) return false;
+          if (f.scope !== 'ALL' && i.targetScope !== f.scope) return false;
+          if (f.lever !== 'ALL' && i.leverCategory !== f.lever) return false;
+          if (q) {
+            var hay = [i.code, i.title, i.leverCategory, locLabel(i.locationId), projectParts(pmap[i.apmProjectId]).code, i.status].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        }).sort(function (a, b) { return String(a.code).localeCompare(String(b.code)); });
+      }
+
+      function renderStatusSeg() {
+        var seg = document.getElementById('statusSeg');
+        var counts = { ALL: state.initiatives.length };
+        state.initiatives.forEach(function (i) { counts[i.status] = (counts[i.status] || 0) + 1; });
+        var keys = ['ALL'].concat(STATUS_ORDER.filter(function (k) { return counts[k] || state.filters.status === k; }));
+        seg.innerHTML = keys.map(function (k) {
+          return '<button type="button" data-status="' + k + '" class="' + (state.filters.status === k ? 'active' : '') + '">' + esc(k === 'ALL' ? 'All' : STATUS[k].label) + ' <span class="count">' + (counts[k] || 0) + '</span></button>';
+        }).join('');
+      }
+
+      function renderLeverFilter() {
+        var sel = document.getElementById('leverFilter');
+        sel.innerHTML = '<option value="ALL">All lever categories</option>' + Object.keys(LEVERS).map(function (k) {
+          return '<option value="' + k + '"' + (state.filters.lever === k ? ' selected' : '') + '>' + esc(LEVERS[k].label) + '</option>';
+        }).join('');
+        document.getElementById('scopeFilter').value = state.filters.scope;
+        document.getElementById('searchInput').value = state.filters.search;
+      }
+
+      function renderTags() {
+        var bar = document.getElementById('activeFilterTagsBar');
+        var f = state.filters, chips = [];
+        if (f.search.trim()) chips.push({ key: 'search', label: 'Search: "' + f.search.trim() + '"' });
+        if (f.status !== 'ALL') chips.push({ key: 'status', label: 'Status: "' + STATUS[f.status].label + '"' });
+        if (f.scope !== 'ALL') chips.push({ key: 'scope', label: 'Scope: "' + SCOPE_LABEL[f.scope] + '"' });
+        if (f.lever !== 'ALL') chips.push({ key: 'lever', label: 'Lever: "' + (LEVERS[f.lever] ? LEVERS[f.lever].label : f.lever) + '"' });
+        if (!chips.length) { bar.classList.remove('show'); bar.innerHTML = ''; return; }
+        bar.classList.add('show');
+        bar.innerHTML = '<span class="lbl">Active:</span>' + chips.map(function (c) {
+          return '<span class="chip">' + esc(c.label) + '<button type="button" data-remove-filter="' + c.key + '" aria-label="Remove filter">✕</button></span>';
+        }).join('') + '<button type="button" class="clear-all" id="btnClearAllFilters"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>Clear all</button>';
+      }
+
+      function rowHtml(i, maxT, aud) {
+        var id = rid(i);
+        var lv = LEVERS[i.leverCategory] || { label: String(i.leverCategory || 'Other').replace(/_/g, ' '), color: 'var(--neutral-text)', icon: '<circle cx="12" cy="12" r="8"/>' };
+        var st = STATUS[i.status] || { label: i.status || '—', cls: 'tag-neutral' };
+        var t = num(i.estimatedAnnualAbatementTonnes), mac = num(i.marginalAbatementCostPerTonne);
+        var opex = num(i.annualOpexDeltaUsd);
+        var macCls = mac < 0 ? 'neg' : mac <= state.carbonPrice ? 'pos' : 'over';
+        var macNote = mac < 0 ? 'net saving' : mac <= state.carbonPrice ? 'below ICP' : 'above ICP';
+        var prj = byId(state.projects)[i.apmProjectId];
+        var pp = projectParts(prj);
+        var sup = byId(state.suppliers)[i.supplierProfileId];
+        var scopeCls = i.targetScope === 'SCOPE_1' ? 's1' : i.targetScope === 'SCOPE_2' ? 's2' : 's3';
+        var apm = prj
+          ? '<div class="apm-cell"><span class="prj mono">' + esc(pp.code) + '</span> <span class="tag ' + (APM_STATUS[prj.status] || 'tag-neutral') + '" style="height:18px;font-size:10px;">' + esc(String(prj.status || '').replace(/_/g, ' ')) + '</span><span class="prj-sub">' + esc(pp.title) + '</span></div>'
+          : (i.status === 'APPROVED' && !aud
+            ? '<button type="button" class="btn sm primary" data-launch="' + esc(id) + '" style="color: #ffffff !important;">Launch Execution Project</button>'
+            : '<span class="apm-none">' + (i.status === 'REALIZED' ? 'Delivered without APM project' : 'Awaiting approval') + '</span>');
+        var canDelete = !aud && (i.status === 'PROPOSED' || i.status === 'ON_HOLD' || (i.status === 'APPROVED' && !i.apmProjectId));
+        var actions = aud ? '<span class="apm-none">Read-only</span>' :
+          (i.status === 'PROPOSED' ? '<button type="button" class="btn sm" data-approve="' + esc(id) + '">Approve</button>' : '') +
+          '<button type="button" class="btn sm" data-edit="' + esc(id) + '"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>Edit</span></button>' +
+          '<button type="button" class="btn sm icon-only danger-ghost" data-delete="' + esc(id) + '" title="' + (canDelete ? 'Delete' : 'Levers linked to APM or realized cannot be deleted') + '" aria-label="Delete"' + (canDelete ? '' : ' disabled') + '><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>';
+        return '<tr class="data-row' + (state.selectedId === id ? ' selected' : '') + '" data-row-id="' + esc(id) + '">' +
+          '<td><button type="button" class="code-link" data-select="' + esc(id) + '" data-record-code="' + esc(i.code) + '">' + esc(i.code) + '</button><div class="cell-meta mono">v' + esc(String(i.version || 1)) + '</div></td>' +
+          '<td><div class="cell-title">' + esc(i.title) + '</div><div class="cell-meta"><span class="scope-pill ' + scopeCls + '">' + esc(SCOPE_LABEL[i.targetScope] || i.targetScope) + '</span><span>' + esc(locLabel(i.locationId)) + '</span>' + (sup ? '<span>· ' + esc(sup.supplierCode) + '</span>' : '') + '</div></td>' +
+          '<td><span class="lever"><span class="lever-ic" style="color:' + lv.color + '"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + lv.icon + '</svg></span>' + esc(lv.label) + '</span></td>' +
+          '<td class="num abate-cell"><strong class="tnum">' + esc(fmt(t, 2)) + '</strong><div class="abate-bar"><span style="width:' + (maxT > 0 ? (t / maxT * 100).toFixed(1) : 0) + '%"></span></div></td>' +
+          '<td class="num money tnum">' + esc(usd(i.capexUsd, 0)) + '<small class="' + (opex <= 0 ? 'save' : 'cost') + '">' + esc((opex <= 0 ? '' : '+') + usd(opex, 0)) + '/yr OPEX</small></td>' +
+          '<td class="num"><span class="mac tnum ' + macCls + '">' + esc(signedMac(mac)) + '<small>' + macNote + '</small></span></td>' +
+          '<td>' + apm + '</td>' +
+          '<td><span class="tag ' + st.cls + '">' + esc(st.label) + '</span></td>' +
+          '<td class="num"><div class="row-actions">' + actions + '</div></td>' +
+          '</tr>';
+      }
+
+      function renderRegister() {
+        renderStatusSeg();
+        renderTags();
+        var rows = filtered();
+        var body = document.getElementById('registerBody');
+        var aud = isAuditor();
+        if (!state.initiatives.length) {
+          body.innerHTML = '<tr><td colspan="9"><div class="empty-state"><strong>No abatement levers modeled yet</strong>Start the decarbonization plan by modeling the first lever against the base year.' +
+            (aud ? '' : '<div style="margin-top:12px;"><button type="button" class="btn primary" data-empty-new style="color: #ffffff !important;">New Abatement Lever</button></div>') + '</div></td></tr>';
+        } else if (!rows.length) {
+          body.innerHTML = '<tr><td colspan="9"><div class="empty-state"><strong>No levers match these filters</strong>Remove a filter tag or clear all to see the full register.</div></td></tr>';
+        } else {
+          var maxT = Math.max.apply(null, state.initiatives.map(function (i) { return num(i.estimatedAnnualAbatementTonnes); }));
+          body.innerHTML = rows.map(function (i) { return rowHtml(i, maxT, aud); }).join('');
+        }
+        var tT = rows.reduce(function (s, i) { return s + num(i.estimatedAnnualAbatementTonnes); }, 0);
+        var tC = rows.reduce(function (s, i) { return s + num(i.capexUsd); }, 0);
+        var weighted = tT > 0 ? rows.reduce(function (s, i) { return s + num(i.marginalAbatementCostPerTonne) * num(i.estimatedAnnualAbatementTonnes); }, 0) / tT : 0;
+        document.getElementById('registerFoot').innerHTML = '<span>Showing <strong>' + rows.length + '</strong> of ' + state.initiatives.length + ' levers' + (state.live ? '' : ' · preview data') + '</span>' +
+          '<span class="tnum"><strong>' + esc(fmt(tT, 2)) + '</strong> tCO2e/yr · CAPEX <strong>' + esc(usd(tC, 0)) + '</strong> · abatement-weighted MACC <strong>' + esc(signedMac(weighted)) + '/t</strong></span>';
+      }
+
+      function supplierSpend() {
+        var smap = byId(state.suppliers);
+        var spend = {};
+        state.bills.forEach(function (b) { if (b.supplierId) spend[b.supplierId] = (spend[b.supplierId] || 0) + num(b.totalAmount); });
+        var total = Object.keys(spend).reduce(function (s, k) { return s + spend[k]; }, 0);
+        var rows = Object.keys(spend).map(function (k) { return { supplier: smap[k] || { id: k, name: 'Unlinked supplier', supplierCode: '—' }, spend: spend[k], bills: state.bills.filter(function (b) { return b.supplierId === k; }).length }; })
+          .sort(function (a, b) { return b.spend - a.spend; });
+        var cum = 0;
+        rows.forEach(function (r) { var before = cum; cum += r.spend; r.share = total ? r.spend / total * 100 : 0; r.cum = total ? cum / total * 100 : 0; r.inPareto = total ? before / total * 100 < 80 : false; });
+        return { rows: rows, total: total };
+      }
+
+      function renderPareto() {
+        var data = supplierSpend();
+        var list = document.getElementById('paretoList');
+        var cut = document.getElementById('paretoCut');
+        if (!data.rows.length) {
+          cut.textContent = 'No AP supplier bills synced for this period yet.';
+          list.innerHTML = '<div class="empty-state" style="padding:16px;">Sync AP bills in Activity &amp; Spend Feeds to rank suppliers.</div>';
+          return;
+        }
+        var top = data.rows.filter(function (r) { return r.inPareto; });
+        var topShare = top.length ? top[top.length - 1].cum : 0;
+        var needPcf = top.filter(function (r) { return r.supplier.verificationState !== 'VERIFIED'; }).length;
+        cut.innerHTML = '<strong>' + top.length + ' suppliers</strong> hold <strong>' + esc(fmt(topShare, 1)) + '%</strong> of ' + esc(usd(data.total, 0)) + ' tracked spend · <strong>' + needPcf + '</strong> still without a verified primary PCF';
+        list.innerHTML = data.rows.slice(0, 5).map(function (r) {
+          var s = r.supplier;
+          var vs = SUPPLIER_STATE[s.verificationState] || { label: 'Spend-based (EEIO)', cls: 'tag-neutral' };
+          return '<div class="pareto-row">' +
+            '<div class="pr-name">' + esc(s.name) + '<small>' + esc(s.supplierCode || '') + ' · ' + r.bills + ' bill' + (r.bills === 1 ? '' : 's') + '</small></div>' +
+            '<div class="pr-spend tnum">' + esc(usdShort(r.spend)) + '<small>' + esc(fmt(r.share, 1)) + '% · cum ' + esc(fmt(r.cum, 0)) + '%</small></div>' +
+            '<div class="pr-bar"><div class="pr-track"><span class="' + (r.inPareto ? '' : 'tail') + '" style="width:' + r.share.toFixed(1) + '%"></span></div><span class="tag ' + vs.cls + '" style="height:20px;font-size:10px;">' + esc(vs.label) + '</span></div>' +
+            '</div>';
+        }).join('');
+      }
+
+      function surveyCode(s) { var n = String(s && s.name || ''); var i = n.indexOf(' · '); return i > -1 ? n.slice(0, i) : n; }
+      function surveyTitle(s) { var n = String(s && s.name || ''); var i = n.indexOf(' · '); return i > -1 ? n.slice(i + 3) : (s && s.purpose) || ''; }
+      function supplierSurveys() {
+        return state.surveys.filter(function (s) { var c = surveyCode(s); return c.indexOf('SRV-PCF') === 0 || c.indexOf('SRV-TRN') === 0 || /supplier|carrier|freight/i.test(String(s.purpose || '')); });
+      }
+
+      function renderCampaigns() {
+        var wrap = document.getElementById('campaignList');
+        var list = supplierSurveys();
+        var dispatched = state.suppliers.filter(function (s) { return s.verificationState === 'SURVEY_DISPATCHED' || s.verificationState === 'PCF_PENDING_REVIEW' || s.verificationState === 'VERIFIED'; }).length;
+        var wf = document.getElementById('campaignWfTag');
+        if (state.campaignRun) { wf.textContent = 'Run ' + state.campaignRun; wf.className = 'tag tag-primary'; }
+        else { wf.textContent = 'Workflow idle'; wf.className = 'tag tag-info'; }
+        if (!list.length) { wrap.innerHTML = '<div class="empty-state" style="padding:16px;">No supplier questionnaires configured in Surveys.</div>'; return; }
+        wrap.innerHTML = list.map(function (s) {
+          var isPcf = surveyCode(s).indexOf('SRV-PCF') === 0;
+          var reached = isPcf ? dispatched : state.suppliers.filter(function (x) { return /freight|logistic/i.test(String(x.categories || '')); }).length;
+          var limit = num(s.responseLimit) || 1;
+          var stCls = s.status === 'ACTIVE' ? 'tag-success' : s.status === 'COMPLETED' ? 'tag-neutral' : 'tag-warning';
+          return '<div class="campaign">' +
+            '<div class="cp-top"><div><div class="cp-code mono">' + esc(surveyCode(s)) + '</div><div class="cp-title">' + esc(surveyTitle(s)) + '</div></div><span class="tag ' + stCls + '">' + esc(s.status || '—') + '</span></div>' +
+            '<div class="cp-meter"><span style="width:' + Math.min(100, reached / limit * 100).toFixed(1) + '%"></span></div>' +
+            '<div class="cp-foot tnum"><span>' + reached + ' / ' + limit + ' suppliers reached</span><span>' + esc(String(s.openAt || '').slice(5)) + ' → ' + esc(String(s.closeAt || '').slice(0, 10)) + '</span></div>' +
+            '</div>';
+        }).join('');
+      }
+
+      function renderApm() {
+        var wrap = document.getElementById('apmList');
+        var linked = state.initiatives.filter(function (i) { return i.apmProjectId; });
+        var pmap = byId(state.projects);
+        if (!linked.length) { wrap.innerHTML = '<div class="empty-state" style="padding:16px;">No levers handed to APM yet. Approve a lever and launch its execution project.</div>'; return; }
+        wrap.innerHTML = linked.map(function (i) {
+          var p = pmap[i.apmProjectId];
+          var pp = projectParts(p);
+          return '<div class="apm-item"><span class="ai-code mono">' + esc(pp.code || 'Project pending sync') + '</span>' +
+            '<span class="tag ' + (APM_STATUS[p && p.status] || 'tag-neutral') + '" style="height:20px;font-size:10px;">' + esc(p ? String(p.status || '').replace(/_/g, ' ') : 'SYNCING') + '</span>' +
+            '<span class="ai-sub">' + esc(i.code) + ' · ' + esc(fmt(i.estimatedAnnualAbatementTonnes, 0)) + ' t/yr · ' + esc(pp.title || i.title) + '</span></div>';
+        }).join('');
+      }
+
+      function renderAuditor() {
+        var aud = isAuditor();
+        document.body.classList.toggle('auditor-mode', aud);
+        document.getElementById('auditorBanner').classList.toggle('show', aud);
+      }
+
+      function renderAll() {
+        renderAuditor();
+        renderPeriodSelect();
+        var m = computeModel();
+        renderRibbon(m);
+        renderBurndown(m);
+        renderMacc();
+        renderInspector();
+        renderRegister();
+        renderPareto();
+        renderCampaigns();
+        renderApm();
+      }
+      function renderPortfolio() {
+        var m = computeModel();
+        renderRibbon(m); renderBurndown(m); renderMacc(); renderInspector(); renderRegister(); renderApm();
+      }
+
+      /* ---------- filters persistence ---------- */
+      function saveFilters() {
+        try { sessionStorage.setItem(FILTER_KEY, JSON.stringify({ filters: state.filters, maccScope: state.maccScope, carbonPrice: state.carbonPrice, periodId: state.periodId })); } catch (_) {}
+      }
+      function restoreFilters() {
+        try {
+          var raw = sessionStorage.getItem(FILTER_KEY);
+          if (raw) {
+            var s = JSON.parse(raw);
+            if (s.filters) state.filters = Object.assign(state.filters, s.filters);
+            if (s.maccScope) state.maccScope = s.maccScope;
+            if (s.carbonPrice != null) state.carbonPrice = num(s.carbonPrice);
+            if (s.periodId) state.periodId = s.periodId;
+          }
+          var t = sessionStorage.getItem(TARGET_KEY);
+          if (t) state.target = Object.assign(state.target, JSON.parse(t));
+        } catch (_) {}
+        document.getElementById('icpRange').value = String(state.carbonPrice);
+      }
+      function clearAllFilters() {
+        state.filters = { status: 'ALL', scope: 'ALL', lever: 'ALL', search: '' };
+        renderLeverFilter();
+        saveFilters();
+        renderRegister();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      /* ---------- confirm modal ---------- */
+      var confirmHandler = null;
+      function showConfirm(opts) {
+        document.getElementById('confirmTitle').textContent = opts.title || 'Confirm';
+        document.getElementById('confirmMessage').textContent = opts.message || '';
+        var ok = document.getElementById('rapiderConfirmOkBtn');
+        ok.textContent = opts.okText || 'Confirm';
+        ok.className = 'btn ' + (opts.isDanger ? 'danger' : 'primary');
+        ok.disabled = false;
+        confirmHandler = opts.onConfirm || null;
+        openDialog('confirmDialog');
+      }
+
+      /* ---------- mutations ---------- */
+      async function persistUpdate(entity, id, patch) {
+        var a = window.rapiderApi;
+        if (state.live && a && typeof a.updateById === 'function') await a.updateById(entity, id, patch);
+        clearSwr(entity);
+      }
+
+      function fillSelect(sel, items, valueFn, labelFn, selected, emptyLabel) {
+        sel.innerHTML = (emptyLabel ? '<option value="">' + esc(emptyLabel) + '</option>' : '') + items.map(function (x) {
+          var v = valueFn(x);
+          return '<option value="' + esc(v) + '"' + (v === selected ? ' selected' : '') + '>' + esc(labelFn(x)) + '</option>';
+        }).join('');
+      }
+      function nextCode() {
+        var max = 0;
+        state.initiatives.forEach(function (i) { var m = String(i.code || '').match(/ABT-(\d{4})-(\d+)/); if (m) max = Math.max(max, parseInt(m[2], 10)); });
+        return 'ABT-2026-' + String(max + 1).padStart(2, '0');
+      }
+      function suggestedMac() {
+        var t = num(document.getElementById('fTonnes').value);
+        var capex = num(document.getElementById('fCapex').value);
+        var opex = num(document.getElementById('fOpex').value);
+        var life = Math.max(1, num(document.getElementById('fLife').value) || 15);
+        if (t <= 0) return null;
+        return (capex / life + opex) / t;
+      }
+      function updateCalc() {
+        var mac = suggestedMac();
+        var t = num(document.getElementById('fTonnes').value);
+        var capex = num(document.getElementById('fCapex').value);
+        var opex = num(document.getElementById('fOpex').value);
+        document.getElementById('calcMac').textContent = mac == null ? '—' : signedMac(mac) + '/t';
+        var manual = document.getElementById('fMac').value;
+        var used = manual !== '' ? num(manual) : mac;
+        document.getElementById('calcNet').textContent = used == null ? '—' : usd(used * t, 2) + '/yr';
+        document.getElementById('calcPayback').textContent = opex < 0 && capex > 0 ? fmt(capex / Math.abs(opex), 1) + ' yrs' : 'n/a';
+        document.getElementById('fSupplierField').style.display = document.getElementById('fScope').value === 'SCOPE_3' ? '' : 'none';
+      }
+
+      function openInitiative(id) {
+        if (isAuditor()) return;
+        var i = id ? state.initiatives.find(function (x) { return rid(x) === id; }) : null;
+        state.editingId = i ? rid(i) : '';
+        document.getElementById('initiativeDialogTitle').textContent = i ? 'Edit ' + i.code : 'New abatement lever';
+        document.getElementById('initiativeDialogSub').textContent = i ? 'Changes bump the lever version and refresh the MACC and trajectory instantly.' : 'Model the reduction, cost and facility. The MACC value is suggested from annualized CAPEX plus the OPEX delta.';
+        document.getElementById('fCode').value = i ? i.code : nextCode();
+        document.getElementById('fCode').disabled = Boolean(i);
+        document.getElementById('fTitle').value = i ? i.title : '';
+        fillSelect(document.getElementById('fStatus'), STATUS_ORDER.filter(function (k) { return i || k === 'PROPOSED' || k === 'APPROVED'; }), function (k) { return k; }, function (k) { return STATUS[k].label; }, i ? i.status : 'PROPOSED');
+        document.getElementById('fScope').value = i ? i.targetScope : 'SCOPE_1';
+        fillSelect(document.getElementById('fLever'), Object.keys(LEVERS), function (k) { return k; }, function (k) { return LEVERS[k].label; }, i ? i.leverCategory : 'PROCESS_EFFICIENCY');
+        fillSelect(document.getElementById('fLocation'), state.locations, rid, function (l) { return (l.code ? l.code + ' · ' : '') + l.name; }, i ? i.locationId || '' : '', 'Enterprise-wide');
+        fillSelect(document.getElementById('fSupplier'), state.suppliers, rid, function (s) { return s.supplierCode + ' · ' + s.name; }, i ? i.supplierProfileId || '' : '', 'No specific supplier');
+        document.getElementById('fTonnes').value = i ? num(i.estimatedAnnualAbatementTonnes) : '';
+        document.getElementById('fCapex').value = i ? num(i.capexUsd) : '';
+        document.getElementById('fOpex').value = i ? num(i.annualOpexDeltaUsd) : '';
+        document.getElementById('fMac').value = i ? num(i.marginalAbatementCostPerTonne) : '';
+        document.getElementById('fLife').value = '15';
+        updateCalc();
+        openDialog('initiativeDialog');
+      }
+
+      async function saveInitiative(ev) {
+        ev.preventDefault();
+        if (state.busy) return;
+        var btn = document.getElementById('btnSaveInitiative');
+        var original = btn.innerHTML;
+        var title = document.getElementById('fTitle').value.trim();
+        var code = document.getElementById('fCode').value.trim();
+        var tonnes = num(document.getElementById('fTonnes').value);
+        if (!title || !code || tonnes <= 0) { toast('Code, title and a positive annual abatement are required.', 'warning'); return; }
+        if (!state.editingId && state.initiatives.some(function (i) { return String(i.code).toLowerCase() === code.toLowerCase(); })) { toast('Initiative code ' + code + ' already exists.', 'warning'); return; }
+        var macRaw = document.getElementById('fMac').value;
+        var mac = macRaw !== '' ? num(macRaw) : suggestedMac();
+        var scope = document.getElementById('fScope').value;
+        var payload = {
+          title: title,
+          targetScope: scope,
+          leverCategory: document.getElementById('fLever').value,
+          estimatedAnnualAbatementTonnes: Math.round(tonnes * 100) / 100,
+          capexUsd: Math.round(num(document.getElementById('fCapex').value) * 100) / 100,
+          annualOpexDeltaUsd: Math.round(num(document.getElementById('fOpex').value) * 100) / 100,
+          marginalAbatementCostPerTonne: Math.round(num(mac) * 100) / 100,
+          locationId: document.getElementById('fLocation').value || null,
+          supplierProfileId: scope === 'SCOPE_3' ? (document.getElementById('fSupplier').value || null) : null,
+          status: document.getElementById('fStatus').value
+        };
+        state.busy = true;
+        btn.disabled = true;
+        btn.innerHTML = 'Saving…';
+        var snapshot = state.initiatives.slice();
+        try {
+          var a = window.rapiderApi;
+          if (state.editingId) {
+            var cur = state.initiatives.find(function (x) { return rid(x) === state.editingId; });
+            payload.version = num(cur && cur.version) + 1;
+            state.initiatives = state.initiatives.map(function (x) { return rid(x) === state.editingId ? Object.assign({}, x, payload) : x; });
+            renderPortfolio();
+            await persistUpdate('IndAbatementInitiative', state.editingId, payload);
+            broadcast('RECORD_UPDATED', { entity: 'IndAbatementInitiative', code: cur ? cur.code : code });
+            toast(code + ' updated · MACC and trajectory refreshed.', 'success');
+          } else {
+            payload.code = code;
+            payload.version = 1;
+            var tempId = 'pv-new-' + Date.now().toString(36);
+            state.initiatives = state.initiatives.concat([Object.assign({ id: tempId }, payload)]);
+            state.selectedId = tempId;
+            renderPortfolio();
+            if (state.live && a && typeof a.create === 'function') {
+              var created = await a.create('IndAbatementInitiative', payload);
+              if (created && rid(created)) {
+                state.initiatives = state.initiatives.map(function (x) { return rid(x) === tempId ? Object.assign({}, x, created) : x; });
+                state.selectedId = rid(created);
+              }
+            }
+            clearSwr('IndAbatementInitiative');
+            broadcast('RECORD_CREATED', { entity: 'IndAbatementInitiative', code: code });
+            toast(code + ' added to the abatement register.', 'success');
+          }
+          closeDialog('initiativeDialog');
+          renderPortfolio();
+        } catch (err) {
+          state.initiatives = snapshot;
+          renderPortfolio();
+          toast('Could not save lever: ' + (err && err.message ? err.message : 'unknown error'), 'error');
+        } finally {
+          state.busy = false;
+          btn.disabled = false;
+          btn.innerHTML = original;
+        }
+      }
+
+      function approveInitiative(id) {
+        var i = state.initiatives.find(function (x) { return rid(x) === id; });
+        if (!i || isAuditor()) return;
+        showConfirm({
+          title: 'Approve ' + i.code + '?',
+          message: 'Approving "' + i.title + '" (' + fmt(i.estimatedAnnualAbatementTonnes, 2) + ' tCO2e/yr at ' + signedMac(i.marginalAbatementCostPerTonne) + '/t) makes it eligible for an APM execution project.',
+          okText: 'Approve lever',
+          onConfirm: async function () {
+            var snapshot = state.initiatives.slice();
+            var patch = { status: 'APPROVED', version: num(i.version) + 1 };
+            state.initiatives = state.initiatives.map(function (x) { return rid(x) === id ? Object.assign({}, x, patch) : x; });
+            renderPortfolio();
+            try {
+              await persistUpdate('IndAbatementInitiative', id, patch);
+              broadcast('RECORD_UPDATED', { entity: 'IndAbatementInitiative', code: i.code, status: 'APPROVED' });
+              toast(i.code + ' approved — ready to launch an execution project.', 'success');
+            } catch (err) {
+              state.initiatives = snapshot; renderPortfolio();
+              toast('Approval failed: ' + (err && err.message ? err.message : 'unknown error'), 'error');
+            }
+          }
+        });
+      }
+
+      function deleteInitiative(id) {
+        var i = state.initiatives.find(function (x) { return rid(x) === id; });
+        if (!i || isAuditor()) return;
+        showConfirm({
+          title: 'Delete ' + i.code + '?',
+          message: 'Remove "' + i.title + '" from the decarbonization plan? Its ' + fmt(i.estimatedAnnualAbatementTonnes, 2) + ' tCO2e/yr leaves the MACC and the trajectory wedge. This cannot be undone.',
+          okText: 'Delete lever',
+          isDanger: true,
+          onConfirm: async function () {
+            var snapshot = state.initiatives.slice();
+            state.initiatives = state.initiatives.filter(function (x) { return rid(x) !== id; });
+            if (state.selectedId === id) state.selectedId = '';
+            renderPortfolio();
+            try {
+              var a = window.rapiderApi;
+              if (state.live && a && typeof a.deleteById === 'function') await a.deleteById('IndAbatementInitiative', id);
+              clearSwr('IndAbatementInitiative');
+              broadcast('RECORD_DELETED', { entity: 'IndAbatementInitiative', code: i.code });
+              toast(i.code + ' deleted.', 'success');
+            } catch (err) {
+              state.initiatives = snapshot; renderPortfolio();
+              toast('Delete failed: ' + (err && err.message ? err.message : 'unknown error'), 'error');
+            }
+          }
+        });
+      }
+
+      function openLaunch(id) {
+        var i = state.initiatives.find(function (x) { return rid(x) === id; });
+        if (!i || isAuditor()) return;
+        if (i.status !== 'APPROVED' || i.apmProjectId) { toast('Only approved levers without an APM project can be launched.', 'warning'); return; }
+        state.launchId = id;
+        var slug = String(i.leverCategory || 'GEN').replace(/[^A-Z]/g, '').slice(0, 3) || 'ABT';
+        document.getElementById('launchDialogSub').textContent = i.code + ' · ' + i.title;
+        document.getElementById('launchSummary').innerHTML = '<strong>' + esc(fmt(i.estimatedAnnualAbatementTonnes, 2)) + ' tCO2e/yr</strong> at ' + esc(signedMac(i.marginalAbatementCostPerTonne)) + '/t · CAPEX ' + esc(usd(i.capexUsd, 0)) + ' · ' + esc(locLabel(i.locationId)) + '. Milestones and budget are owned in APM; realized tonnes return here via the GHG ledger.';
+        document.getElementById('lCode').value = 'PRJ-' + slug + '-2026';
+        document.getElementById('lName').value = i.title;
+        document.getElementById('lDesc').value = 'Execute ' + i.code + ' (' + (LEVERS[i.leverCategory] ? LEVERS[i.leverCategory].label : i.leverCategory) + ') at ' + locLabel(i.locationId) + ': design, procurement, commissioning and M&V of ' + fmt(i.estimatedAnnualAbatementTonnes, 0) + ' tCO2e/yr.';
+        document.getElementById('lStatus').value = 'PLANNED';
+        openDialog('launchDialog');
+      }
+
+      async function confirmLaunch(ev) {
+        ev.preventDefault();
+        if (state.busy) return;
+        var i = state.initiatives.find(function (x) { return rid(x) === state.launchId; });
+        if (!i) return;
+        var btn = document.getElementById('btnConfirmLaunch');
+        var original = btn.innerHTML;
+        var code = document.getElementById('lCode').value.trim();
+        var name = document.getElementById('lName').value.trim();
+        if (!code || !name) { toast('Project code and title are required.', 'warning'); return; }
+        var project = { name: code + ' · ' + name, description: document.getElementById('lDesc').value.trim(), status: document.getElementById('lStatus').value };
+        state.busy = true; btn.disabled = true; btn.innerHTML = 'Launching…';
+        var snapI = state.initiatives.slice(), snapP = state.projects.slice();
+        try {
+          var a = window.rapiderApi;
+          var tempPid = 'pv-prj-' + Date.now().toString(36);
+          state.projects = state.projects.concat([Object.assign({ id: tempPid }, project)]);
+          var patch = { apmProjectId: tempPid, status: 'IN_EXECUTION', version: num(i.version) + 1 };
+          state.initiatives = state.initiatives.map(function (x) { return rid(x) === rid(i) ? Object.assign({}, x, patch) : x; });
+          renderPortfolio();
+          if (state.live && a && typeof a.create === 'function') {
+            var created = await a.create('ApmProject', Object.assign({ idempotencyKey: idemKey('apm-launch'), correlationId: i.code }, project));
+            var pid = created && rid(created) ? rid(created) : tempPid;
+            if (pid !== tempPid) {
+              state.projects = state.projects.map(function (p) { return rid(p) === tempPid ? Object.assign({}, p, created) : p; });
+              patch.apmProjectId = pid;
+              state.initiatives = state.initiatives.map(function (x) { return rid(x) === rid(i) ? Object.assign({}, x, patch) : x; });
+            }
+            await a.updateById('IndAbatementInitiative', rid(i), patch);
+          }
+          clearSwr('ApmProject'); clearSwr('IndAbatementInitiative');
+          broadcast('RECORD_UPDATED', { entity: 'IndAbatementInitiative', code: i.code, apmProject: code });
+          broadcast('RECORD_CREATED', { entity: 'ApmProject', code: code });
+          closeDialog('launchDialog');
+          renderPortfolio();
+          toast(code + ' created in APM · ' + i.code + ' is now in execution.', 'success');
+        } catch (err) {
+          state.initiatives = snapI; state.projects = snapP; renderPortfolio();
+          toast('APM handoff failed: ' + (err && err.message ? err.message : 'unknown error'), 'error');
+        } finally {
+          state.busy = false; btn.disabled = false; btn.innerHTML = original;
+        }
+      }
+
+      function openSurvey() {
+        if (isAuditor()) return;
+        var list = supplierSurveys().filter(function (s) { return s.status === 'ACTIVE'; });
+        fillSelect(document.getElementById('sSurvey'), list, rid, function (s) { return surveyCode(s) + ' · ' + surveyTitle(s); }, list[0] ? rid(list[0]) : '');
+        var data = supplierSpend();
+        document.getElementById('surveyRecipients').innerHTML = data.rows.map(function (r) {
+          var s = r.supplier;
+          var vs = SUPPLIER_STATE[s.verificationState] || { label: 'Spend-based (EEIO)', cls: 'tag-neutral' };
+          var pre = r.inPareto && s.verificationState !== 'VERIFIED';
+          return '<label class="check-card"><input type="checkbox" value="' + esc(rid(s)) + '"' + (pre ? ' checked' : '') + ' />' +
+            '<span>' + esc(s.name) + '<small>' + esc(s.supplierCode || '') + ' · ' + esc(usdShort(r.spend)) + ' (' + esc(fmt(r.share, 1)) + '%) · ' + esc(s.email || 'no ESG contact') + '</small></span>' +
+            '<span class="tag ' + vs.cls + '" style="height:20px;font-size:10px;">' + esc(r.inPareto ? 'Top 80%' : vs.label) + '</span></label>';
+        }).join('') || '<div class="empty-state" style="padding:12px;">No suppliers with tracked spend.</div>';
+        var due = new Date(); due.setDate(due.getDate() + 30);
+        document.getElementById('sDue').value = due.toISOString().slice(0, 10);
+        openDialog('surveyDialog');
+      }
+
+      async function sendSurvey(ev) {
+        ev.preventDefault();
+        if (state.busy) return;
+        var ids = Array.prototype.slice.call(document.querySelectorAll('#surveyRecipients input:checked')).map(function (x) { return x.value; });
+        var surveyId = document.getElementById('sSurvey').value;
+        var survey = state.surveys.find(function (s) { return rid(s) === surveyId; });
+        if (!ids.length) { toast('Select at least one supplier.', 'warning'); return; }
+        if (!survey) { toast('Select an active questionnaire.', 'warning'); return; }
+        var btn = document.getElementById('btnSendSurvey');
+        var original = btn.innerHTML;
+        state.busy = true; btn.disabled = true; btn.innerHTML = 'Dispatching…';
+        var snapshot = state.suppliers.slice();
+        try {
+          var a = window.rapiderApi;
+          state.suppliers = state.suppliers.map(function (s) { return ids.indexOf(rid(s)) > -1 && s.verificationState !== 'VERIFIED' ? Object.assign({}, s, { verificationState: 'SURVEY_DISPATCHED' }) : s; });
+          var runId = idemKey('pcf');
+          state.campaignRun = runId.slice(4, 12).toUpperCase();
+          renderPareto(); renderCampaigns();
+          if (state.live && a) {
+            for (var k = 0; k < ids.length; k++) {
+              var sup = snapshot.find(function (s) { return rid(s) === ids[k]; });
+              if (sup && sup.verificationState !== 'VERIFIED' && typeof a.updateById === 'function') await a.updateById('OpsSupplierProfile', ids[k], { verificationState: 'SURVEY_DISPATCHED' });
+            }
+            if (typeof a.startWorkflow === 'function') {
+              await a.startWorkflow('esgSupplierPcfCampaignWorkflow', { surveyId: surveyId, surveyCode: surveyCode(survey), supplierProfileIds: ids, dueDate: document.getElementById('sDue').value, idempotencyKey: runId, sourceRoute: 'decarbonization-plan' });
+            }
+          }
+          clearSwr('OpsSupplierProfile');
+          broadcast('RECORD_UPDATED', { entity: 'OpsSupplierProfile', count: ids.length, survey: surveyCode(survey) });
+          closeDialog('surveyDialog');
+          toast(surveyCode(survey) + ' dispatched to ' + ids.length + ' supplier' + (ids.length === 1 ? '' : 's') + '.', 'success');
+        } catch (err) {
+          state.suppliers = snapshot; state.campaignRun = null; renderPareto(); renderCampaigns();
+          toast('Survey dispatch failed: ' + (err && err.message ? err.message : 'unknown error'), 'error');
+        } finally {
+          state.busy = false; btn.disabled = false; btn.innerHTML = original;
+        }
+      }
+
+      /* ---------- target modeling ---------- */
+      function targetPreview() {
+        var m = computeModel();
+        var pct = num(document.getElementById('tPct').value);
+        var yr = num(document.getElementById('tYear').value);
+        var tgt = m.baseTonnes * (1 - pct / 100);
+        var yrs = Math.max(1, yr - m.baseYear);
+        document.getElementById('tPreview').innerHTML = 'Target <strong>' + esc(fmt(tgt, 2)) + ' tCO2e</strong> by ' + yr + ' (' + esc(fmt(pct / yrs, 2)) + '%/yr linear). ' +
+          (pct < 42 && yr <= 2030 ? 'Below the 4.2%/yr 1.5°C minimum — SBTi would classify this as well-below 2°C at best.' : 'Meets the 1.5°C-aligned linear reduction rate.');
+        document.querySelectorAll('#ambitionGrid .ambition').forEach(function (b) {
+          var v = b.getAttribute('data-ambition');
+          b.classList.toggle('active', v === String(pct) || (v === 'custom' && pct !== 42 && pct !== 25));
+        });
+      }
+      function openTarget() {
+        if (isAuditor()) return;
+        var m = computeModel();
+        document.getElementById('tPct').value = state.target.pct;
+        document.getElementById('tYear').value = String(state.target.year);
+        document.getElementById('tBau').value = state.target.bauPct;
+        document.getElementById('tBasePeriod').value = (m.base ? m.base.code : 'FY2024-BASE') + ' · ' + fmt(m.baseTonnes, 2) + ' tCO2e';
+        targetPreview();
+        openDialog('targetDialog');
+      }
+      function saveTarget(ev) {
+        ev.preventDefault();
+        var pct = num(document.getElementById('tPct').value);
+        if (pct <= 0 || pct > 100) { toast('Enter a reduction between 1% and 100%.', 'warning'); return; }
+        state.target = { pct: pct, year: num(document.getElementById('tYear').value), bauPct: num(document.getElementById('tBau').value) };
+        try { sessionStorage.setItem(TARGET_KEY, JSON.stringify(state.target)); } catch (_) {}
+        broadcast('SBTI_TARGET_UPDATED', Object.assign({ route: 'decarbonization-plan' }, state.target));
+        closeDialog('targetDialog');
+        renderPortfolio();
+        toast('Target set to -' + fmt(pct, 1) + '% by ' + state.target.year + '.', 'success');
+      }
+
+      /* ---------- Ask Rapider (grounded on in-page data) ---------- */
+      var AI_PROMPTS = {
+        rank: 'Rank our IndAbatementInitiative levers by MACC $/tCO2e and calculate total Scope 1+2 tCO2e abated if all negative- and low-cost initiatives execute by 2028.',
+        gap: 'Which levers close the remaining Scope 1+2 gap to our SBTi target, and at what cost?',
+        pareto: 'Which Pareto Scope 3 suppliers still lack a verified primary PCF and should receive the PCF survey?'
+      };
+      function aiAnswer(kind) {
+        var m = computeModel();
+        var sorted = state.initiatives.slice().sort(function (a, b) { return num(a.marginalAbatementCostPerTonne) - num(b.marginalAbatementCostPerTonne); });
+        var items = [];
+        if (kind === 'rank') {
+          sorted.forEach(function (i, idx) {
+            items.push('<div class="ai-item"><strong>' + (idx + 1) + '. ' + esc(i.code) + '</strong> · ' + esc(signedMac(i.marginalAbatementCostPerTonne)) + '/t · ' + esc(fmt(i.estimatedAnnualAbatementTonnes, 2)) + ' t/yr<div class="cite">' + esc(i.title) + ' · ' + esc(SCOPE_LABEL[i.targetScope]) + ' · ' + esc((STATUS[i.status] || {}).label || i.status) + '</div></div>');
+          });
+          var low = sorted.filter(function (i) { return i.targetScope !== 'SCOPE_3' && num(i.marginalAbatementCostPerTonne) <= state.carbonPrice && i.status !== 'ON_HOLD'; });
+          var tot = low.reduce(function (s, i) { return s + num(i.estimatedAnnualAbatementTonnes); }, 0);
+          items.push('<div class="ai-item">If the negative- and low-cost Scope 1+2 levers at or below the ' + esc(usd(state.carbonPrice, 2)) + '/t internal carbon price execute by 2028 (' + esc(low.map(function (i) { return i.code; }).join(', ') || 'none') + '), they abate <strong>' + esc(fmt(tot, 2)) + ' tCO2e/yr</strong> — ' + esc(fmt(m.baseTonnes > 0 ? tot / m.baseTonnes * 100 : 0, 1)) + '% of the ' + esc(m.base ? m.base.code : 'base year') + ' Scope 1+2 inventory.<div class="cite">Source: IndAbatementInitiative · ' + state.initiatives.length + ' records</div></div>');
+        } else if (kind === 'gap') {
+          var gap = m.curCalc.total - m.targetTonnes;
+          if (!m.complete) items.push('<div class="ai-item">The ' + esc(m.cur ? m.cur.code : '') + ' Scope 1+2 inventory is incomplete, so the gap cannot be quantified yet.</div>');
+          else if (gap <= 0) items.push('<div class="ai-item">' + esc(m.cur.code) + ' Scope 1+2 (' + esc(fmt(m.curCalc.total, 2)) + ' t) is already below the ' + m.targetYear + ' target of ' + esc(fmt(m.targetTonnes, 2)) + ' t. Focus on keeping realized levers verified in the GHG ledger.</div>');
+          else {
+            var acc = 0, picks = [];
+            sorted.filter(function (i) { return i.targetScope !== 'SCOPE_3' && i.status !== 'REALIZED' && i.status !== 'ON_HOLD'; }).forEach(function (i) { if (acc < gap) { acc += num(i.estimatedAnnualAbatementTonnes); picks.push(i); } });
+            items.push('<div class="ai-item">Remaining gap: <strong>' + esc(fmt(gap, 2)) + ' tCO2e</strong> (' + esc(m.cur.code) + ' ' + esc(fmt(m.curCalc.total, 2)) + ' t vs target ' + esc(fmt(m.targetTonnes, 2)) + ' t).</div>');
+            items.push('<div class="ai-item">Cheapest unrealized Scope 1+2 levers covering it: ' + esc(picks.map(function (i) { return i.code + ' (' + signedMac(i.marginalAbatementCostPerTonne) + '/t)'; }).join(', ') || 'none modeled') + ' — ' + esc(fmt(acc, 2)) + ' t/yr combined.<div class="cite">Ledger: ' + esc(String(m.curCalc.entries)) + ' Scope 1 + market Scope 2 entries</div></div>');
+          }
+        } else {
+          var data = supplierSpend();
+          var need = data.rows.filter(function (r) { return r.inPareto && r.supplier.verificationState !== 'VERIFIED'; });
+          items.push('<div class="ai-item">' + (need.length ? esc(need.map(function (r) { return r.supplier.supplierCode + ' ' + r.supplier.name + ' (' + usdShort(r.spend) + ', ' + fmt(r.share, 1) + '%)'; }).join('; ')) + ' sit in the top-80% spend cohort without a verified primary PCF.' : 'Every top-80% supplier already has a verified primary PCF.') + '<div class="cite">Source: FinSupplierBill · OpsSupplierProfile</div></div>');
+        }
+        return items.join('');
+      }
+      function openAi(kind) {
+        kind = kind || 'rank';
+        var promptText = AI_PROMPTS[kind];
+        document.getElementById('aiAnswer').innerHTML = '<div class="ai-prompt">' + esc(promptText) + '</div>' + aiAnswer(kind);
+        broadcast('RAPIDER_AI_ASSISTANT_QUERY', { appSlug: 'environmental-and-sustainability-esg-reporting', route: 'decarbonization-plan', channel: 'projectChannelMessage', prompt: promptText, recordSummary: { levers: state.initiatives.length, target: state.target } });
+        openDialog('aiDialog');
+      }
+
+      /* ---------- bindings ---------- */
+      function bind() {
+        document.getElementById('periodSelect').addEventListener('change', function (e) { state.periodId = e.target.value; saveFilters(); renderAll(); });
+        document.getElementById('btnNewInitiative').addEventListener('click', function () { openInitiative(''); });
+        document.getElementById('btnModelTarget').addEventListener('click', openTarget);
+        document.getElementById('btnAskRapider').addEventListener('click', function () { openAi('rank'); });
+        document.getElementById('btnDispatchSurvey').addEventListener('click', openSurvey);
+        document.getElementById('initiativeForm').addEventListener('submit', saveInitiative);
+        document.getElementById('launchForm').addEventListener('submit', confirmLaunch);
+        document.getElementById('surveyForm').addEventListener('submit', sendSurvey);
+        document.getElementById('targetForm').addEventListener('submit', saveTarget);
+        ['fTonnes', 'fCapex', 'fOpex', 'fLife', 'fMac', 'fScope'].forEach(function (id) { document.getElementById(id).addEventListener('input', updateCalc); document.getElementById(id).addEventListener('change', updateCalc); });
+        document.getElementById('btnUseSuggestedMac').addEventListener('click', function () { var s = suggestedMac(); if (s != null) { document.getElementById('fMac').value = (Math.round(s * 100) / 100).toFixed(2); updateCalc(); } });
+        ['tPct', 'tYear', 'tBau'].forEach(function (id) { document.getElementById(id).addEventListener('input', targetPreview); document.getElementById(id).addEventListener('change', targetPreview); });
+        document.getElementById('ambitionGrid').addEventListener('click', function (e) {
+          var b = e.target.closest('[data-ambition]'); if (!b) return;
+          var v = b.getAttribute('data-ambition');
+          if (v !== 'custom') document.getElementById('tPct').value = v; else document.getElementById('tPct').focus();
+          targetPreview();
+        });
+
+        document.getElementById('burnBasisSeg').addEventListener('click', function (e) {
+          var b = e.target.closest('[data-basis]'); if (!b) return;
+          state.basis = b.getAttribute('data-basis');
+          this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === b); });
+          renderBurndown(computeModel());
+        });
+        document.getElementById('maccScopeSeg').addEventListener('click', function (e) {
+          var b = e.target.closest('[data-mscope]'); if (!b) return;
+          state.maccScope = b.getAttribute('data-mscope');
+          this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === b); });
+          saveFilters(); renderMacc();
+        });
+        document.getElementById('icpRange').addEventListener('input', function (e) { state.carbonPrice = num(e.target.value); saveFilters(); renderMacc(); renderRegister(); });
+        document.getElementById('maccChart').addEventListener('click', function (e) {
+          var g = e.target.closest('[data-macc-id]'); if (!g) return;
+          var id = g.getAttribute('data-macc-id');
+          state.selectedId = state.selectedId === id ? '' : id;
+          renderMacc(); renderInspector(); renderRegister();
+        });
+        document.getElementById('maccChart').addEventListener('keydown', function (e) {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          var g = e.target.closest('[data-macc-id]'); if (!g) return;
+          e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        });
+
+        document.getElementById('statusSeg').addEventListener('click', function (e) {
+          var b = e.target.closest('[data-status]'); if (!b) return;
+          state.filters.status = b.getAttribute('data-status'); saveFilters(); renderRegister();
+        });
+        document.getElementById('searchInput').addEventListener('input', function (e) { state.filters.search = e.target.value; saveFilters(); renderRegister(); });
+        document.getElementById('leverFilter').addEventListener('change', function (e) { state.filters.lever = e.target.value; saveFilters(); renderRegister(); });
+        document.getElementById('scopeFilter').addEventListener('change', function (e) { state.filters.scope = e.target.value; saveFilters(); renderRegister(); });
+        document.getElementById('activeFilterTagsBar').addEventListener('click', function (e) {
+          if (e.target.closest('#btnClearAllFilters')) { clearAllFilters(); return; }
+          var r = e.target.closest('[data-remove-filter]'); if (!r) return;
+          var k = r.getAttribute('data-remove-filter');
+          state.filters[k] = k === 'search' ? '' : 'ALL';
+          renderLeverFilter(); saveFilters(); renderRegister();
+        });
+
+        document.addEventListener('click', function (e) {
+          var t;
+          if ((t = e.target.closest('[data-select]'))) {
+            var id = t.getAttribute('data-select');
+            state.selectedId = state.selectedId === id ? '' : id;
+            renderMacc(); renderInspector(); renderRegister();
+            if (state.selectedId) document.getElementById('maccChart').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          else if ((t = e.target.closest('[data-edit]'))) openInitiative(t.getAttribute('data-edit'));
+          else if ((t = e.target.closest('[data-delete]'))) { if (!t.disabled) deleteInitiative(t.getAttribute('data-delete')); }
+          else if ((t = e.target.closest('[data-launch]'))) openLaunch(t.getAttribute('data-launch'));
+          else if ((t = e.target.closest('[data-approve]'))) approveInitiative(t.getAttribute('data-approve'));
+          else if ((t = e.target.closest('[data-empty-new]'))) openInitiative('');
+          else if ((t = e.target.closest('[data-close-dialog]'))) closeDialog(t.getAttribute('data-close-dialog'));
+          else if ((t = e.target.closest('[data-ai-q]'))) openAi(t.getAttribute('data-ai-q'));
+        });
+
+        document.getElementById('rapiderConfirmCancelBtn').addEventListener('click', function () { confirmHandler = null; closeDialog('confirmDialog'); });
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          var btn = this;
+          if (btn.disabled) return;
+          btn.disabled = true;
+          var fn = confirmHandler; confirmHandler = null;
+          try { if (fn) await fn(); } finally { btn.disabled = false; closeDialog('confirmDialog'); }
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          try {
+            window.rapiderApi.on('RECORD_UPDATED', function (p) { if (p && /IndAbatementInitiative|ApmProject|OpsSupplierProfile|IndGhgCalculationEntry/.test(String(p.entity || ''))) load(); });
+            window.rapiderApi.on('RECORD_CREATED', function (p) { if (p && /IndGhgCalculationEntry|ApmProject/.test(String(p.entity || ''))) load(); });
+          } catch (_) {}
+        }
+        window.addEventListener('storage', function () { renderAuditor(); });
+      }
+
+      /* ---------- data loading ---------- */
+      function hydratePreview() {
+        state.live = false;
+        state.periods = PREVIEW_SEED.periods.slice();
+        state.initiatives = PREVIEW_SEED.initiatives.map(function (x) { return Object.assign({}, x); });
+        state.projects = PREVIEW_SEED.projects.slice();
+        state.locations = PREVIEW_SEED.locations.slice();
+        state.suppliers = PREVIEW_SEED.suppliers.map(function (x) { return Object.assign({}, x); });
+        state.bills = PREVIEW_SEED.bills.slice();
+        state.surveys = PREVIEW_SEED.surveys.slice();
+        state.activities = PREVIEW_SEED.activities.slice();
+        state.entries = PREVIEW_SEED.entries.slice();
+      }
+      async function load() {
+        var a = api();
+        if (a) {
+          try {
+            var res = await Promise.all([
+              a.findSWR('IndEsgReportingPeriod', { order: ['startDate ASC'] }),
+              a.findSWR('IndAbatementInitiative', { order: ['code ASC'] }),
+              a.findSWR('ApmProject', { order: ['name ASC'] }),
+              a.findSWR('HrLocation', { order: ['code ASC'] }),
+              a.findSWR('OpsSupplierProfile', { order: ['supplierCode ASC'] }),
+              a.findSWR('FinSupplierBill', { order: ['billDate DESC'] }),
+              a.findSWR('MktSurvey', { order: ['openAt DESC'] }),
+              a.findSWR('IndActivityRecord', { order: ['referenceNo ASC'] }),
+              a.findSWR('IndGhgCalculationEntry', { order: ['entryNumber ASC'] }),
+              typeof a.countSWR === 'function' ? a.countSWR('IndAbatementInitiative', {}) : Promise.resolve(0)
+            ]);
+            var periods = clean(res[0]);
+            var inits = clean(res[1]);
+            if (periods.length || inits.length) {
+              state.live = true;
+              state.periods = periods.length ? periods : PREVIEW_SEED.periods.slice();
+              state.initiatives = inits;
+              state.projects = clean(res[2]);
+              state.locations = clean(res[3]);
+              state.suppliers = clean(res[4]);
+              state.bills = clean(res[5]);
+              state.surveys = clean(res[6]);
+              state.activities = clean(res[7]);
+              state.entries = clean(res[8]);
+            } else {
+              hydratePreview();
+            }
+          } catch (_) {
+            hydratePreview();
+          }
+        } else {
+          hydratePreview();
+        }
+        if (!state.periodId || !state.periods.some(function (p) { return rid(p) === state.periodId; })) {
+          var fy = state.periods.find(function (p) { return p.code === 'FY2026-ANNUAL'; });
+          state.periodId = fy ? rid(fy) : (state.periods[state.periods.length - 1] ? rid(state.periods[state.periods.length - 1]) : '');
+        }
+        if (state.selectedId && !state.initiatives.some(function (i) { return rid(i) === state.selectedId; })) state.selectedId = '';
+        renderAll();
+      }
+
+      restoreFilters();
+      document.querySelectorAll('#maccScopeSeg button').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-mscope') === state.maccScope); });
+      renderLeverFilter();
+      bind();
+      load();
+    })();
+  </script>
+</body>
+</html>

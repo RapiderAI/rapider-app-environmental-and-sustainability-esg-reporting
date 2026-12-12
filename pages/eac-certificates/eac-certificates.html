@@ -1,0 +1,3033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Renewable EACs &amp; Offsets — Rapider Environmental &amp; Sustainability / ESG Reporting</title>
+  <script src="/assets/js/rapider-components.js" defer></script>
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5641cf;
+      --primary-soft-bg: #f3f0ff;
+      --primary-soft-text: #53389e;
+      --primary-soft-border: #e1dafc;
+      --hero-bg: #252840;
+      --hero-border: #343857;
+      --hero-text: #ffffff;
+      --hero-muted: rgba(255, 255, 255, 0.74);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --line-strong: #d7dce8;
+      --success-text: #1f7a5c;
+      --success-bg: #e7f3ec;
+      --success-border: #c3e4d2;
+      --warning-text: #9a6714;
+      --warning-bg: #fff2e2;
+      --warning-border: #f5dbb2;
+      --danger-text: #b43b52;
+      --danger-bg: #fbecee;
+      --danger-border: #f3cbd3;
+      --danger-solid: #c93b55;
+      --danger-solid-hover: #af2e46;
+      --info-text: #2e6699;
+      --info-bg: #e9f1fb;
+      --info-border: #cfe0f5;
+      --neutral-text: #59647a;
+      --neutral-bg: #f1f3f8;
+      --scope2-color: #6854df;
+      --removal-color: #1f7a5c;
+      --radius-card: 14px;
+      --radius-btn: 9px;
+      --radius-tag: 5px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html.dark, body.dark {
+      --canvas: #121521;
+      --card: #1a1e2e;
+      --subtle: #20253a;
+      --ink: #eef2ff;
+      --muted: #9aa6c1;
+      --line: #2a314a;
+      --line-strong: #37405f;
+      --primary-soft-bg: rgba(104, 84, 223, 0.18);
+      --primary-soft-text: #cbc2ff;
+      --primary-soft-border: rgba(104, 84, 223, 0.36);
+      --success-bg: rgba(31, 122, 92, 0.2);
+      --success-text: #6ee7b7;
+      --success-border: rgba(31, 122, 92, 0.45);
+      --warning-bg: rgba(154, 103, 20, 0.22);
+      --warning-text: #fcd34d;
+      --warning-border: rgba(154, 103, 20, 0.45);
+      --danger-bg: rgba(180, 59, 82, 0.22);
+      --danger-text: #fda4af;
+      --danger-border: rgba(180, 59, 82, 0.45);
+      --info-bg: rgba(46, 102, 153, 0.22);
+      --info-text: #93c5fd;
+      --info-border: rgba(46, 102, 153, 0.45);
+      --neutral-bg: #252b41;
+      --neutral-text: #c1cbe0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tnum { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Host-Safe 2-Column Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+      background: var(--canvas);
+      transition: grid-template-columns 0.18s ease;
+    }
+    .shell.sidebar-collapsed {
+      grid-template-columns: 68px minmax(0, 1fr);
+    }
+
+    /* Collapsible Suite Left Sidebar */
+    aside.sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 4px 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    button.brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: left;
+      min-width: 0;
+      flex: 1;
+      font-family: inherit;
+    }
+    button.brand:hover { background: var(--subtle); }
+    .suite-icon-container {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .suite-expand-icon { display: none; }
+    aside.sidebar.sidebar-collapsed .suite-icon-container:hover .suite-logo-svg { display: none; }
+    aside.sidebar.sidebar-collapsed .suite-icon-container:hover .suite-expand-icon { display: inline-flex; }
+    .suite-meta { display: flex; flex-direction: column; min-width: 0; }
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .suite-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .sidebar-collapse-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sidebar-collapse-btn:hover { color: var(--ink); background: var(--subtle); }
+    aside.sidebar.sidebar-collapsed .suite-meta,
+    aside.sidebar.sidebar-collapsed .sidebar-collapse-btn,
+    aside.sidebar.sidebar-collapsed .nav-section-title,
+    aside.sidebar.sidebar-collapsed .sidebar-label,
+    aside.sidebar.sidebar-collapsed .sidebar-footer-text {
+      display: none !important;
+    }
+    aside.sidebar.sidebar-collapsed .brand-row { justify-content: center; padding-left: 0; padding-right: 0; }
+    aside.sidebar.sidebar-collapsed .nav-link { justify-content: center; padding: 9px; }
+
+    .nav-section { margin-bottom: 16px; }
+    .nav-section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #5b657d;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .nav-link:hover { background: var(--subtle); color: var(--ink); }
+    .nav-link.active {
+      background: var(--primary-soft-bg);
+      color: var(--primary-soft-text);
+      font-weight: 600;
+    }
+    .nav-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success-text); flex-shrink: 0; }
+    .shade { display: none; position: fixed; inset: 0; background: rgba(23, 33, 55, 0.42); z-index: 25; }
+
+    /* Main Content Canvas */
+    main { min-width: 0; width: 100%; box-sizing: border-box; background: var(--canvas); }
+    .page { width: 100%; max-width: 1520px; margin: 0 auto; padding: 28px 32px 48px; box-sizing: border-box; }
+
+    /* Auditor Read-Only Banner */
+    .auditor-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+      font-size: 12.5px;
+    }
+    .auditor-banner.show { display: flex; }
+    body.auditor-mode [data-write] { display: none !important; }
+
+    /* Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .head-left { min-width: 0; flex: 1 1 360px; }
+    .eyebrow-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    h1.page-title {
+      margin: 0 0 6px;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.9px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .subtitle { margin: 0; font-size: 14px; color: var(--muted); max-width: 780px; }
+    .head-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .mobile-menu {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Controls & Buttons */
+    .control-select, .control-input, .control-textarea {
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .control-select, .control-input { height: 36px; padding: 0 11px; font-weight: 500; }
+    .control-select.sm, .control-input.sm { height: 34px; font-size: 12.5px; }
+    .control-textarea { padding: 9px 11px; width: 100%; resize: vertical; min-height: 68px; }
+    .control-input:focus, .control-select:focus, .control-textarea:focus {
+      outline: 2px solid var(--primary-soft-border);
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:hover { background: var(--subtle); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn.sm { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 7px; }
+    .btn.xs { height: 26px; padding: 0 8px; font-size: 11.5px; border-radius: 6px; }
+    .btn.icon-only { width: 30px; padding: 0; }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+    .btn.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn.danger {
+      background: var(--danger-solid);
+      border-color: var(--danger-solid);
+      color: #ffffff !important;
+    }
+    .btn.danger:hover { background: var(--danger-solid-hover); border-color: var(--danger-solid-hover); }
+    .btn.danger-outline {
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+      background: var(--card);
+    }
+    .btn.danger-outline:hover { background: var(--danger-bg); }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+    .tag-primary { background: var(--primary-soft-bg); color: var(--primary-soft-text); border-color: var(--primary-soft-border); }
+    .tag-success { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+    .tag-warning { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+    .tag-info { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral-text); border-color: var(--line); }
+    .tag-dark { background: rgba(255, 255, 255, 0.14); color: #ffffff; border-color: rgba(255, 255, 255, 0.22); }
+
+    /* Asymmetric Dual-Track Portfolio Hero */
+    .portfolio-hero {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .eac-hero {
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      color: var(--hero-text);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--hero-muted);
+    }
+    .hero-figures {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .hero-stat-label {
+      font-size: 11.5px;
+      color: var(--hero-muted);
+      margin-bottom: 3px;
+    }
+    .hero-stat-val {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+    .hero-stat-val small {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--hero-muted);
+      margin-left: 3px;
+    }
+    .hero-stat-sub {
+      font-size: 11.5px;
+      color: var(--hero-muted);
+      margin-top: 3px;
+    }
+
+    .alloc-track-bar {
+      height: 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      display: flex;
+    }
+    .alloc-seg-retired { background: #34d399; height: 100%; }
+    .alloc-seg-allocated { background: #8b7cf6; height: 100%; }
+    .alloc-seg-avail { background: rgba(255, 255, 255, 0.25); height: 100%; }
+
+    .hero-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--hero-muted);
+    }
+    .legend-items { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+    .dual-scope2-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+    }
+    .dual-scope2-pair { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .dual-scope2-link {
+      color: #d8d1ff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .dual-scope2-link:hover { text-decoration: underline; }
+
+    /* Non-Netted Voluntary Removals Hero Card */
+    .removal-hero {
+      background: var(--card);
+      border: 1px solid var(--success-border);
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .rem-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .rem-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--success-text);
+    }
+    .rem-big-val {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.7px;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-top: 4px;
+    }
+    .rem-big-val small { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .rem-guardrail-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .rem-split {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    /* Facility Meter Matching Section */
+    .meter-match-section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .section-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+    }
+    .section-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .meter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .meter-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .meter-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .meter-loc-code {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-soft-text);
+      letter-spacing: 0.04em;
+    }
+    .meter-loc-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+    .meter-region {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .meter-bar {
+      height: 8px;
+      border-radius: 5px;
+      background: var(--line-strong);
+      overflow: hidden;
+      display: flex;
+    }
+    .meter-bar-fill { background: var(--primary); height: 100%; }
+    .meter-bar-alloc { background: var(--info-text); height: 100%; }
+    .meter-nums {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .meter-nums strong { color: var(--ink); }
+    .ledger-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line-strong);
+    }
+    .ledger-chip-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 11.5px;
+    }
+    .ledger-chip-link:hover { border-color: var(--primary); background: var(--primary-soft-bg); }
+    .ledger-chip-ref { font-weight: 700; color: var(--primary); }
+
+    /* Dual-Track Registry Panel */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .track-tabs {
+      display: inline-flex;
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .track-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .track-tab.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.08);
+    }
+    .track-pill {
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      background: var(--neutral-bg);
+      color: var(--neutral-text);
+    }
+    .track-tab.active .track-pill {
+      background: var(--primary-soft-bg);
+      color: var(--primary-soft-text);
+    }
+
+    .track-callout {
+      padding: 11px 18px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      background: var(--subtle);
+      color: var(--muted);
+    }
+    .track-callout.removal-mode {
+      background: var(--success-bg);
+      border-bottom-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    /* Filter Toolbar & Active Tags */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .ds-search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 250px;
+      min-width: 210px;
+      height: 36px;
+      padding: 0 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      background: var(--card);
+    }
+    .ds-search-box svg { color: var(--muted); flex-shrink: 0; }
+    .ds-search-box input {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .active-tags-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 18px;
+      background: var(--subtle);
+      border-bottom: 1px solid var(--line);
+    }
+    .active-tags-bar.show { display: flex; }
+    .active-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft-bg);
+      border: 1px solid var(--primary-soft-border);
+      color: var(--primary-soft-text);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .clear-all-btn {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .clear-all-btn:hover { text-decoration: underline; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; width: 100%; }
+    table.ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.ds-table th {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 11px 14px;
+      background: var(--subtle);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    table.ds-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+      font-size: 13px;
+    }
+    table.ds-table tbody tr:hover { background: var(--subtle); }
+    table.ds-table tbody tr:last-child td { border-bottom: 0; }
+
+    .primary-id-link {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .primary-id-link:hover { text-decoration: underline; }
+    .cell-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .registry-link {
+      color: var(--info-text);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .registry-link:hover { text-decoration: underline; }
+
+    .prog-wrap {
+      min-width: 145px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .prog-bar {
+      height: 7px;
+      border-radius: 4px;
+      background: var(--neutral-bg);
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+    .prog-fill.full { background: var(--success-text); }
+    .prog-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .actions-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      display: none;
+      padding: 42px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .empty-state.show { display: block; }
+    .empty-state h3 { margin: 0 0 6px; font-size: 15px; color: var(--ink); }
+    .empty-state p { margin: 0 0 14px; font-size: 13px; }
+
+    /* Dialogs */
+    dialog.modal {
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      padding: 0;
+      width: min(680px, calc(100vw - 28px));
+      max-height: calc(100vh - 36px);
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(23, 33, 55, 0.24);
+    }
+    dialog.modal.narrow { width: min(460px, calc(100vw - 28px)); }
+    dialog.modal::backdrop { background: rgba(23, 33, 55, 0.48); }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .modal-head h2 { margin: 0; font-size: 16.5px; font-weight: 700; letter-spacing: -0.2px; }
+    .modal-head p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+    .modal-body { padding: 18px 20px; overflow-y: auto; max-height: calc(100vh - 190px); }
+    .modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      background: var(--subtle);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .field-hint { font-size: 11.5px; color: var(--muted); }
+
+    .guard-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .guard-box.success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+    .impact-preview {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--primary-soft-border);
+      background: var(--primary-soft-bg);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .impact-preview small { display: block; font-size: 11px; color: var(--primary-soft-text); }
+    .impact-preview strong { font-size: 14px; color: var(--ink); }
+
+    .detail-kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kv-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--subtle);
+    }
+    .kv-box small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .kv-box strong { font-size: 13px; color: var(--ink); }
+
+    /* AI Modal */
+    .ai-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .ai-chip {
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .ai-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft-bg); }
+    .ai-answer { display: flex; flex-direction: column; gap: 10px; }
+    .ai-prompt {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .ai-item {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--subtle);
+      font-size: 12.5px;
+    }
+    .ai-item .cite { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    /* Toast Rack */
+    .toast-rack { position: fixed; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 8px; z-index: 90; }
+    .toast {
+      min-width: 240px;
+      max-width: 400px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(23, 33, 55, 0.25);
+    }
+    .toast.success { background: #1f6b52; }
+    .toast.error { background: var(--danger-solid); }
+    .toast.warning { background: #8a5d12; }
+
+    @media (max-width: 1180px) {
+      .portfolio-hero { grid-template-columns: 1fr; }
+      .meter-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .shell { grid-template-columns: minmax(0, 1fr); }
+      aside.sidebar { position: fixed; left: 0; top: 0; width: 240px; transform: translateX(-100%); transition: transform 0.2s ease; }
+      .shell.mobile-nav-open aside.sidebar { transform: translateX(0); }
+      .shell.mobile-nav-open .shade { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 20px 16px 40px; }
+      .hero-figures, .meter-grid, .form-grid, .impact-preview, .detail-kv-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="appShell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" data-action="expand-sidebar" title="ESG Reporting">
+          <span class="suite-icon-container" aria-hidden="true">
+            <svg class="suite-logo-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            <svg class="suite-expand-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
+          <span class="suite-meta">
+            <span class="suite-title">ESG Reporting</span>
+            <span class="suite-sub">IND · Carbon Ledger</span>
+          </span>
+        </button>
+        <button type="button" class="sidebar-collapse-btn" data-action="collapse-sidebar" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+
+      <nav aria-label="Primary sections">
+        <div class="nav-section">
+          <div class="nav-section-title">Overview</div>
+          <div class="nav-list">
+            <a href="#/esg-dashboard" class="nav-link" data-route="esg-dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span class="sidebar-label">Climate &amp; ESG Command</span>
+            </a>
+            <a href="#/ghg-ledger" class="nav-link" data-route="ghg-ledger">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span class="sidebar-label">GHG Emissions Ledger</span>
+            </a>
+            <a href="#/activity-ingestion" class="nav-link" data-route="activity-ingestion">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span class="sidebar-label">Activity &amp; Spend Feeds</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Disclosures &amp; Targets</div>
+          <div class="nav-list">
+            <a href="#/esg-metrics" class="nav-link" data-route="esg-metrics">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span class="sidebar-label">E, S &amp; G Metric Hub</span>
+            </a>
+            <a href="#/disclosure-hub" class="nav-link" data-route="disclosure-hub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span class="sidebar-label">CSRD / ISSB Disclosures</span>
+            </a>
+            <a href="#/decarbonization-plan" class="nav-link" data-route="decarbonization-plan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+              <span class="sidebar-label">Net-Zero &amp; Abatement</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Governance</div>
+          <div class="nav-list">
+            <a href="#/emission-factors" class="nav-link" data-route="emission-factors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <span class="sidebar-label">Emission Factor Library</span>
+            </a>
+            <a href="#/eac-certificates" class="nav-link active" data-route="eac-certificates" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+              <span class="sidebar-label">Renewable EACs &amp; Offsets</span>
+            </a>
+            <a href="#/reporting-periods" class="nav-link" data-route="reporting-periods">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span class="sidebar-label">Boundaries &amp; Assurance</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="sidebar-footer-text" id="sidebarPeriodText">FY2026-ANNUAL · Dual Scope 2</span>
+      </div>
+    </aside>
+
+    <div class="shade" data-action="close-menu"></div>
+
+    <main id="main-content" style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <div class="auditor-banner" id="auditorBanner" role="status">
+          <span><strong>External Assurance Read-Only Mode (EsgExternalAuditor):</strong> Certificate registration, facility MWh allocation, retirement mutations, and deletions are locked. Registry links, Dual Scope 2 math, and lineage inspection remain active.</span>
+          <a href="#/reporting-periods" class="btn sm">Manage in Boundaries &amp; Assurance</a>
+        </div>
+
+        <header class="page-head">
+          <div class="head-left">
+            <div class="eyebrow-row">
+              <button type="button" class="mobile-menu" data-action="menu" aria-label="Open navigation">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              </button>
+              <span class="eyebrow">IND SUITE · CONTRACTUAL ENERGY INSTRUMENTS &amp; VOLUNTARY REMOVALS</span>
+              <span class="tag tag-neutral" id="periodHeaderBadge">FY2026-ANNUAL · DUAL SCOPE 2</span>
+              <span class="tag tag-success">GHG Protocol Non-Netting Active</span>
+            </div>
+            <h1 class="page-title">Renewable EACs &amp; Offsets</h1>
+            <p class="subtitle">Track Scope 2 contractual renewable instruments matched to facility electricity meters, strictly separated from non-netted voluntary carbon removal retirements.</p>
+          </div>
+
+          <div class="head-actions">
+            <select id="periodSelect" class="control-select" aria-label="Select ESG reporting period"></select>
+            <button type="button" id="btnAskRapider" class="btn" data-action="ai">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" id="btnRegisterCert" class="btn primary" data-write style="color: #ffffff !important;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Register Certificate</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Asymmetric Dual-Track Portfolio Hero -->
+        <section class="portfolio-hero" aria-label="Dual-track EAC and voluntary removal summary">
+          <div class="eac-hero">
+            <div class="hero-top">
+              <div>
+                <div class="hero-eyebrow">Track 1 · Scope 2 Contractual Renewable Portfolio (MWh)</div>
+              </div>
+              <span class="tag tag-dark" id="heroEacCountBadge">4 Instruments</span>
+            </div>
+
+            <div class="hero-figures">
+              <div>
+                <div class="hero-stat-label">Contractual Volume</div>
+                <div class="hero-stat-val tnum" id="heroTotalMwh">0.00 <small>MWh</small></div>
+                <div class="hero-stat-sub" id="heroInstrumentBreakdown">REC · GO · I-REC · VPPA</div>
+              </div>
+              <div>
+                <div class="hero-stat-label">Allocated &amp; Retired</div>
+                <div class="hero-stat-val tnum" id="heroMatchedMwh">0.00 <small>MWh</small></div>
+                <div class="hero-stat-sub tnum" id="heroRetiredSub">0.0% matched</div>
+              </div>
+              <div>
+                <div class="hero-stat-label">Unallocated Headroom</div>
+                <div class="hero-stat-val tnum" id="heroAvailMwh">0.00 <small>MWh</small></div>
+                <div class="hero-stat-sub" id="heroAvailSub">Available to match uncovered load</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="alloc-track-bar" aria-label="Contractual MWh allocation breakdown">
+                <div class="alloc-seg-retired" id="barSegRetired" style="width:0%"></div>
+                <div class="alloc-seg-allocated" id="barSegAllocated" style="width:0%"></div>
+                <div class="alloc-seg-avail" id="barSegAvail" style="width:0%"></div>
+              </div>
+              <div class="hero-legend" style="margin-top:7px;">
+                <div class="legend-items">
+                  <span class="legend-item"><span class="legend-dot" style="background:#34d399;"></span><span id="legRetiredText">Retired: 0 MWh</span></span>
+                  <span class="legend-item"><span class="legend-dot" style="background:#8b7cf6;"></span><span id="legAllocText">Allocated: 0 MWh</span></span>
+                  <span class="legend-item"><span class="legend-dot" style="background:rgba(255,255,255,0.35);"></span><span id="legAvailText">Unallocated: 0 MWh</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dual-scope2-strip">
+              <div class="dual-scope2-pair tnum" id="dualScope2Summary">
+                <span><strong>Dual Scope 2:</strong> Location-Based <strong>0.00 tCO2e</strong> vs Market-Based <strong>0.00 tCO2e</strong></span>
+              </div>
+              <a href="#/ghg-ledger" class="dual-scope2-link">Inspect in GHG Ledger &rarr;</a>
+            </div>
+          </div>
+
+          <div class="removal-hero">
+            <div>
+              <div class="rem-head">
+                <div>
+                  <div class="rem-title">Track 2 · Voluntary Carbon Removals (Non-Netted)</div>
+                  <div class="rem-big-val tnum" id="heroRemovalTonnes">0.00 <small>tCO2e</small></div>
+                </div>
+                <span class="tag tag-success" id="heroRemovalCountBadge">0 Batches</span>
+              </div>
+              <div class="rem-split tnum" id="heroRemovalBreakdown" style="margin-top:8px;">
+                <span>Biochar &amp; DAC verified neutralization portfolio</span>
+              </div>
+            </div>
+
+            <div class="rem-guardrail-box">
+              <strong>GHG Protocol &amp; SBTi Guardrail:</strong> <strong>0.00 tCO2e</strong> deducted from Gross Scope 1, 2, or 3 totals. Removal instruments are blocked from Scope 2 meter allocation.
+            </div>
+
+            <div class="rem-split">
+              <span id="heroRemovalStatusNote">Biochar RETIRED · DAC ALLOCATED</span>
+              <button type="button" class="btn sm" id="btnJumpRemovals">Open Removal Registry</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Facility Electricity Meter Matching (#194 Utility Feeds) -->
+        <section class="meter-match-section" aria-label="Facility electricity meter matching">
+          <div class="section-head-row">
+            <div>
+              <h2 class="section-title">Facility Electricity Meter Matching (#194 Utility Feeds)</h2>
+              <p class="section-sub">Pair contractual EACs to site electricity consumption without mutating Location-Based grid averages.</p>
+            </div>
+            <span class="tag tag-primary tnum" id="meterCoverageBadge">0 / 0 MWh Covered</span>
+          </div>
+          <div class="meter-grid" id="meterGrid"></div>
+        </section>
+
+        <!-- Dual-Track Segmented Registry Panel -->
+        <section class="panel" aria-label="Renewable certificates and carbon removals registry">
+          <div class="panel-head">
+            <div class="track-tabs" id="trackTabs" role="tablist" aria-label="Instrument tracks">
+              <button type="button" class="track-tab active" role="tab" aria-selected="true" data-track="EAC_SCOPE2">
+                <span>Scope 2 Market Instruments (REC · GO · I-REC · VPPA)</span>
+                <span class="track-pill tnum" id="tabPillEac">0</span>
+              </button>
+              <button type="button" class="track-tab" role="tab" aria-selected="false" data-track="CARBON_REMOVAL">
+                <span>Voluntary Carbon Removals (Non-Netted)</span>
+                <span class="track-pill tnum" id="tabPillRem">0</span>
+              </button>
+            </div>
+            <div style="font-size:12px;color:var(--muted);" id="showingCountLabel">Showing 0 instruments</div>
+          </div>
+
+          <div class="track-callout" id="trackCallout">
+            <span><strong>Scope 2 Quality Criteria:</strong> Allocated MWh cannot exceed certificate volume. Retiring certificates updates only <code>MARKET_BASED</code> ledger rows; <code>LOCATION_BASED</code> stays fixed on grid averages.</span>
+            <span class="tag tag-info">Invariant: allocatedQuantity &le; totalMwhOrTonnes</span>
+          </div>
+
+          <div class="toolbar">
+            <div class="ds-search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <label class="sr-only" for="searchInput">Search certificates</label>
+              <input id="searchInput" type="search" placeholder="Search serial number, generation tech, facility code, or registry..." />
+            </div>
+
+            <select id="filterType" class="control-select sm" aria-label="Filter by instrument type">
+              <option value="ALL">All Types</option>
+            </select>
+
+            <select id="filterTech" class="control-select sm" aria-label="Filter by technology">
+              <option value="ALL">All Technologies</option>
+            </select>
+
+            <select id="filterStatus" class="control-select sm" aria-label="Filter by retirement status">
+              <option value="ALL">All States</option>
+              <option value="AVAILABLE">AVAILABLE</option>
+              <option value="ALLOCATED">ALLOCATED</option>
+              <option value="RETIRED">RETIRED</option>
+            </select>
+
+            <select id="filterLocation" class="control-select sm" aria-label="Filter by facility">
+              <option value="ALL">All Facilities</option>
+            </select>
+          </div>
+
+          <div class="active-tags-bar" id="activeFilterTagsBar" aria-label="Active filters">
+            <span class="active-label">Active:</span>
+            <div id="activeFilterChips" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"></div>
+            <button type="button" class="clear-all-btn" id="btnClearAllFilters">Clear all</button>
+          </div>
+
+          <!-- Track 1 Table: Scope 2 Market Instruments -->
+          <div class="table-wrap" id="eacTableWrap">
+            <table class="ds-table" id="eacTable">
+              <thead>
+                <tr>
+                  <th>Certificate Serial &amp; Registry</th>
+                  <th>Instrument &amp; Tech</th>
+                  <th>Vintage</th>
+                  <th>Allocation &amp; Headroom (MWh)</th>
+                  <th>Facility Meter &amp; Scope 2 Link</th>
+                  <th>Retirement State</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="eacTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Track 2 Table: Voluntary Carbon Removals (Non-Netted) -->
+          <div class="table-wrap" id="removalTableWrap" style="display:none;">
+            <table class="ds-table" id="removalTable">
+              <thead>
+                <tr>
+                  <th>Removal Batch Serial</th>
+                  <th>Pathway &amp; Verification</th>
+                  <th>Vintage</th>
+                  <th>Neutralization Volume (tCO2e)</th>
+                  <th>Scope Boundary &amp; Non-Netting</th>
+                  <th>Retirement Proof</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="removalTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <h3>No instruments match the active filters</h3>
+            <p>Adjust your search terms or clear active track filters to view registered EACs and removals.</p>
+            <button type="button" class="btn sm" id="btnEmptyReset">Clear all filters</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal 1: Register / Edit Certificate -->
+  <dialog class="modal" id="certModal" aria-labelledby="certModalTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="certModalTitle">Register Certificate / Removal Batch</h2>
+        <p id="certModalSub">Log a Scope 2 EAC (REC, GO, I-REC, VPPA) or non-netted Carbon Removal certificate.</p>
+      </div>
+      <button type="button" class="btn icon-only sm" data-close-dialog="certModal" aria-label="Close modal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <form id="certForm">
+      <div class="modal-body">
+        <div class="guard-box success" id="certNonNettingNote" style="display:none;">
+          <strong>Non-Netting Carbon Removal Invariant:</strong> Voluntary removals (<code>BIOCHAR</code> / <code>DAC</code>) are tracked outside Scope 1, 2, and 3 gross footprints and cannot be allocated to electricity meters.
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fSerial">Certificate Serial</label>
+            <input id="fSerial" class="control-input" type="text" required placeholder="e.g. ERCOT-REC-2026-992104" />
+          </div>
+          <div class="field">
+            <label for="fInstrumentType">Instrument Type</label>
+            <select id="fInstrumentType" class="control-select" required>
+              <option value="REC">REC (Renewable Energy Certificate)</option>
+              <option value="GUARANTEE_OF_ORIGIN">GUARANTEE_OF_ORIGIN (EECS GO)</option>
+              <option value="I_REC">I_REC (International REC)</option>
+              <option value="VPPA">VPPA (Virtual Power Purchase Agreement)</option>
+              <option value="CARBON_REMOVAL_OFFSET">CARBON_REMOVAL_OFFSET (Non-Netted)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fTech">Generation Tech / Removal Pathway</label>
+            <select id="fTech" class="control-select" required></select>
+          </div>
+          <div class="field">
+            <label for="fVintage">Vintage Year</label>
+            <input id="fVintage" class="control-input tnum" type="number" min="2020" max="2035" required value="2026" />
+          </div>
+          <div class="field">
+            <label for="fTotalQty" id="fTotalQtyLabel">Total Volume (MWh)</label>
+            <input id="fTotalQty" class="control-input tnum" type="number" step="0.01" min="0.01" required />
+          </div>
+          <div class="field">
+            <label for="fAllocQty" id="fAllocQtyLabel">Allocated Quantity (MWh)</label>
+            <input id="fAllocQty" class="control-input tnum" type="number" step="0.01" min="0" value="0" required />
+            <span class="field-hint">Must not exceed total volume.</span>
+          </div>
+          <div class="field">
+            <label for="fLocation">Facility Attribution (HrLocation)</label>
+            <select id="fLocation" class="control-select"></select>
+          </div>
+          <div class="field">
+            <label for="fPeriod">Reporting Period</label>
+            <select id="fPeriod" class="control-select" required></select>
+          </div>
+          <div class="field">
+            <label for="fRetireStatus">Retirement Status</label>
+            <select id="fRetireStatus" class="control-select" required>
+              <option value="AVAILABLE">AVAILABLE</option>
+              <option value="ALLOCATED">ALLOCATED</option>
+              <option value="RETIRED">RETIRED</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fRegistryUrl">Registry Verification URL</label>
+            <input id="fRegistryUrl" class="control-input" type="url" required placeholder="https://ercot-mrets.org/retirements/..." />
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-dialog="certModal">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSaveCert" style="color: #ffffff !important;">Save Certificate</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal 2: Allocate / Retire MWh to Facility Electricity -->
+  <dialog class="modal" id="allocateModal" aria-labelledby="allocModalTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="allocModalTitle">Allocate &amp; Retire EAC to Facility Electricity</h2>
+        <p id="allocModalSub">Match unallocated MWh against #194 facility electricity load and update Market-Based Scope 2.</p>
+      </div>
+      <button type="button" class="btn icon-only sm" data-close-dialog="allocateModal" aria-label="Close modal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <form id="allocateForm">
+      <div class="modal-body">
+        <div class="guard-box" id="allocCommandMeta">
+          Command: <strong>ind.esg.allocateEnergyCertificate</strong> &middot; Idempotent guarded execution
+        </div>
+
+        <div class="detail-kv-grid">
+          <div class="kv-box">
+            <small>Selected Instrument</small>
+            <strong id="allocCertLabel">-</strong>
+          </div>
+          <div class="kv-box">
+            <small>Available Unallocated Headroom</small>
+            <strong class="tnum" id="allocHeadroomLabel">0.00 MWh</strong>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="allocTargetLoc">Target Facility Electricity Meter</label>
+            <select id="allocTargetLoc" class="control-select" required></select>
+          </div>
+          <div class="field">
+            <label for="allocMwh">MWh to Allocate</label>
+            <input id="allocMwh" class="control-input tnum" type="number" step="0.01" min="0.01" required />
+            <span class="field-hint" id="allocUncoveredHint">Uncovered load: 0.00 MWh</span>
+          </div>
+          <div class="field full">
+            <label for="allocRegistryUrl">Retirement Registry Proof URL</label>
+            <input id="allocRegistryUrl" class="control-input" type="url" required />
+          </div>
+          <div class="field full">
+            <label style="display:flex;align-items:center;gap:8px;text-transform:none;font-size:13px;color:var(--ink);cursor:pointer;">
+              <input id="allocRetireCheck" type="checkbox" checked />
+              <span>Formally retire allocated MWh on registry (locks Scope 2 claim)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="impact-preview tnum" id="allocImpactPreview">
+          <div>
+            <small>Location-Based Scope 2 (Unchanged · AC-2)</small>
+            <strong id="prevLocCo2">0.00 tCO2e</strong>
+          </div>
+          <div>
+            <small>Market-Based Scope 2 (After Allocation)</small>
+            <strong id="prevMktCo2">0.00 tCO2e</strong>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-dialog="allocateModal">Cancel</button>
+        <button type="submit" class="btn primary" id="btnConfirmAllocate" style="color: #ffffff !important;">Allocate &amp; Recompute Scope 2</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal 3: Certificate Audit & Registry Proof -->
+  <dialog class="modal" id="certDetailModal" aria-labelledby="detailModalTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="detailModalTitle">Certificate Audit &amp; Registry Proof</h2>
+        <p id="detailModalSub">Immutable serial, retirement proof, and GHG Protocol Scope 2 / removal classification.</p>
+      </div>
+      <button type="button" class="btn icon-only sm" data-close-dialog="certDetailModal" aria-label="Close modal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="certDetailBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn" data-close-dialog="certDetailModal">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Modal 4: Grounded Ask Rapider (projectChannelMessage) -->
+  <dialog class="modal" id="aiModal" aria-labelledby="aiModalTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="aiModalTitle">Ask Rapider — EAC &amp; Non-Netting Co-Pilot</h2>
+        <p>Grounded in live IndEnergyAttributeCertificate, #194 electricity meters, and Dual Scope 2 ledger rows.</p>
+      </div>
+      <button type="button" class="btn icon-only sm" data-close-dialog="aiModal" aria-label="Close modal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="ai-chips">
+        <button type="button" class="ai-chip" data-ai-q="vppa">Model VPPA-TX-SOLAR-2026-004 on Austin 1,700 MWh</button>
+        <button type="button" class="ai-chip" data-ai-q="nonnet">Verify SBTi Non-Netting for 600 tCO2e Removals</button>
+        <button type="button" class="ai-chip" data-ai-q="headroom">Audit All Unallocated Headroom</button>
+      </div>
+      <div class="ai-answer" id="aiAnswerBox"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" data-close-dialog="aiModal">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Modal 5: Custom Confirmation Dialog -->
+  <dialog class="modal narrow" id="confirmDialog" aria-labelledby="confirmTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="confirmTitle">Confirm Action</h2>
+      </div>
+      <button type="button" class="btn icon-only sm" id="rapiderConfirmCloseX" data-close-dialog="confirmDialog" aria-label="Close dialog">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p id="confirmMessage" style="margin:0;font-size:13.5px;color:var(--ink);"></p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="rapiderConfirmCancelBtn">Cancel</button>
+      <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+    </div>
+  </dialog>
+
+  <div class="toast-rack" id="toastRack" aria-live="polite"></div>
+
+  <script data-collapsible-sidebar>
+    (function () {
+      var SIDEBAR_KEY = 'rapider_sidebar_collapsed';
+      var sidebar = document.getElementById('suiteSidebar');
+      var shell = document.getElementById('appShell');
+
+      function applyCollapsed(collapsed) {
+        if (!sidebar || !shell) return;
+        sidebar.classList.toggle('sidebar-collapsed', collapsed);
+        shell.classList.toggle('sidebar-collapsed', collapsed);
+        try { localStorage.setItem(SIDEBAR_KEY, collapsed ? 'true' : 'false'); } catch (_) {}
+      }
+
+      try {
+        if (localStorage.getItem(SIDEBAR_KEY) === 'true') applyCollapsed(true);
+      } catch (_) {}
+
+      window.addEventListener('click', function (e) {
+        var collapseBtn = e.target.closest('[data-action="collapse-sidebar"]');
+        if (collapseBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          applyCollapsed(true);
+          return;
+        }
+        var expandBtn = e.target.closest('[data-action="expand-sidebar"]');
+        if (expandBtn && sidebar && sidebar.classList.contains('sidebar-collapsed')) {
+          e.preventDefault();
+          e.stopPropagation();
+          applyCollapsed(false);
+          return;
+        }
+        var menuBtn = e.target.closest('[data-action="menu"]');
+        if (menuBtn && shell) {
+          e.preventDefault();
+          shell.classList.toggle('mobile-nav-open');
+          return;
+        }
+        var closeMenu = e.target.closest('[data-action="close-menu"]');
+        if (closeMenu && shell) {
+          shell.classList.remove('mobile-nav-open');
+        }
+      }, true);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var FILTER_KEY = 'esg_eac_certificates_filters';
+
+      var PREVIEW_SEED = {
+        periods: [
+          { id: 'pv-per-fy26', code: 'FY2026-ANNUAL', name: 'FY2026 Corporate Carbon & CSRD Reporting Cycle', gwpStandard: 'IPCC_AR6', status: 'INTERNAL_REVIEW', startDate: '2026-01-01' },
+          { id: 'pv-per-fy26eq', code: 'FY2026-EQSHARE', name: 'FY2026 Equity-Share JV Consolidation View', gwpStandard: 'IPCC_AR6', status: 'DATA_COLLECTION', startDate: '2026-01-01' },
+          { id: 'pv-per-fy25', code: 'FY2025-ANNUAL', name: 'FY2025 Annual Statutory ESG Inventory', gwpStandard: 'IPCC_AR6', status: 'EXTERNAL_ASSURANCE', startDate: '2025-01-01' },
+          { id: 'pv-per-fy24', code: 'FY2024-BASE', name: 'FY2024 SBTi Base Year (Operational Control)', gwpStandard: 'IPCC_AR6', status: 'LOCKED_PUBLISHED', startDate: '2024-01-01' }
+        ],
+        locations: [
+          { id: 'pv-loc-aus', code: 'LOC-AUS-01', name: 'Austin Advanced Manufacturing Plant', region: 'TX (US-ERCOT · High Water-Stress Basin)', city: 'Austin', countryCode: 'US' },
+          { id: 'pv-loc-chi', code: 'LOC-CHI-02', name: 'Chicago Corporate HQ & R&D Center', region: 'IL (US-RFCW)', city: 'Chicago', countryCode: 'US' },
+          { id: 'pv-loc-mun', code: 'LOC-MUN-03', name: 'Munich Robotics Assembly Works', region: 'BY (DE-LU)', city: 'Munich', countryCode: 'DE' },
+          { id: 'pv-loc-mty', code: 'LOC-MTY-04', name: 'Monterrey Powertrain JV Foundry', region: 'NL (MX-NE)', city: 'Monterrey', countryCode: 'MX' },
+          { id: 'pv-loc-sgp', code: 'LOC-SGP-05', name: 'Singapore Logistics & APAC Hub', region: 'SG (SG-EMA)', city: 'Singapore', countryCode: 'SG' }
+        ],
+        certs: [
+          {
+            id: 'pv-eac-ercot-rec',
+            certificateSerial: 'ERCOT-REC-2026-884102',
+            instrumentType: 'REC',
+            generationTech: 'WIND',
+            vintageYear: 2026,
+            totalMwhOrTonnes: 2500,
+            allocatedQuantity: 2500,
+            retirementStatus: 'RETIRED',
+            retirementRegistryUrl: 'https://ercot-mrets.org/retirements/ERCOT-REC-2026-884102',
+            locationId: 'pv-loc-aus',
+            reportingPeriodId: 'pv-per-fy26',
+            status: 'RETIRED',
+            version: 2
+          },
+          {
+            id: 'pv-eac-eecs-go',
+            certificateSerial: 'EECS-GO-DE-2026-44109',
+            instrumentType: 'GUARANTEE_OF_ORIGIN',
+            generationTech: 'HYDRO',
+            vintageYear: 2026,
+            totalMwhOrTonnes: 3000,
+            allocatedQuantity: 2850,
+            retirementStatus: 'RETIRED',
+            retirementRegistryUrl: 'https://uba-hknr.de/registry/EECS-GO-DE-2026-44109',
+            locationId: 'pv-loc-mun',
+            reportingPeriodId: 'pv-per-fy26',
+            status: 'RETIRED',
+            version: 2
+          },
+          {
+            id: 'pv-eac-irec-sg',
+            certificateSerial: 'IREC-SG-2026-109382',
+            instrumentType: 'I_REC',
+            generationTech: 'SOLAR',
+            vintageYear: 2026,
+            totalMwhOrTonnes: 1200,
+            allocatedQuantity: 900,
+            retirementStatus: 'ALLOCATED',
+            retirementRegistryUrl: 'https://evident.global/irec/IREC-SG-2026-109382',
+            locationId: 'pv-loc-sgp',
+            reportingPeriodId: 'pv-per-fy26',
+            status: 'ALLOCATED',
+            version: 1
+          },
+          {
+            id: 'pv-eac-vppa-tx',
+            certificateSerial: 'VPPA-TX-SOLAR-2026-004',
+            instrumentType: 'VPPA',
+            generationTech: 'SOLAR',
+            vintageYear: 2026,
+            totalMwhOrTonnes: 4000,
+            allocatedQuantity: 1800,
+            retirementStatus: 'AVAILABLE',
+            retirementRegistryUrl: 'https://nar-renewables.org/vppa/VPPA-TX-SOLAR-2026-004',
+            locationId: 'pv-loc-chi',
+            reportingPeriodId: 'pv-per-fy26',
+            status: 'AVAILABLE',
+            version: 1
+          },
+          {
+            id: 'pv-rem-biochar',
+            certificateSerial: 'PURO-BIOCHAR-2026-7731',
+            instrumentType: 'CARBON_REMOVAL_OFFSET',
+            generationTech: 'BIOCHAR',
+            vintageYear: 2026,
+            totalMwhOrTonnes: 450,
+            allocatedQuantity: 450,
+            retirementStatus: 'RETIRED',
+            retirementRegistryUrl: 'https://registry.puro.earth/certificates/PURO-BIOCHAR-2026-7731',
+            locationId: 'pv-loc-aus',
+            reportingPeriodId: 'pv-per-fy26',
+            status: 'RETIRED',
+            version: 1
+          },
+          {
+            id: 'pv-rem-dac',
+            certificateSerial: 'CLIMEWORKS-DAC-2026-092',
+            instrumentType: 'CARBON_REMOVAL_OFFSET',
+            generationTech: 'DAC',
+            vintageYear: 2026,
+            totalMwhOrTonnes: 150,
+            allocatedQuantity: 150,
+            retirementStatus: 'ALLOCATED',
+            retirementRegistryUrl: 'https://registry.isometric.com/batches/CLIMEWORKS-DAC-2026-092',
+            locationId: 'pv-loc-mun',
+            reportingPeriodId: 'pv-per-fy26',
+            status: 'ALLOCATED',
+            version: 1
+          }
+        ],
+        activities: [
+          {
+            id: 'pv-act-004',
+            referenceNo: 'ACT-2026-004',
+            reportingPeriodId: 'pv-per-fy26',
+            sourceType: 'UTILITY_APP_194',
+            scope: 'SCOPE_2',
+            rawQuantity: 4200,
+            rawUnit: 'MWh',
+            locationId: 'pv-loc-aus',
+            externalSourceId: 'UB-194-2026-8840',
+            description: 'Austin Plant Purchased Grid Electricity (#194 interval meter M-AUS-E01)',
+            mappingStatus: 'CALCULATED'
+          },
+          {
+            id: 'pv-act-005',
+            referenceNo: 'ACT-2026-005',
+            reportingPeriodId: 'pv-per-fy26',
+            sourceType: 'UTILITY_APP_194',
+            scope: 'SCOPE_2',
+            rawQuantity: 2850,
+            rawUnit: 'MWh',
+            locationId: 'pv-loc-mun',
+            externalSourceId: 'UB-194-2026-9012',
+            description: 'Munich Robotics Assembly Grid Electricity (#194 interval meter M-MUN-E04)',
+            mappingStatus: 'CALCULATED'
+          }
+        ],
+        entries: [
+          {
+            id: 'pv-gce-004',
+            entryNumber: 'GCE-2026-004',
+            reportingPeriodId: 'pv-per-fy26',
+            activityRecordId: 'pv-act-004',
+            emissionFactorId: 'pv-ef-ercot-loc',
+            accountingBasis: 'LOCATION_BASED',
+            normalizedQuantity: 4200,
+            ownershipWeightPct: 100,
+            grossTonnesCo2e: 1568.28,
+            ledgerState: 'POSTED',
+            formulaTraceJson: { factorCode: 'EF-EGRID-ERCOT-LOC-2026', locationCode: 'LOC-AUS-01' }
+          },
+          {
+            id: 'pv-gce-005',
+            entryNumber: 'GCE-2026-005',
+            reportingPeriodId: 'pv-per-fy26',
+            activityRecordId: 'pv-act-004',
+            emissionFactorId: 'pv-ef-ercot-res',
+            eacAllocationId: 'pv-eac-ercot-rec',
+            accountingBasis: 'MARKET_BASED',
+            normalizedQuantity: 4200,
+            ownershipWeightPct: 100,
+            grossTonnesCo2e: 701.42,
+            ledgerState: 'POSTED',
+            formulaTraceJson: { eacSerial: 'ERCOT-REC-2026-884102', eacMwhApplied: 2500, uncoveredMwh: 1700, factorCode: 'EF-EGRID-ERCOT-RES-2026', locationCode: 'LOC-AUS-01' }
+          },
+          {
+            id: 'pv-gce-006',
+            entryNumber: 'GCE-2026-006',
+            reportingPeriodId: 'pv-per-fy26',
+            activityRecordId: 'pv-act-005',
+            emissionFactorId: 'pv-ef-iea-de',
+            accountingBasis: 'LOCATION_BASED',
+            normalizedQuantity: 2850,
+            ownershipWeightPct: 100,
+            grossTonnesCo2e: 994.65,
+            ledgerState: 'POSTED',
+            formulaTraceJson: { factorCode: 'EF-IEA-DE-LOC-2026', locationCode: 'LOC-MUN-03' }
+          },
+          {
+            id: 'pv-gce-007',
+            entryNumber: 'GCE-2026-007',
+            reportingPeriodId: 'pv-per-fy26',
+            activityRecordId: 'pv-act-005',
+            emissionFactorId: 'pv-ef-iea-de',
+            eacAllocationId: 'pv-eac-eecs-go',
+            accountingBasis: 'MARKET_BASED',
+            normalizedQuantity: 2850,
+            ownershipWeightPct: 100,
+            grossTonnesCo2e: 0,
+            ledgerState: 'POSTED',
+            formulaTraceJson: { eacSerial: 'EECS-GO-DE-2026-44109', eacMwhApplied: 2850, uncoveredMwh: 0, factorCode: 'EF-IEA-DE-LOC-2026', locationCode: 'LOC-MUN-03' }
+          }
+        ],
+        factors: [
+          { id: 'pv-ef-ercot-loc', factorCode: 'EF-EGRID-ERCOT-LOC-2026', scope: 'SCOPE_2_LOCATION', totalKgCo2ePerUnit: 373.4, regionCode: 'US-ERCOT', status: 'ACTIVE' },
+          { id: 'pv-ef-ercot-res', factorCode: 'EF-EGRID-ERCOT-RES-2026', scope: 'SCOPE_2_RESIDUAL', totalKgCo2ePerUnit: 412.6, regionCode: 'US-ERCOT', status: 'ACTIVE' },
+          { id: 'pv-ef-iea-de', factorCode: 'EF-IEA-DE-LOC-2026', scope: 'SCOPE_2_LOCATION', totalKgCo2ePerUnit: 349.0, regionCode: 'DE', status: 'ACTIVE' }
+        ]
+      };
+
+      var state = {
+        live: false,
+        certs: [],
+        locations: [],
+        periods: [],
+        activities: [],
+        entries: [],
+        factors: [],
+        activePeriodId: '',
+        activeTrack: 'EAC_SCOPE2',
+        filters: {
+          search: '',
+          instrumentType: 'ALL',
+          tech: 'ALL',
+          status: 'ALL',
+          locationId: 'ALL'
+        },
+        editingId: '',
+        allocatingCertId: ''
+      };
+
+      var confirmCallback = null;
+
+      function api() { return window.rapiderApi || null; }
+      function rid(x) { return x ? (x.id || x._id || '') : ''; }
+      function clean(arr) { return Array.isArray(arr) ? arr.filter(function (x) { return x && x.isDeleted !== true; }) : []; }
+      function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function fmt(v, d) {
+        var dec = typeof d === 'number' ? d : 2;
+        return num(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+      function isRemoval(cert) {
+        return cert && cert.instrumentType === 'CARBON_REMOVAL_OFFSET';
+      }
+      function isAuditor() {
+        try {
+          return sessionStorage.getItem('esg_auditor_mode') === 'true' || sessionStorage.getItem('esg_active_role') === 'EsgExternalAuditor';
+        } catch (_) { return false; }
+      }
+      function clearSwrCache(entityName) {
+        var a = api();
+        if (a && typeof a.clearCache === 'function') {
+          try { a.clearCache(entityName); } catch (_) {}
+        }
+        try {
+          for (var i = sessionStorage.length - 1; i >= 0; i--) {
+            var k = sessionStorage.key(i);
+            if (k && (k.indexOf('swr_find_' + entityName) === 0 || k.indexOf('swr_count_' + entityName) === 0 || (k.indexOf('swr_') === 0 && k.indexOf(entityName) !== -1))) {
+              sessionStorage.removeItem(k);
+            }
+          }
+        } catch (_) {}
+      }
+      function broadcast(evt, payload) {
+        var a = api();
+        if (a && typeof a.broadcast === 'function') {
+          try { a.broadcast(evt, payload); } catch (_) {}
+        }
+      }
+      function toast(msg, type) {
+        var a = api();
+        if (a && typeof a.showNotification === 'function') {
+          try { a.showNotification({ type: type || 'info', message: msg }); return; } catch (_) {}
+        }
+        var rack = document.getElementById('toastRack');
+        var el = document.createElement('div');
+        el.className = 'toast ' + (type || 'info');
+        el.textContent = msg;
+        rack.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 3800);
+      }
+      function openDialog(id) {
+        var dlg = document.getElementById(id);
+        if (!dlg) return;
+        if (typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
+        else dlg.setAttribute('open', 'open');
+      }
+      function closeDialog(id) {
+        var dlg = document.getElementById(id);
+        if (!dlg) return;
+        if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+        else dlg.removeAttribute('open');
+      }
+      function askConfirm(opts) {
+        document.getElementById('confirmTitle').textContent = opts.title || 'Confirm';
+        document.getElementById('confirmMessage').textContent = opts.message || '';
+        var okBtn = document.getElementById('rapiderConfirmOkBtn');
+        okBtn.textContent = opts.okText || 'Confirm';
+        okBtn.className = opts.isDanger === false ? 'btn primary' : 'btn danger';
+        okBtn.style.setProperty('color', '#ffffff', 'important');
+        confirmCallback = opts.onConfirm || null;
+        openDialog('confirmDialog');
+      }
+
+      function locMap() {
+        var map = {};
+        state.locations.forEach(function (l) { map[rid(l)] = l; });
+        return map;
+      }
+      function periodMap() {
+        var map = {};
+        state.periods.forEach(function (p) { map[rid(p)] = p; });
+        return map;
+      }
+      function activePeriod() {
+        var pm = periodMap();
+        return pm[state.activePeriodId] || state.periods[0] || { id: '', code: 'FY2026-ANNUAL', status: 'INTERNAL_REVIEW' };
+      }
+      function periodLocked() {
+        return activePeriod().status === 'LOCKED_PUBLISHED';
+      }
+
+      function certsForPeriod() {
+        if (!state.activePeriodId) return state.certs;
+        var matched = state.certs.filter(function (c) { return !c.reportingPeriodId || c.reportingPeriodId === state.activePeriodId; });
+        return matched.length ? matched : state.certs;
+      }
+
+      function scope2ElectricityActivities() {
+        return state.activities.filter(function (a) {
+          return a.scope === 'SCOPE_2' && (!state.activePeriodId || !a.reportingPeriodId || a.reportingPeriodId === state.activePeriodId);
+        });
+      }
+
+      function entriesForActivity(actId) {
+        return state.entries.filter(function (e) { return e.activityRecordId === actId; });
+      }
+
+      function residualFactorForLocation(loc) {
+        var code = loc ? String(loc.code || '') : '';
+        if (code === 'LOC-AUS-01') {
+          return state.factors.find(function (f) { return f.factorCode === 'EF-EGRID-ERCOT-RES-2026'; }) || { factorCode: 'EF-EGRID-ERCOT-RES-2026', totalKgCo2ePerUnit: 412.6 };
+        }
+        return state.factors.find(function (f) { return f.factorCode === 'EF-IEA-DE-LOC-2026'; }) || { factorCode: 'EF-IEA-DE-LOC-2026', totalKgCo2ePerUnit: 349.0 };
+      }
+
+      function saveFilters() {
+        try {
+          sessionStorage.setItem(FILTER_KEY, JSON.stringify({
+            activeTrack: state.activeTrack,
+            activePeriodId: state.activePeriodId,
+            filters: state.filters
+          }));
+        } catch (_) {}
+      }
+      function restoreFilters() {
+        try {
+          var raw = sessionStorage.getItem(FILTER_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed.activeTrack) state.activeTrack = parsed.activeTrack;
+          if (parsed.activePeriodId) state.activePeriodId = parsed.activePeriodId;
+          if (parsed.filters) state.filters = Object.assign({}, state.filters, parsed.filters);
+        } catch (_) {}
+      }
+
+      /* ---------- Rendering ---------- */
+      function renderAuditor() {
+        var aud = isAuditor();
+        document.body.classList.toggle('auditor-mode', aud);
+        var banner = document.getElementById('auditorBanner');
+        if (banner) banner.classList.toggle('show', aud);
+      }
+
+      function renderPeriodDropdown() {
+        var sel = document.getElementById('periodSelect');
+        if (!state.activePeriodId && state.periods.length) {
+          var def = state.periods.find(function (p) { return p.code === 'FY2026-ANNUAL'; }) || state.periods[0];
+          state.activePeriodId = rid(def);
+        }
+        sel.innerHTML = state.periods.map(function (p) {
+          return '<option value="' + esc(rid(p)) + '"' + (rid(p) === state.activePeriodId ? ' selected' : '') + '>' + esc(p.code) + ' (' + esc(p.status) + ')</option>';
+        }).join('');
+
+        var ap = activePeriod();
+        document.getElementById('periodHeaderBadge').textContent = ap.code + ' · DUAL SCOPE 2';
+        document.getElementById('sidebarPeriodText').textContent = ap.code + ' · Dual Scope 2';
+      }
+
+      function renderHeroCards() {
+        var list = certsForPeriod();
+        var eacs = list.filter(function (c) { return !isRemoval(c); });
+        var rems = list.filter(isRemoval);
+
+        var totalMwh = 0, allocatedMwh = 0, retiredMwh = 0, allocOnlyMwh = 0;
+        eacs.forEach(function (c) {
+          var tot = num(c.totalMwhOrTonnes);
+          var al = Math.min(tot, Math.max(0, num(c.allocatedQuantity)));
+          totalMwh += tot;
+          allocatedMwh += al;
+          if ((c.retirementStatus || c.status) === 'RETIRED') retiredMwh += al;
+          else allocOnlyMwh += al;
+        });
+        var availMwh = Math.max(0, totalMwh - allocatedMwh);
+        var matchPct = totalMwh > 0 ? (allocatedMwh / totalMwh) * 100 : 0;
+
+        document.getElementById('heroEacCountBadge').textContent = eacs.length + ' Instruments';
+        document.getElementById('heroTotalMwh').innerHTML = fmt(totalMwh, 2) + ' <small>MWh</small>';
+        document.getElementById('heroMatchedMwh').innerHTML = fmt(allocatedMwh, 2) + ' <small>MWh</small>';
+        document.getElementById('heroRetiredSub').textContent = fmt(matchPct, 1) + '% matched (' + fmt(retiredMwh, 2) + ' MWh retired)';
+        document.getElementById('heroAvailMwh').innerHTML = fmt(availMwh, 2) + ' <small>MWh</small>';
+
+        var pRet = totalMwh > 0 ? (retiredMwh / totalMwh) * 100 : 0;
+        var pAlloc = totalMwh > 0 ? (allocOnlyMwh / totalMwh) * 100 : 0;
+        var pAvail = Math.max(0, 100 - pRet - pAlloc);
+        document.getElementById('barSegRetired').style.width = pRet.toFixed(1) + '%';
+        document.getElementById('barSegAllocated').style.width = pAlloc.toFixed(1) + '%';
+        document.getElementById('barSegAvail').style.width = pAvail.toFixed(1) + '%';
+
+        document.getElementById('legRetiredText').textContent = 'Retired: ' + fmt(retiredMwh, 0) + ' MWh';
+        document.getElementById('legAllocText').textContent = 'Allocated: ' + fmt(allocOnlyMwh, 0) + ' MWh';
+        document.getElementById('legAvailText').textContent = 'Unallocated: ' + fmt(availMwh, 0) + ' MWh';
+
+        var s2Entries = state.entries.filter(function (e) {
+          return (!state.activePeriodId || !e.reportingPeriodId || e.reportingPeriodId === state.activePeriodId) &&
+            (e.accountingBasis === 'LOCATION_BASED' || e.accountingBasis === 'MARKET_BASED');
+        });
+        var locCo2 = 0, mktCo2 = 0;
+        s2Entries.forEach(function (e) {
+          if (e.accountingBasis === 'LOCATION_BASED') locCo2 += num(e.grossTonnesCo2e);
+          if (e.accountingBasis === 'MARKET_BASED') mktCo2 += num(e.grossTonnesCo2e);
+        });
+        var redPct = locCo2 > 0 ? ((locCo2 - mktCo2) / locCo2) * 100 : 0;
+        document.getElementById('dualScope2Summary').innerHTML =
+          '<span><strong>Dual Scope 2:</strong> Location-Based <strong>' + fmt(locCo2, 2) + ' tCO2e</strong> vs Market-Based <strong>' + fmt(mktCo2, 2) + ' tCO2e</strong> (' + (redPct > 0 ? '-' + fmt(redPct, 1) + '% contractual cut' : '0.0% delta') + ')</span>';
+
+        var remTotal = 0, remRet = 0, remAlloc = 0;
+        rems.forEach(function (c) {
+          var v = num(c.totalMwhOrTonnes);
+          remTotal += v;
+          if ((c.retirementStatus || c.status) === 'RETIRED') remRet += v;
+          else remAlloc += v;
+        });
+        document.getElementById('heroRemovalTonnes').innerHTML = fmt(remTotal, 2) + ' <small>tCO2e</small>';
+        document.getElementById('heroRemovalCountBadge').textContent = rems.length + ' Batches';
+        document.getElementById('heroRemovalBreakdown').innerHTML =
+          '<span>Retired: <strong>' + fmt(remRet, 2) + ' tCO2e</strong></span><span>Allocated: <strong>' + fmt(remAlloc, 2) + ' tCO2e</strong></span>';
+
+        document.getElementById('tabPillEac').textContent = String(eacs.length);
+        document.getElementById('tabPillRem').textContent = String(rems.length);
+      }
+
+      function renderMeterMatchingStrip() {
+        var lm = locMap();
+        var eacs = certsForPeriod().filter(function (c) { return !isRemoval(c); });
+        var acts = scope2ElectricityActivities();
+        var grid = document.getElementById('meterGrid');
+        var aud = isAuditor() || periodLocked();
+
+        var totalLoad = 0, totalCovered = 0;
+        var cardsHtml = acts.map(function (act) {
+          var loc = lm[act.locationId] || {};
+          var loadMwh = num(act.rawQuantity);
+          totalLoad += loadMwh;
+
+          var locEacs = eacs.filter(function (c) { return c.locationId === act.locationId; });
+          var retiredMwh = 0, allocMwh = 0;
+          locEacs.forEach(function (c) {
+            var q = num(c.allocatedQuantity);
+            if ((c.retirementStatus || c.status) === 'RETIRED') retiredMwh += q;
+            else allocMwh += q;
+          });
+          var matched = Math.min(loadMwh, retiredMwh + allocMwh);
+          totalCovered += matched;
+          var uncovered = Math.max(0, loadMwh - matched);
+          var retPct = loadMwh > 0 ? Math.min(100, (retiredMwh / loadMwh) * 100) : 0;
+          var allocPct = loadMwh > 0 ? Math.min(100 - retPct, (allocMwh / loadMwh) * 100) : 0;
+
+          var linkedEntries = entriesForActivity(rid(act));
+          var locEntry = linkedEntries.find(function (e) { return e.accountingBasis === 'LOCATION_BASED'; });
+          var mktEntry = linkedEntries.find(function (e) { return e.accountingBasis === 'MARKET_BASED'; });
+
+          var bestVppa = eacs.find(function (c) {
+            return (num(c.totalMwhOrTonnes) - num(c.allocatedQuantity)) > 0 && (c.retirementStatus || c.status) !== 'RETIRED';
+          });
+
+          return (
+            '<div class="meter-card">' +
+              '<div class="meter-card-top">' +
+                '<div>' +
+                  '<div class="meter-loc-code">' + esc(loc.code || 'SITE') + ' &middot; ' + esc(act.externalSourceId || act.referenceNo) + '</div>' +
+                  '<div class="meter-loc-name">' + esc(loc.name || 'Facility Electricity Meter') + '</div>' +
+                  '<div class="meter-region">' + esc(loc.region || '') + '</div>' +
+                '</div>' +
+                '<span class="tag ' + (uncovered === 0 ? 'tag-success' : 'tag-warning') + '">' + (uncovered === 0 ? '100% Matched' : fmt(uncovered, 0) + ' MWh Uncovered') + '</span>' +
+              '</div>' +
+              '<div>' +
+                '<div class="meter-bar">' +
+                  '<div class="meter-bar-fill" style="width:' + retPct.toFixed(1) + '%"></div>' +
+                  '<div class="meter-bar-alloc" style="width:' + allocPct.toFixed(1) + '%"></div>' +
+                '</div>' +
+                '<div class="meter-nums tnum" style="margin-top:5px;">' +
+                  '<span>Matched: <strong>' + fmt(matched, 0) + ' MWh</strong></span>' +
+                  '<span>Metered Load: <strong>' + fmt(loadMwh, 0) + ' MWh</strong></span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="ledger-pair tnum">' +
+                (locEntry ? '<a class="ledger-chip-link" href="#/ghg-entry-detail/' + encodeURIComponent(rid(locEntry)) + '"><span class="ledger-chip-ref">' + esc(locEntry.entryNumber) + ' &middot; LOC</span><span><strong>' + fmt(locEntry.grossTonnesCo2e, 2) + ' tCO2e</strong></span></a>' : '') +
+                (mktEntry ? '<a class="ledger-chip-link" href="#/ghg-entry-detail/' + encodeURIComponent(rid(mktEntry)) + '"><span class="ledger-chip-ref">' + esc(mktEntry.entryNumber) + ' &middot; MKT</span><span><strong>' + fmt(mktEntry.grossTonnesCo2e, 2) + ' tCO2e</strong></span></a>' : '') +
+              '</div>' +
+              (!aud && uncovered > 0 && bestVppa
+                ? '<button type="button" class="btn sm primary" data-write data-quick-match-loc="' + esc(act.locationId) + '" data-quick-match-cert="' + esc(rid(bestVppa)) + '" data-quick-match-mwh="' + esc(uncovered) + '" style="color: #ffffff !important;">Match ' + fmt(uncovered, 0) + ' MWh from ' + esc(bestVppa.certificateSerial) + '</button>'
+                : '') +
+            '</div>'
+          );
+        }).join('');
+
+        // Also show Singapore / un-metered I-REC allocation card so 3-column grid stays balanced
+        var sgpLoc = state.locations.find(function (l) { return l.code === 'LOC-SGP-05'; });
+        var sgpEac = eacs.find(function (c) { return sgpLoc && c.locationId === rid(sgpLoc); });
+        if (sgpLoc && sgpEac) {
+          var sgpAlloc = num(sgpEac.allocatedQuantity);
+          var sgpTot = num(sgpEac.totalMwhOrTonnes);
+          var sgpPct = sgpTot > 0 ? Math.min(100, (sgpAlloc / sgpTot) * 100) : 0;
+          cardsHtml += (
+            '<div class="meter-card">' +
+              '<div class="meter-card-top">' +
+                '<div>' +
+                  '<div class="meter-loc-code">' + esc(sgpLoc.code) + ' &middot; ' + esc(sgpEac.certificateSerial) + '</div>' +
+                  '<div class="meter-loc-name">' + esc(sgpLoc.name) + '</div>' +
+                  '<div class="meter-region">' + esc(sgpLoc.region) + '</div>' +
+                '</div>' +
+                '<span class="tag tag-info">' + esc(sgpEac.retirementStatus) + '</span>' +
+              '</div>' +
+              '<div>' +
+                '<div class="meter-bar"><div class="meter-bar-alloc" style="width:' + sgpPct.toFixed(1) + '%"></div></div>' +
+                '<div class="meter-nums tnum" style="margin-top:5px;">' +
+                  '<span>Allocated: <strong>' + fmt(sgpAlloc, 0) + ' MWh</strong></span>' +
+                  '<span>Bundle: <strong>' + fmt(sgpTot, 0) + ' MWh</strong></span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="ledger-pair">' +
+                '<div class="cell-sub" style="margin:0;">I-REC Solar bundle assigned to APAC logistics hub; ready for final retirement once Q2 SG-EMA utility bill posts.</div>' +
+              '</div>' +
+              (!aud ? '<button type="button" class="btn sm" data-write data-open-allocate="' + esc(rid(sgpEac)) + '">Retire Remaining ' + fmt(Math.max(0, sgpTot - sgpAlloc), 0) + ' MWh</button>' : '') +
+            '</div>'
+          );
+        }
+
+        grid.innerHTML = cardsHtml || '<div class="cell-sub">No Scope 2 electricity meter records found for this reporting period.</div>';
+        var covPct = totalLoad > 0 ? (totalCovered / totalLoad) * 100 : 0;
+        document.getElementById('meterCoverageBadge').textContent = fmt(totalCovered, 0) + ' / ' + fmt(totalLoad, 0) + ' MWh (' + fmt(covPct, 1) + '% Metered Match)';
+      }
+
+      function populateTrackDropdowns() {
+        var typeSel = document.getElementById('filterType');
+        var techSel = document.getElementById('filterTech');
+        var locSel = document.getElementById('filterLocation');
+
+        if (state.activeTrack === 'EAC_SCOPE2') {
+          typeSel.innerHTML = [
+            '<option value="ALL">All Scope 2 Types</option>',
+            '<option value="REC">REC</option>',
+            '<option value="GUARANTEE_OF_ORIGIN">GUARANTEE_OF_ORIGIN</option>',
+            '<option value="I_REC">I_REC</option>',
+            '<option value="VPPA">VPPA</option>'
+          ].join('');
+          techSel.innerHTML = [
+            '<option value="ALL">All Renewable Tech</option>',
+            '<option value="WIND">WIND</option>',
+            '<option value="SOLAR">SOLAR</option>',
+            '<option value="HYDRO">HYDRO</option>',
+            '<option value="GEOTHERMAL">GEOTHERMAL</option>'
+          ].join('');
+        } else {
+          typeSel.innerHTML = '<option value="ALL">All Removal Types</option><option value="CARBON_REMOVAL_OFFSET">CARBON_REMOVAL_OFFSET</option>';
+          techSel.innerHTML = '<option value="ALL">All Removal Pathways</option><option value="BIOCHAR">BIOCHAR</option><option value="DAC">DAC</option>';
+        }
+        typeSel.value = state.filters.instrumentType;
+        if (!typeSel.value) { typeSel.value = 'ALL'; state.filters.instrumentType = 'ALL'; }
+        techSel.value = state.filters.tech;
+        if (!techSel.value) { techSel.value = 'ALL'; state.filters.tech = 'ALL'; }
+
+        locSel.innerHTML = '<option value="ALL">All Facilities</option>' +
+          state.locations.map(function (l) {
+            return '<option value="' + esc(rid(l)) + '">' + esc(l.code + ' — ' + l.city) + '</option>';
+          }).join('');
+        locSel.value = state.filters.locationId || 'ALL';
+        document.getElementById('filterStatus').value = state.filters.status || 'ALL';
+        document.getElementById('searchInput').value = state.filters.search || '';
+      }
+
+      function renderActiveFilterTags() {
+        var bar = document.getElementById('activeFilterTagsBar');
+        var chipsEl = document.getElementById('activeFilterChips');
+        var lm = locMap();
+        var chips = [];
+
+        if (state.filters.search.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + state.filters.search.trim() + '"' });
+        }
+        if (state.filters.instrumentType !== 'ALL') {
+          chips.push({ key: 'instrumentType', label: 'Type: "' + state.filters.instrumentType + '"' });
+        }
+        if (state.filters.tech !== 'ALL') {
+          chips.push({ key: 'tech', label: 'Tech: "' + state.filters.tech + '"' });
+        }
+        if (state.filters.status !== 'ALL') {
+          chips.push({ key: 'status', label: 'State: "' + state.filters.status + '"' });
+        }
+        if (state.filters.locationId !== 'ALL') {
+          var l = lm[state.filters.locationId];
+          chips.push({ key: 'locationId', label: 'Facility: "' + (l ? l.code : state.filters.locationId) + '"' });
+        }
+
+        if (!chips.length) {
+          bar.classList.remove('show');
+          chipsEl.innerHTML = '';
+          return;
+        }
+        bar.classList.add('show');
+        chipsEl.innerHTML = chips.map(function (c) {
+          return '<span class="filter-chip">' + esc(c.label) + '<button type="button" data-clear-filter="' + esc(c.key) + '" aria-label="Remove filter">&times;</button></span>';
+        }).join('');
+      }
+
+      function filteredCertificates() {
+        var lm = locMap();
+        var q = state.filters.search.trim().toLowerCase();
+        return certsForPeriod().filter(function (c) {
+          var rem = isRemoval(c);
+          if (state.activeTrack === 'EAC_SCOPE2' && rem) return false;
+          if (state.activeTrack === 'CARBON_REMOVAL' && !rem) return false;
+          if (state.filters.instrumentType !== 'ALL' && c.instrumentType !== state.filters.instrumentType) return false;
+          if (state.filters.tech !== 'ALL' && c.generationTech !== state.filters.tech) return false;
+          var st = c.retirementStatus || c.status || 'AVAILABLE';
+          if (state.filters.status !== 'ALL' && st !== state.filters.status) return false;
+          if (state.filters.locationId !== 'ALL' && c.locationId !== state.filters.locationId) return false;
+          if (q) {
+            var loc = lm[c.locationId] || {};
+            var hay = [
+              c.certificateSerial,
+              c.instrumentType,
+              c.generationTech,
+              c.retirementRegistryUrl,
+              loc.code,
+              loc.name,
+              loc.city,
+              st
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function statusTagClass(st) {
+        if (st === 'RETIRED') return 'tag-success';
+        if (st === 'ALLOCATED') return 'tag-info';
+        return 'tag-warning';
+      }
+
+      function techTagClass(tech) {
+        if (tech === 'WIND' || tech === 'HYDRO') return 'tag-primary';
+        if (tech === 'SOLAR') return 'tag-warning';
+        if (tech === 'BIOCHAR' || tech === 'DAC') return 'tag-success';
+        return 'tag-neutral';
+      }
+
+      function renderTrackPanel() {
+        var lm = locMap();
+        var aud = isAuditor() || periodLocked();
+        var isRemTrack = state.activeTrack === 'CARBON_REMOVAL';
+
+        document.querySelectorAll('#trackTabs .track-tab').forEach(function (btn) {
+          var on = btn.getAttribute('data-track') === state.activeTrack;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+
+        var callout = document.getElementById('trackCallout');
+        callout.classList.toggle('removal-mode', isRemTrack);
+        callout.innerHTML = isRemTrack
+          ? '<span><strong>GHG Protocol &amp; SBTi Non-Netting Guardrail:</strong> Voluntary carbon removals (<code>BIOCHAR</code> / <code>DAC</code>) are disclosed separately and <strong>never subtracted</strong> from gross Scope 1, 2, or 3 totals.</span><span class="tag tag-success">0.00 tCO2e Netted Against Gross</span>'
+          : '<span><strong>Scope 2 Quality Criteria:</strong> Allocated MWh cannot exceed certificate volume. Retiring certificates updates only <code>MARKET_BASED</code> ledger rows; <code>LOCATION_BASED</code> stays fixed on grid averages.</span><span class="tag tag-info">Invariant: allocatedQuantity &le; totalMwhOrTonnes</span>';
+
+        document.getElementById('eacTableWrap').style.display = isRemTrack ? 'none' : 'block';
+        document.getElementById('removalTableWrap').style.display = isRemTrack ? 'block' : 'none';
+
+        var rows = filteredCertificates();
+        document.getElementById('showingCountLabel').textContent = 'Showing ' + rows.length + ' ' + (isRemTrack ? 'removal batches' : 'instruments');
+        document.getElementById('emptyState').classList.toggle('show', rows.length === 0);
+
+        if (!isRemTrack) {
+          var tbody = document.getElementById('eacTableBody');
+          tbody.innerHTML = rows.map(function (c) {
+            var id = rid(c);
+            var st = c.retirementStatus || c.status || 'AVAILABLE';
+            var tot = num(c.totalMwhOrTonnes);
+            var al = Math.min(tot, Math.max(0, num(c.allocatedQuantity)));
+            var rem = Math.max(0, tot - al);
+            var pct = tot > 0 ? Math.min(100, (al / tot) * 100) : 0;
+            var loc = lm[c.locationId] || {};
+            var linkedEntry = state.entries.find(function (e) { return e.eacAllocationId === id; });
+            var canAllocate = !aud && (rem > 0 || st !== 'RETIRED');
+            var canEdit = !aud && st !== 'RETIRED';
+            var canDelete = !aud && st === 'AVAILABLE';
+
+            return (
+              '<tr data-cert-id="' + esc(id) + '">' +
+                '<td>' +
+                  '<button type="button" class="primary-id-link mono" data-inspect-cert="' + esc(id) + '">' + esc(c.certificateSerial) + '</button>' +
+                  '<div class="cell-sub"><a class="registry-link" href="' + esc(c.retirementRegistryUrl || '#') + '" target="_blank" rel="noopener noreferrer">Registry Proof &#8599;</a></div>' +
+                '</td>' +
+                '<td>' +
+                  '<span class="tag tag-neutral">' + esc(c.instrumentType) + '</span> ' +
+                  '<span class="tag ' + techTagClass(c.generationTech) + '">' + esc(c.generationTech) + '</span>' +
+                '</td>' +
+                '<td class="tnum"><strong>' + esc(c.vintageYear || 2026) + '</strong></td>' +
+                '<td>' +
+                  '<div class="prog-wrap">' +
+                    '<div class="prog-bar"><div class="prog-fill' + (pct >= 99.9 ? ' full' : '') + '" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+                    '<div class="prog-meta tnum"><span><strong>' + fmt(al, 0) + '</strong> / ' + fmt(tot, 0) + ' MWh</span><span>' + fmt(rem, 0) + ' free</span></div>' +
+                  '</div>' +
+                '</td>' +
+                '<td>' +
+                  '<div><strong>' + esc(loc.code || 'Unassigned') + '</strong>' + (loc.city ? ' &middot; ' + esc(loc.city) : '') + '</div>' +
+                  '<div class="cell-sub">' + (linkedEntry ? '<a class="registry-link" href="#/ghg-entry-detail/' + encodeURIComponent(rid(linkedEntry)) + '">' + esc(linkedEntry.entryNumber) + ' (' + fmt(linkedEntry.grossTonnesCo2e, 2) + ' tCO2e MKT)</a>' : 'Pending meter binding') + '</div>' +
+                '</td>' +
+                '<td><span class="tag ' + statusTagClass(st) + '">' + esc(st) + '</span></td>' +
+                '<td>' +
+                  '<div class="actions-cell">' +
+                    (canAllocate
+                      ? '<button type="button" class="btn xs primary" data-write data-open-allocate="' + esc(id) + '" style="color: #ffffff !important;">Allocate / Retire</button>'
+                      : '<span class="tag tag-neutral">Claim Locked</span>') +
+                    '<button type="button" class="btn xs" data-write data-edit-cert="' + esc(id) + '"' + (canEdit ? '' : ' disabled title="Retired certificates are immutable"') + '><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>Edit</span></button>' +
+                    '<button type="button" class="btn xs icon-only danger-outline" data-write data-delete-cert="' + esc(id) + '" title="' + (canDelete ? 'Delete certificate' : 'Only AVAILABLE certificates can be deleted') + '" aria-label="Delete"' + (canDelete ? '' : ' disabled') + '><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>' +
+                  '</div>' +
+                '</td>' +
+              '</tr>'
+            );
+          }).join('');
+        } else {
+          var rbody = document.getElementById('removalTableBody');
+          rbody.innerHTML = rows.map(function (c) {
+            var id = rid(c);
+            var st = c.retirementStatus || c.status || 'AVAILABLE';
+            var loc = lm[c.locationId] || {};
+            var canRetire = !aud && st !== 'RETIRED';
+            var canEdit = !aud && st !== 'RETIRED';
+            var canDelete = !aud && st === 'AVAILABLE';
+
+            return (
+              '<tr data-cert-id="' + esc(id) + '">' +
+                '<td>' +
+                  '<button type="button" class="primary-id-link mono" data-inspect-cert="' + esc(id) + '">' + esc(c.certificateSerial) + '</button>' +
+                  '<div class="cell-sub">' + esc(loc.code ? loc.code + ' · ' + loc.name : 'Corporate Portfolio') + '</div>' +
+                '</td>' +
+                '<td>' +
+                  '<span class="tag ' + techTagClass(c.generationTech) + '">' + esc(c.generationTech) + '</span>' +
+                  '<div class="cell-sub">' + (c.generationTech === 'BIOCHAR' ? 'Puro.earth Biochar CORCs' : 'Isometric / Climeworks DAC') + '</div>' +
+                '</td>' +
+                '<td class="tnum"><strong>' + esc(c.vintageYear || 2026) + '</strong></td>' +
+                '<td class="tnum"><strong>' + fmt(c.totalMwhOrTonnes, 2) + ' tCO2e</strong><div class="cell-sub">Allocated: ' + fmt(c.allocatedQuantity, 2) + ' tCO2e</div></td>' +
+                '<td><span class="tag tag-success">Non-Netted Removal</span><div class="cell-sub">Excluded from Scope 1/2/3 Gross</div></td>' +
+                '<td>' +
+                  '<span class="tag ' + statusTagClass(st) + '">' + esc(st) + '</span>' +
+                  '<div class="cell-sub"><a class="registry-link" href="' + esc(c.retirementRegistryUrl || '#') + '" target="_blank" rel="noopener noreferrer">Public Registry &#8599;</a></div>' +
+                '</td>' +
+                '<td>' +
+                  '<div class="actions-cell">' +
+                    (canRetire
+                      ? '<button type="button" class="btn xs primary" data-write data-retire-removal="' + esc(id) + '" style="color: #ffffff !important;">Retire Batch</button>'
+                      : '<span class="tag tag-success">Retired</span>') +
+                    '<button type="button" class="btn xs" data-write data-edit-cert="' + esc(id) + '"' + (canEdit ? '' : ' disabled title="Retired removal batches are immutable"') + '><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>Edit</span></button>' +
+                    '<button type="button" class="btn xs icon-only danger-outline" data-write data-delete-cert="' + esc(id) + '" title="' + (canDelete ? 'Delete batch' : 'Only AVAILABLE batches can be deleted') + '" aria-label="Delete"' + (canDelete ? '' : ' disabled') + '><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>' +
+                  '</div>' +
+                '</td>' +
+              '</tr>'
+            );
+          }).join('');
+        }
+      }
+
+      function renderAll() {
+        renderAuditor();
+        renderPeriodDropdown();
+        renderHeroCards();
+        renderMeterMatchingStrip();
+        populateTrackDropdowns();
+        renderActiveFilterTags();
+        renderTrackPanel();
+      }
+
+      /* ---------- Modals & Actions ---------- */
+      function syncTechOptionsForType(typeVal, currentTech) {
+        var fTech = document.getElementById('fTech');
+        var isRem = typeVal === 'CARBON_REMOVAL_OFFSET';
+        document.getElementById('certNonNettingNote').style.display = isRem ? 'block' : 'none';
+        document.getElementById('fTotalQtyLabel').textContent = isRem ? 'Total Removal Volume (tCO2e)' : 'Total Volume (MWh)';
+        document.getElementById('fAllocQtyLabel').textContent = isRem ? 'Allocated Volume (tCO2e)' : 'Allocated Quantity (MWh)';
+
+        if (isRem) {
+          fTech.innerHTML = '<option value="BIOCHAR">BIOCHAR</option><option value="DAC">DAC</option>';
+        } else {
+          fTech.innerHTML = '<option value="WIND">WIND</option><option value="SOLAR">SOLAR</option><option value="HYDRO">HYDRO</option><option value="GEOTHERMAL">GEOTHERMAL</option>';
+        }
+        if (currentTech) {
+          fTech.value = currentTech;
+          if (!fTech.value) fTech.selectedIndex = 0;
+        }
+      }
+
+      function openCertModal(certId) {
+        if (isAuditor() || periodLocked()) {
+          toast('Read-only mode active; mutations are locked.', 'warning');
+          return;
+        }
+        state.editingId = certId || '';
+        var cert = certId ? state.certs.find(function (c) { return rid(c) === certId; }) : null;
+
+        document.getElementById('fLocation').innerHTML = '<option value="">Corporate Portfolio (Unassigned)</option>' +
+          state.locations.map(function (l) { return '<option value="' + esc(rid(l)) + '">' + esc(l.code + ' — ' + l.name) + '</option>'; }).join('');
+        document.getElementById('fPeriod').innerHTML = state.periods.map(function (p) {
+          return '<option value="' + esc(rid(p)) + '">' + esc(p.code) + '</option>';
+        }).join('');
+
+        if (cert) {
+          document.getElementById('certModalTitle').textContent = 'Edit Certificate — ' + cert.certificateSerial;
+          document.getElementById('fSerial').value = cert.certificateSerial || '';
+          document.getElementById('fInstrumentType').value = cert.instrumentType || 'REC';
+          syncTechOptionsForType(cert.instrumentType || 'REC', cert.generationTech);
+          document.getElementById('fVintage').value = cert.vintageYear || 2026;
+          document.getElementById('fTotalQty').value = cert.totalMwhOrTonnes || 0;
+          document.getElementById('fAllocQty').value = cert.allocatedQuantity || 0;
+          document.getElementById('fLocation').value = cert.locationId || '';
+          document.getElementById('fPeriod').value = cert.reportingPeriodId || state.activePeriodId;
+          document.getElementById('fRetireStatus').value = cert.retirementStatus || cert.status || 'AVAILABLE';
+          document.getElementById('fRegistryUrl').value = cert.retirementRegistryUrl || '';
+        } else {
+          var defaultType = state.activeTrack === 'CARBON_REMOVAL' ? 'CARBON_REMOVAL_OFFSET' : 'REC';
+          document.getElementById('certModalTitle').textContent = 'Register Certificate / Removal Batch';
+          document.getElementById('fSerial').value = '';
+          document.getElementById('fInstrumentType').value = defaultType;
+          syncTechOptionsForType(defaultType, defaultType === 'CARBON_REMOVAL_OFFSET' ? 'BIOCHAR' : 'SOLAR');
+          document.getElementById('fVintage').value = 2026;
+          document.getElementById('fTotalQty').value = '';
+          document.getElementById('fAllocQty').value = 0;
+          document.getElementById('fLocation').value = state.locations[0] ? rid(state.locations[0]) : '';
+          document.getElementById('fPeriod').value = state.activePeriodId;
+          document.getElementById('fRetireStatus').value = 'AVAILABLE';
+          document.getElementById('fRegistryUrl').value = 'https://ercot-mrets.org/retirements/';
+        }
+        openDialog('certModal');
+      }
+
+      async function saveCertForm(e) {
+        e.preventDefault();
+        var btn = document.getElementById('btnSaveCert');
+        var origText = btn.textContent;
+        var total = num(document.getElementById('fTotalQty').value);
+        var alloc = num(document.getElementById('fAllocQty').value);
+        if (total <= 0) {
+          toast('Total volume must be greater than zero.', 'error');
+          return;
+        }
+        if (alloc < 0 || alloc > total) {
+          toast('Allocated quantity cannot exceed total certificate volume (' + fmt(total, 2) + ').', 'error');
+          return;
+        }
+
+        var payload = {
+          certificateSerial: document.getElementById('fSerial').value.trim(),
+          instrumentType: document.getElementById('fInstrumentType').value,
+          generationTech: document.getElementById('fTech').value,
+          vintageYear: parseInt(document.getElementById('fVintage').value, 10) || 2026,
+          totalMwhOrTonnes: total,
+          allocatedQuantity: alloc,
+          locationId: document.getElementById('fLocation').value || null,
+          reportingPeriodId: document.getElementById('fPeriod').value,
+          retirementStatus: document.getElementById('fRetireStatus').value,
+          status: document.getElementById('fRetireStatus').value,
+          retirementRegistryUrl: document.getElementById('fRegistryUrl').value.trim(),
+          isDeleted: false
+        };
+
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+        var prevCerts = state.certs.slice();
+        var a = api();
+        try {
+          if (state.editingId) {
+            var existing = state.certs.find(function (c) { return rid(c) === state.editingId; });
+            payload.version = (existing ? num(existing.version) : 1) + 1;
+            state.certs = state.certs.map(function (c) { return rid(c) === state.editingId ? Object.assign({}, c, payload) : c; });
+            renderAll();
+            if (state.live && a && typeof a.updateById === 'function') {
+              await a.updateById('IndEnergyAttributeCertificate', state.editingId, payload);
+            }
+            clearSwrCache('IndEnergyAttributeCertificate');
+            broadcast('RECORD_UPDATED', { entity: 'IndEnergyAttributeCertificate', id: state.editingId });
+            toast('Updated certificate ' + payload.certificateSerial + '.', 'success');
+          } else {
+            payload.version = 1;
+            var newId = 'pv-eac-' + Date.now();
+            if (state.live && a && typeof a.create === 'function') {
+              var created = await a.create('IndEnergyAttributeCertificate', payload);
+              newId = rid(created) || newId;
+              state.certs = [Object.assign({ id: newId }, payload, created || {})].concat(state.certs);
+            } else {
+              state.certs = [Object.assign({ id: newId }, payload)].concat(state.certs);
+            }
+            state.activeTrack = payload.instrumentType === 'CARBON_REMOVAL_OFFSET' ? 'CARBON_REMOVAL' : 'EAC_SCOPE2';
+            clearSwrCache('IndEnergyAttributeCertificate');
+            broadcast('RECORD_CREATED', { entity: 'IndEnergyAttributeCertificate', id: newId });
+            toast('Registered ' + payload.certificateSerial + '.', 'success');
+          }
+          closeDialog('certModal');
+          renderAll();
+        } catch (err) {
+          state.certs = prevCerts;
+          renderAll();
+          toast('Failed to save certificate: ' + (err && err.message ? err.message : 'Server error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+
+      function computeAllocationImpactPreview() {
+        var cert = state.certs.find(function (c) { return rid(c) === state.allocatingCertId; });
+        var targetLocId = document.getElementById('allocTargetLoc').value;
+        var addMwh = Math.max(0, num(document.getElementById('allocMwh').value));
+        var lm = locMap();
+        var loc = lm[targetLocId];
+
+        var act = scope2ElectricityActivities().find(function (a) { return a.locationId === targetLocId; });
+        var entries = act ? entriesForActivity(rid(act)) : [];
+        var locEntry = entries.find(function (e) { return e.accountingBasis === 'LOCATION_BASED'; });
+        var mktEntry = entries.find(function (e) { return e.accountingBasis === 'MARKET_BASED'; });
+
+        var currentLocCo2 = locEntry ? num(locEntry.grossTonnesCo2e) : 0;
+        var currentMktCo2 = mktEntry ? num(mktEntry.grossTonnesCo2e) : 0;
+
+        var existingLocMatched = 0;
+        certsForPeriod().forEach(function (c) {
+          if (!isRemoval(c) && c.locationId === targetLocId) {
+            existingLocMatched += num(c.allocatedQuantity);
+          }
+        });
+        var loadMwh = act ? num(act.rawQuantity) : 0;
+        var uncoveredBefore = Math.max(0, loadMwh - existingLocMatched);
+        var uncoveredAfter = Math.max(0, uncoveredBefore - addMwh);
+        var resFactor = residualFactorForLocation(loc);
+        var afterMktCo2 = act ? Math.round(((uncoveredAfter * num(resFactor.totalKgCo2ePerUnit)) / 1000) * 100) / 100 : currentMktCo2;
+
+        document.getElementById('allocUncoveredHint').textContent = act
+          ? 'Uncovered facility load: ' + fmt(uncoveredBefore, 2) + ' MWh (of ' + fmt(loadMwh, 0) + ' MWh metered)'
+          : 'No active #194 electricity meter row for this facility in current period';
+        document.getElementById('prevLocCo2').textContent = fmt(currentLocCo2, 2) + ' tCO2e';
+        document.getElementById('prevMktCo2').textContent = fmt(afterMktCo2, 2) + ' tCO2e (was ' + fmt(currentMktCo2, 2) + ')';
+        if (cert && addMwh > (num(cert.totalMwhOrTonnes) - num(cert.allocatedQuantity))) {
+          document.getElementById('prevMktCo2').textContent = 'Exceeds available headroom!';
+        }
+      }
+
+      function openAllocateModal(certId, presetLocId, presetMwh) {
+        if (isAuditor() || periodLocked()) {
+          toast('Read-only mode active; allocations are locked.', 'warning');
+          return;
+        }
+        var cert = state.certs.find(function (c) { return rid(c) === certId; });
+        if (!cert || isRemoval(cert)) {
+          toast('Only Scope 2 renewable instruments can be allocated to facility electricity meters.', 'warning');
+          return;
+        }
+        state.allocatingCertId = certId;
+        var headroom = Math.max(0, num(cert.totalMwhOrTonnes) - num(cert.allocatedQuantity));
+        document.getElementById('allocCertLabel').textContent = cert.certificateSerial + ' (' + cert.instrumentType + ' · ' + cert.generationTech + ')';
+        document.getElementById('allocHeadroomLabel').textContent = fmt(headroom, 2) + ' MWh';
+        document.getElementById('allocRegistryUrl').value = cert.retirementRegistryUrl || '';
+        document.getElementById('allocCommandMeta').innerHTML =
+          'Command: <strong>ind.esg.allocateEnergyCertificate</strong> &middot; Key: <span class="mono">' + esc('idem-' + cert.certificateSerial.toLowerCase()) + '</span> &middot; v' + esc(cert.version || 1);
+
+        var targetSel = document.getElementById('allocTargetLoc');
+        targetSel.innerHTML = state.locations.map(function (l) {
+          return '<option value="' + esc(rid(l)) + '">' + esc(l.code + ' — ' + l.name) + '</option>';
+        }).join('');
+        targetSel.value = presetLocId || cert.locationId || (state.locations[0] ? rid(state.locations[0]) : '');
+
+        var mwhInput = document.getElementById('allocMwh');
+        var suggested = presetMwh ? Math.min(headroom, num(presetMwh)) : headroom;
+        mwhInput.value = suggested > 0 ? suggested : 0;
+        mwhInput.max = headroom;
+
+        computeAllocationImpactPreview();
+        openDialog('allocateModal');
+      }
+
+      async function saveAllocationForm(e) {
+        e.preventDefault();
+        var cert = state.certs.find(function (c) { return rid(c) === state.allocatingCertId; });
+        if (!cert) return;
+
+        var headroom = Math.max(0, num(cert.totalMwhOrTonnes) - num(cert.allocatedQuantity));
+        var addMwh = num(document.getElementById('allocMwh').value);
+        if (addMwh <= 0 || addMwh > headroom) {
+          toast('Allocation MWh must be between 0.01 and ' + fmt(headroom, 2) + ' MWh.', 'error');
+          return;
+        }
+
+        var targetLocId = document.getElementById('allocTargetLoc').value;
+        var retireNow = document.getElementById('allocRetireCheck').checked;
+        var regUrl = document.getElementById('allocRegistryUrl').value.trim();
+        var nextAllocated = Math.round((num(cert.allocatedQuantity) + addMwh) * 100) / 100;
+        var nextStatus = retireNow ? 'RETIRED' : (nextAllocated > 0 ? 'ALLOCATED' : 'AVAILABLE');
+
+        var btn = document.getElementById('btnConfirmAllocate');
+        var origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Allocating...';
+
+        var prevCerts = state.certs.slice();
+        var prevEntries = state.entries.slice();
+        var a = api();
+
+        try {
+          var certPatch = {
+            allocatedQuantity: nextAllocated,
+            locationId: targetLocId,
+            retirementStatus: nextStatus,
+            status: nextStatus,
+            retirementRegistryUrl: regUrl,
+            version: num(cert.version || 1) + 1
+          };
+          state.certs = state.certs.map(function (c) { return rid(c) === rid(cert) ? Object.assign({}, c, certPatch) : c; });
+
+          // Recompute only MARKET_BASED entry for target facility (AC-2: LOCATION_BASED untouched)
+          var act = scope2ElectricityActivities().find(function (ac) { return ac.locationId === targetLocId; });
+          var mktEntry = act ? entriesForActivity(rid(act)).find(function (en) { return en.accountingBasis === 'MARKET_BASED'; }) : null;
+          var loc = locMap()[targetLocId];
+
+          if (act && mktEntry) {
+            var totalLocMatched = 0;
+            state.certs.forEach(function (c) {
+              if (!isRemoval(c) && c.locationId === targetLocId) totalLocMatched += num(c.allocatedQuantity);
+            });
+            var loadMwh = num(act.rawQuantity);
+            var uncovered = Math.max(0, loadMwh - totalLocMatched);
+            var resF = residualFactorForLocation(loc);
+            var newMktCo2 = Math.round(((uncovered * num(resF.totalKgCo2ePerUnit)) / 1000) * 100) / 100;
+            var entryPatch = {
+              eacAllocationId: rid(cert),
+              grossTonnesCo2e: newMktCo2,
+              formulaTraceJson: Object.assign({}, mktEntry.formulaTraceJson || {}, {
+                eacSerial: cert.certificateSerial,
+                eacMwhApplied: Math.min(loadMwh, totalLocMatched),
+                uncoveredMwh: uncovered,
+                factorCode: resF.factorCode
+              })
+            };
+            state.entries = state.entries.map(function (en) { return rid(en) === rid(mktEntry) ? Object.assign({}, en, entryPatch) : en; });
+            if (state.live && a && typeof a.updateById === 'function') {
+              await a.updateById('IndGhgCalculationEntry', rid(mktEntry), entryPatch);
+            }
+            clearSwrCache('IndGhgCalculationEntry');
+          }
+
+          if (state.live && a && typeof a.updateById === 'function') {
+            await a.updateById('IndEnergyAttributeCertificate', rid(cert), certPatch);
+          }
+          clearSwrCache('IndEnergyAttributeCertificate');
+          broadcast('RECORD_UPDATED', { entity: 'IndEnergyAttributeCertificate', id: rid(cert) });
+          closeDialog('allocateModal');
+          renderAll();
+          toast('Allocated ' + fmt(addMwh, 2) + ' MWh to ' + (loc ? loc.code : 'facility') + ' and recomputed Market-Based Scope 2.', 'success');
+        } catch (err) {
+          state.certs = prevCerts;
+          state.entries = prevEntries;
+          renderAll();
+          toast('Allocation failed: ' + (err && err.message ? err.message : 'Server error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+
+      function retireRemovalBatch(certId) {
+        var cert = state.certs.find(function (c) { return rid(c) === certId; });
+        if (!cert) return;
+        askConfirm({
+          title: 'Retire Voluntary Carbon Removal Batch',
+          message: 'Formally retire "' + cert.certificateSerial + '" (' + fmt(cert.totalMwhOrTonnes, 2) + ' tCO2e ' + cert.generationTech + ')? This locks the neutralization claim outside gross Scope 1/2/3 footprints.',
+          okText: 'Retire Removal Batch',
+          isDanger: false,
+          onConfirm: async function () {
+            var prev = state.certs.slice();
+            var patch = { retirementStatus: 'RETIRED', status: 'RETIRED', version: num(cert.version || 1) + 1 };
+            state.certs = state.certs.map(function (c) { return rid(c) === certId ? Object.assign({}, c, patch) : c; });
+            renderAll();
+            try {
+              var a = api();
+              if (state.live && a && typeof a.updateById === 'function') {
+                await a.updateById('IndEnergyAttributeCertificate', certId, patch);
+              }
+              clearSwrCache('IndEnergyAttributeCertificate');
+              broadcast('RECORD_UPDATED', { entity: 'IndEnergyAttributeCertificate', id: certId });
+              toast('Retired ' + cert.certificateSerial + ' (non-netted neutralization locked).', 'success');
+            } catch (err) {
+              state.certs = prev;
+              renderAll();
+              toast('Failed to retire batch: ' + (err && err.message ? err.message : 'Error'), 'error');
+            }
+          }
+        });
+      }
+
+      function deleteCert(certId) {
+        var cert = state.certs.find(function (c) { return rid(c) === certId; });
+        if (!cert) return;
+        if ((cert.retirementStatus || cert.status) !== 'AVAILABLE') {
+          toast('Only AVAILABLE instruments can be deleted.', 'warning');
+          return;
+        }
+        askConfirm({
+          title: 'Delete Certificate',
+          message: 'Delete "' + cert.certificateSerial + '" (' + fmt(cert.totalMwhOrTonnes, 2) + (isRemoval(cert) ? ' tCO2e' : ' MWh') + ')? This action cannot be undone.',
+          okText: 'Delete Certificate',
+          isDanger: true,
+          onConfirm: async function () {
+            var prev = state.certs.slice();
+            state.certs = state.certs.filter(function (c) { return rid(c) !== certId; });
+            renderAll();
+            try {
+              var a = api();
+              if (state.live && a && typeof a.deleteById === 'function') {
+                await a.deleteById('IndEnergyAttributeCertificate', certId);
+              }
+              clearSwrCache('IndEnergyAttributeCertificate');
+              broadcast('RECORD_UPDATED', { entity: 'IndEnergyAttributeCertificate', id: certId });
+              toast('Deleted ' + cert.certificateSerial + '.', 'success');
+            } catch (err) {
+              state.certs = prev;
+              renderAll();
+              toast('Delete failed: ' + (err && err.message ? err.message : 'Error'), 'error');
+            }
+          }
+        });
+      }
+
+      function openCertDetailModal(certId) {
+        var cert = state.certs.find(function (c) { return rid(c) === certId; });
+        if (!cert) return;
+        var loc = locMap()[cert.locationId];
+        var rem = isRemoval(cert);
+        var unit = rem ? 'tCO2e' : 'MWh';
+        var st = cert.retirementStatus || cert.status || 'AVAILABLE';
+        var linkedEntry = state.entries.find(function (e) { return e.eacAllocationId === certId; });
+
+        document.getElementById('detailModalTitle').textContent = cert.certificateSerial;
+        document.getElementById('detailModalSub').textContent = (rem ? 'Voluntary Carbon Removal (Non-Netted)' : 'Scope 2 Contractual Instrument') + ' · Vintage ' + (cert.vintageYear || 2026);
+        document.getElementById('certDetailBody').innerHTML =
+          '<div class="detail-kv-grid">' +
+            '<div class="kv-box"><small>Instrument &amp; Tech</small><strong>' + esc(cert.instrumentType) + ' &middot; ' + esc(cert.generationTech) + '</strong></div>' +
+            '<div class="kv-box"><small>Retirement State</small><strong>' + esc(st) + ' (v' + esc(cert.version || 1) + ')</strong></div>' +
+            '<div class="kv-box"><small>Allocated / Total Volume</small><strong class="tnum">' + fmt(cert.allocatedQuantity, 2) + ' / ' + fmt(cert.totalMwhOrTonnes, 2) + ' ' + unit + '</strong></div>' +
+            '<div class="kv-box"><small>Facility Attribution</small><strong>' + esc(loc ? loc.code + ' · ' + loc.name : 'Corporate Portfolio') + '</strong></div>' +
+          '</div>' +
+          '<div class="guard-box ' + (rem ? 'success' : '') + '">' +
+            (rem
+              ? '<strong>Non-Netting Protocol Invariant:</strong> This removal batch is audited under SBTi Beyond Value Chain Mitigation (BVCM) and excluded from gross Scope 1/2/3 emissions.'
+              : '<strong>Scope 2 Market-Based Treatment:</strong> Applies 0.000 tCO2e/MWh to allocated load while keeping Location-Based grid averages untouched.') +
+          '</div>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--subtle);">' +
+            '<a class="registry-link" href="' + esc(cert.retirementRegistryUrl || '#') + '" target="_blank" rel="noopener noreferrer">Open External Registry Verification &#8599;</a>' +
+            (linkedEntry ? '<a class="btn sm primary" href="#/ghg-entry-detail/' + encodeURIComponent(rid(linkedEntry)) + '" style="color: #ffffff !important;">Inspect ' + esc(linkedEntry.entryNumber) + ' Lineage &rarr;</a>' : '') +
+          '</div>';
+        openDialog('certDetailModal');
+      }
+
+      function openAi(topic) {
+        var vppa = state.certs.find(function (c) { return c.certificateSerial === 'VPPA-TX-SOLAR-2026-004'; });
+        var vppaFree = vppa ? Math.max(0, num(vppa.totalMwhOrTonnes) - num(vppa.allocatedQuantity)) : 2200;
+        var ausAct = state.activities.find(function (a) { return a.referenceNo === 'ACT-2026-004'; });
+        var ausMkt = ausAct ? entriesForActivity(rid(ausAct)).find(function (e) { return e.accountingBasis === 'MARKET_BASED'; }) : null;
+        var rems = certsForPeriod().filter(isRemoval);
+        var remSum = rems.reduce(function (s, c) { return s + num(c.totalMwhOrTonnes); }, 0);
+
+        var promptText = '';
+        var html = '';
+        if (topic === 'nonnet') {
+          promptText = 'Verify GHG Protocol & SBTi non-netting compliance for our voluntary carbon removal batches.';
+          html =
+            '<div class="ai-item"><strong>Non-Netting Audit Passed (0.00 tCO2e Subtracted):</strong> All ' + rems.length + ' <code>CARBON_REMOVAL_OFFSET</code> batches totaling <strong>' + fmt(remSum, 2) + ' tCO2e</strong> (<code>PURO-BIOCHAR-2026-7731</code> 450.00 tCO2e RETIRED; <code>CLIMEWORKS-DAC-2026-092</code> 150.00 tCO2e ALLOCATED) are isolated in Track 2.<div class="cite">Citations: IndEnergyAttributeCertificate (PURO-BIOCHAR-2026-7731, CLIMEWORKS-DAC-2026-092) · AC-3</div></div>';
+        } else if (topic === 'headroom') {
+          promptText = 'Audit all unallocated MWh headroom across Scope 2 contractual instruments.';
+          var freeRows = certsForPeriod().filter(function (c) { return !isRemoval(c) && (num(c.totalMwhOrTonnes) - num(c.allocatedQuantity)) > 0; });
+          html = freeRows.map(function (c) {
+            var free = Math.max(0, num(c.totalMwhOrTonnes) - num(c.allocatedQuantity));
+            return '<div class="ai-item"><strong>' + esc(c.certificateSerial) + ' (' + esc(c.instrumentType) + ' · ' + esc(c.generationTech) + '):</strong> <strong>' + fmt(free, 2) + ' MWh</strong> unallocated out of ' + fmt(c.totalMwhOrTonnes, 2) + ' MWh.<div class="cite">Status: ' + esc(c.retirementStatus) + ' · Vintage ' + esc(c.vintageYear) + '</div></div>';
+          }).join('') || '<div class="ai-item">All Scope 2 instruments are 100% allocated.</div>';
+        } else {
+          promptText = 'Check remaining unallocated MWh on VPPA-TX-SOLAR-2026-004 and model the Market-Based Scope 2 reduction if applied to Austin\'s 1,700 MWh uncovered load.';
+          var curAusMkt = ausMkt ? num(ausMkt.grossTonnesCo2e) : 701.42;
+          html =
+            '<div class="ai-item"><strong>1. Available VPPA Headroom:</strong> <code>VPPA-TX-SOLAR-2026-004</code> holds <strong>' + fmt(vppaFree, 2) + ' MWh</strong> unallocated (4,000.00 MWh contracted minus 1,800.00 MWh allocated).<div class="cite">Citation: IndEnergyAttributeCertificate (VPPA-TX-SOLAR-2026-004)</div></div>' +
+            '<div class="ai-item"><strong>2. Austin Market-Based Impact (LOC-AUS-01):</strong> Matching <strong>1,700.00 MWh</strong> against <code>ACT-2026-004</code> (4,200 MWh total minus 2,500 MWh covered by <code>ERCOT-REC-2026-884102</code>) eliminates the 412.60 kgCO2e/MWh ERCOT residual mix charge, reducing <code>GCE-2026-005</code> from <strong>' + fmt(curAusMkt, 2) + ' tCO2e</strong> to <strong>0.00 tCO2e</strong> while keeping <code>GCE-2026-004</code> Location-Based fixed at <strong>1,568.28 tCO2e</strong>.<div class="cite">Citations: GCE-2026-004, GCE-2026-005, EF-EGRID-ERCOT-RES-2026</div></div>';
+          if (vppa && !isAuditor() && !periodLocked() && vppaFree >= 1700) {
+            var ausLoc = state.locations.find(function (l) { return l.code === 'LOC-AUS-01'; });
+            if (ausLoc) {
+              html += '<div><button type="button" class="btn sm primary" data-stage-vppa-alloc="' + esc(rid(vppa)) + '" data-stage-loc="' + esc(rid(ausLoc)) + '" style="color: #ffffff !important;">Stage 1,700 MWh Allocation in Modal</button></div>';
+            }
+          }
+        }
+
+        document.getElementById('aiAnswerBox').innerHTML = '<div class="ai-prompt">' + esc(promptText) + '</div>' + html;
+        broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+          appSlug: 'environmental-and-sustainability-esg-reporting',
+          route: 'eac-certificates',
+          prompt: promptText
+        });
+        openDialog('aiModal');
+      }
+
+      function clearAllFilters() {
+        state.filters = { search: '', instrumentType: 'ALL', tech: 'ALL', status: 'ALL', locationId: 'ALL' };
+        saveFilters();
+        renderAll();
+      }
+
+      function bindEvents() {
+        document.getElementById('periodSelect').addEventListener('change', function (e) {
+          state.activePeriodId = e.target.value;
+          saveFilters();
+          renderAll();
+        });
+
+        document.getElementById('btnRegisterCert').addEventListener('click', function () { openCertModal(''); });
+        document.getElementById('btnAskRapider').addEventListener('click', function () { openAi('vppa'); });
+        document.getElementById('btnJumpRemovals').addEventListener('click', function () {
+          state.activeTrack = 'CARBON_REMOVAL';
+          state.filters.instrumentType = 'ALL';
+          state.filters.tech = 'ALL';
+          saveFilters();
+          renderAll();
+        });
+
+        document.getElementById('trackTabs').addEventListener('click', function (e) {
+          var tab = e.target.closest('[data-track]');
+          if (!tab) return;
+          state.activeTrack = tab.getAttribute('data-track');
+          state.filters.instrumentType = 'ALL';
+          state.filters.tech = 'ALL';
+          saveFilters();
+          renderAll();
+        });
+
+        document.getElementById('searchInput').addEventListener('input', function (e) {
+          state.filters.search = e.target.value;
+          saveFilters();
+          renderActiveFilterTags();
+          renderTrackPanel();
+        });
+        document.getElementById('filterType').addEventListener('change', function (e) {
+          state.filters.instrumentType = e.target.value;
+          saveFilters();
+          renderActiveFilterTags();
+          renderTrackPanel();
+        });
+        document.getElementById('filterTech').addEventListener('change', function (e) {
+          state.filters.tech = e.target.value;
+          saveFilters();
+          renderActiveFilterTags();
+          renderTrackPanel();
+        });
+        document.getElementById('filterStatus').addEventListener('change', function (e) {
+          state.filters.status = e.target.value;
+          saveFilters();
+          renderActiveFilterTags();
+          renderTrackPanel();
+        });
+        document.getElementById('filterLocation').addEventListener('change', function (e) {
+          state.filters.locationId = e.target.value;
+          saveFilters();
+          renderActiveFilterTags();
+          renderTrackPanel();
+        });
+
+        document.getElementById('btnClearAllFilters').addEventListener('click', clearAllFilters);
+        document.getElementById('btnEmptyReset').addEventListener('click', clearAllFilters);
+
+        document.getElementById('fInstrumentType').addEventListener('change', function (e) {
+          syncTechOptionsForType(e.target.value, '');
+        });
+        document.getElementById('certForm').addEventListener('submit', saveCertForm);
+        document.getElementById('allocateForm').addEventListener('submit', saveAllocationForm);
+        document.getElementById('allocTargetLoc').addEventListener('change', computeAllocationImpactPreview);
+        document.getElementById('allocMwh').addEventListener('input', computeAllocationImpactPreview);
+
+        document.getElementById('rapiderConfirmCancelBtn').addEventListener('click', function () {
+          confirmCallback = null;
+          closeDialog('confirmDialog');
+        });
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          var btn = this;
+          if (btn.disabled) return;
+          btn.disabled = true;
+          var fn = confirmCallback;
+          confirmCallback = null;
+          try { if (fn) await fn(); } finally { btn.disabled = false; closeDialog('confirmDialog'); }
+        });
+
+        document.addEventListener('click', function (e) {
+          var t;
+          if ((t = e.target.closest('[data-close-dialog]'))) { closeDialog(t.getAttribute('data-close-dialog')); return; }
+          if ((t = e.target.closest('[data-clear-filter]'))) {
+            var k = t.getAttribute('data-clear-filter');
+            state.filters[k] = k === 'search' ? '' : 'ALL';
+            saveFilters();
+            renderAll();
+            return;
+          }
+          if ((t = e.target.closest('[data-inspect-cert]'))) { openCertDetailModal(t.getAttribute('data-inspect-cert')); return; }
+          if ((t = e.target.closest('[data-edit-cert]'))) { if (!t.disabled) openCertModal(t.getAttribute('data-edit-cert')); return; }
+          if ((t = e.target.closest('[data-delete-cert]'))) { if (!t.disabled) deleteCert(t.getAttribute('data-delete-cert')); return; }
+          if ((t = e.target.closest('[data-open-allocate]'))) { openAllocateModal(t.getAttribute('data-open-allocate')); return; }
+          if ((t = e.target.closest('[data-retire-removal]'))) { retireRemovalBatch(t.getAttribute('data-retire-removal')); return; }
+          if ((t = e.target.closest('[data-quick-match-cert]'))) {
+            openAllocateModal(t.getAttribute('data-quick-match-cert'), t.getAttribute('data-quick-match-loc'), t.getAttribute('data-quick-match-mwh'));
+            return;
+          }
+          if ((t = e.target.closest('[data-ai-q]'))) { openAi(t.getAttribute('data-ai-q')); return; }
+          if ((t = e.target.closest('[data-stage-vppa-alloc]'))) {
+            closeDialog('aiModal');
+            openAllocateModal(t.getAttribute('data-stage-vppa-alloc'), t.getAttribute('data-stage-loc'), 1700);
+            return;
+          }
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          try {
+            window.rapiderApi.on('RECORD_UPDATED', function (p) { if (p && /IndEnergyAttributeCertificate|IndGhgCalculationEntry/.test(String(p.entity || ''))) loadData(); });
+            window.rapiderApi.on('RECORD_CREATED', function (p) { if (p && /IndEnergyAttributeCertificate/.test(String(p.entity || ''))) loadData(); });
+          } catch (_) {}
+        }
+        window.addEventListener('storage', function () { renderAuditor(); });
+      }
+
+      /* ---------- SWR Data Hydration ---------- */
+      function hydratePreview() {
+        state.live = false;
+        state.certs = PREVIEW_SEED.certs.map(function (x) { return Object.assign({}, x); });
+        state.locations = PREVIEW_SEED.locations.slice();
+        state.periods = PREVIEW_SEED.periods.slice();
+        state.activities = PREVIEW_SEED.activities.slice();
+        state.entries = PREVIEW_SEED.entries.map(function (x) { return Object.assign({}, x); });
+        state.factors = PREVIEW_SEED.factors.slice();
+      }
+
+      async function loadData() {
+        var a = api();
+        if (a && typeof a.findSWR === 'function') {
+          try {
+            var res = await Promise.all([
+              a.findSWR('IndEnergyAttributeCertificate', { order: ['vintageYear DESC'] }),
+              a.findSWR('HrLocation', { order: ['code ASC'] }),
+              a.findSWR('IndEsgReportingPeriod', { order: ['startDate DESC'] }),
+              a.findSWR('IndActivityRecord', { order: ['referenceNo ASC'] }),
+              a.findSWR('IndGhgCalculationEntry', { order: ['entryNumber ASC'] }),
+              a.findSWR('IndEmissionFactor', { order: ['factorCode ASC'] }),
+              typeof a.countSWR === 'function' ? a.countSWR('IndEnergyAttributeCertificate', {}) : Promise.resolve(0)
+            ]);
+            var certs = clean(res[0]);
+            if (certs.length) {
+              state.live = true;
+              state.certs = certs;
+              state.locations = clean(res[1]);
+              state.periods = clean(res[2]);
+              state.activities = clean(res[3]);
+              state.entries = clean(res[4]);
+              state.factors = clean(res[5]);
+            } else {
+              hydratePreview();
+            }
+          } catch (_) {
+            hydratePreview();
+          }
+        } else {
+          hydratePreview();
+        }
+        renderAll();
+      }
+
+      restoreFilters();
+      bindEvents();
+      loadData();
+    })();
+  </script>
+</body>
+</html>
