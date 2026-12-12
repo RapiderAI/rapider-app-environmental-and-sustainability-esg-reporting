@@ -1,0 +1,3922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activity &amp; Spend Feeds — Rapider Environmental &amp; Sustainability / ESG Reporting</title>
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5641cf;
+      --primary-soft-bg: #f3f0ff;
+      --primary-soft-text: #53389e;
+      --primary-soft-border: #e1dafc;
+      --hero-bg: #252840;
+      --hero-border: #343857;
+      --hero-text: #ffffff;
+      --hero-muted: rgba(255, 255, 255, 0.74);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --line: #e9ecf3;
+      --line-strong: #d7dce8;
+      --success-text: #1f7a5c;
+      --success-bg: #e7f3ec;
+      --success-border: #c3e4d2;
+      --warning-text: #9a6714;
+      --warning-bg: #fff2e2;
+      --warning-border: #f5dbb2;
+      --danger-text: #b43b52;
+      --danger-bg: #fbecee;
+      --danger-border: #f3cbd3;
+      --danger-solid: #c93b55;
+      --danger-solid-hover: #af2e46;
+      --info-text: #2e6699;
+      --info-bg: #e9f1fb;
+      --info-border: #cfe0f5;
+      --neutral-text: #59647a;
+      --neutral-bg: #f1f3f8;
+      --scope1-color: #252840;
+      --scope2-color: #6854df;
+      --scope3-color: #26836b;
+      --radius-card: 14px;
+      --radius-btn: 9px;
+      --radius-tag: 5px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html.dark, body.dark {
+      --canvas: #121521;
+      --card: #1a1e2e;
+      --subtle: #20253a;
+      --ink: #eef2ff;
+      --muted: #9aa6c1;
+      --line: #2a314a;
+      --line-strong: #37405f;
+      --primary-soft-bg: rgba(104, 84, 223, 0.18);
+      --primary-soft-text: #cbc2ff;
+      --primary-soft-border: rgba(104, 84, 223, 0.36);
+      --success-bg: rgba(31, 122, 92, 0.2);
+      --success-text: #6ee7b7;
+      --warning-bg: rgba(154, 103, 20, 0.22);
+      --warning-text: #fcd34d;
+      --danger-bg: rgba(180, 59, 82, 0.22);
+      --danger-text: #fda4af;
+      --info-bg: rgba(46, 102, 153, 0.22);
+      --info-text: #93c5fd;
+      --neutral-bg: #252b41;
+      --neutral-text: #c1cbe0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tnum {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* 2-Column Host-Safe Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+      background: var(--canvas);
+      transition: grid-template-columns 0.18s ease;
+    }
+
+    .shell.sidebar-collapsed {
+      grid-template-columns: 68px minmax(0, 1fr);
+    }
+
+    /* Collapsible Suite Left Sidebar */
+    aside.sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+      transition: width 0.18s ease, padding 0.18s ease;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 4px 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+
+    button.brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: left;
+      min-width: 0;
+      flex: 1;
+    }
+
+    button.brand:hover {
+      background: var(--subtle);
+    }
+
+    .suite-icon-container {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .suite-expand-icon {
+      display: none;
+    }
+
+    aside.sidebar.sidebar-collapsed .suite-icon-container:hover .suite-logo-svg {
+      display: none;
+    }
+
+    aside.sidebar.sidebar-collapsed .suite-icon-container:hover .suite-expand-icon {
+      display: inline-flex;
+    }
+
+    .suite-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .suite-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .sidebar-collapse-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sidebar-collapse-btn:hover {
+      color: var(--ink);
+      background: var(--subtle);
+    }
+
+    aside.sidebar.sidebar-collapsed .suite-meta,
+    aside.sidebar.sidebar-collapsed .sidebar-collapse-btn,
+    aside.sidebar.sidebar-collapsed .nav-section-title,
+    aside.sidebar.sidebar-collapsed .sidebar-label,
+    aside.sidebar.sidebar-collapsed .sidebar-footer-text {
+      display: none !important;
+    }
+
+    aside.sidebar.sidebar-collapsed .brand-row {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    aside.sidebar.sidebar-collapsed .nav-link {
+      justify-content: center;
+      padding: 9px;
+    }
+
+    .nav-section {
+      margin-bottom: 16px;
+    }
+
+    .nav-section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #5b657d;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--subtle);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft-bg);
+      color: var(--primary-soft-text);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success-text);
+      flex-shrink: 0;
+    }
+
+    .shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 25;
+    }
+
+    /* Main Content Canvas */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--canvas);
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 28px 32px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .head-left {
+      min-width: 0;
+      flex: 1 1 340px;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1.page-title {
+      margin: 0 0 6px;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.9px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 740px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-menu {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Controls & Buttons */
+    .control-select {
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .control-select.sm {
+      height: 34px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn:hover {
+      background: var(--subtle);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.icon-only {
+      width: 30px;
+      padding: 0;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+
+    .btn.danger {
+      background: var(--danger-solid);
+      border-color: var(--danger-solid);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover {
+      background: var(--danger-solid-hover);
+      border-color: var(--danger-solid-hover);
+      color: #ffffff !important;
+    }
+
+    .btn.danger-outline {
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+      background: var(--card);
+    }
+
+    .btn.danger-outline:hover {
+      background: var(--danger-bg);
+    }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-primary { background: var(--primary-soft-bg); color: var(--primary-soft-text); }
+    .tag-success { background: var(--success-bg); color: var(--success-text); }
+    .tag-warning { background: var(--warning-bg); color: var(--warning-text); }
+    .tag-danger { background: var(--danger-bg); color: var(--danger-text); }
+    .tag-info { background: var(--info-bg); color: var(--info-text); }
+    .tag-neutral { background: var(--neutral-bg); color: var(--neutral-text); }
+
+    /* Auditor Read-Only Banner */
+    .auditor-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      border-radius: 10px;
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+      font-size: 13px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .auditor-banner.visible {
+      display: flex;
+    }
+
+    /* 4-Connector Live Sync Health Rail (Distinct from Dashboard Bento & Ledger Reconciliation Strip) */
+    .connector-rail {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .connector-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .connector-card:hover {
+      border-color: var(--primary-soft-border);
+      background: var(--subtle);
+    }
+
+    .connector-card.active-filter {
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .conn-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .conn-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .conn-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--primary-soft-bg);
+      color: var(--primary-soft-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .conn-icon.dark {
+      background: var(--hero-bg);
+      color: #ffffff;
+    }
+
+    .conn-icon.amber {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+
+    .conn-icon.teal {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .conn-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .conn-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .conn-stats {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--subtle);
+      border: 1px solid var(--line);
+    }
+
+    .conn-count {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+    }
+
+    .conn-count-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .conn-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    /* Outlier Triage & AI Spend Classification Split Strip */
+    .triage-strip {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .triage-card {
+      border-radius: var(--radius-card);
+      padding: 15px 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .triage-card.outlier {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+    }
+
+    .triage-card.ai-suggest {
+      background: var(--primary-soft-bg);
+      border-color: var(--primary-soft-border);
+    }
+
+    .triage-card.clear {
+      grid-column: 1 / -1;
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      align-items: center;
+    }
+
+    .triage-content {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .triage-kicker {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .triage-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+
+    .triage-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink);
+      opacity: 0.88;
+      line-height: 1.45;
+    }
+
+    .triage-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Main Staging Workspace Panel */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .panel-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--subtle);
+      flex-wrap: wrap;
+    }
+
+    .view-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .view-tab {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .view-tab:hover {
+      color: var(--ink);
+    }
+
+    .view-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 19px;
+      padding: 0 6px;
+      border-radius: 5px;
+      background: var(--neutral-bg);
+      color: var(--neutral-text);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .view-tab.active .tab-count {
+      background: var(--primary-soft-bg);
+      color: var(--primary-soft-text);
+    }
+
+    .panel-tab-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 9px;
+    }
+
+    .staging-toolbar {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 260px;
+      max-width: 400px;
+      height: 36px;
+      padding: 0 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      background: var(--subtle);
+    }
+
+    .search-box:focus-within {
+      background: var(--card);
+      border-color: var(--primary);
+    }
+
+    .search-box svg {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 3px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--ink);
+    }
+
+    .filter-pill.active {
+      background: var(--card);
+      color: var(--primary-soft-text);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.08);
+    }
+
+    .toolbar-selects {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Active Filter Tags Bar (#activeFilterTagsBar) */
+    .active-filter-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      background: var(--primary-soft-bg);
+      border-bottom: 1px solid var(--primary-soft-border);
+    }
+
+    .active-filter-bar.visible {
+      display: flex;
+    }
+
+    .active-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary-soft-text);
+      margin-right: 2px;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--primary-soft-border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .filter-chip-remove {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .filter-chip-remove:hover {
+      color: var(--danger-text);
+    }
+
+    .clear-all-btn {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+
+    .clear-all-btn:hover {
+      text-decoration: underline;
+      background: rgba(104, 84, 223, 0.08);
+    }
+
+    /* Staging Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.feed-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1020px;
+    }
+
+    table.feed-table thead th {
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--subtle);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    table.feed-table thead th.num-col {
+      text-align: right;
+    }
+
+    table.feed-table tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    table.feed-table tbody tr:hover {
+      background: var(--subtle);
+    }
+
+    table.feed-table tbody tr.row-anomaly {
+      background: rgba(255, 242, 226, 0.45);
+    }
+
+    table.feed-table tbody tr.row-unmapped {
+      background: rgba(243, 240, 255, 0.45);
+    }
+
+    .record-ref-btn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-align: left;
+    }
+
+    .record-ref-btn:hover {
+      text-decoration: underline;
+    }
+
+    .cell-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.4;
+      max-width: 300px;
+    }
+
+    .cell-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: flex-start;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .num-cell {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .qty-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+    }
+
+    .dqi-bar-track {
+      width: 64px;
+      height: 5px;
+      border-radius: 4px;
+      background: var(--neutral-bg);
+      overflow: hidden;
+      margin-top: 3px;
+    }
+
+    .dqi-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    .actions-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .feed-foot {
+      padding: 13px 20px;
+      background: var(--subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .foot-totals {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .inline-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+    }
+
+    .inline-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Empty States */
+    .empty-state {
+      padding: 40px 24px;
+      text-align: center;
+      background: var(--card);
+    }
+
+    .empty-state strong {
+      display: block;
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      margin: 0 auto 14px;
+      max-width: 520px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Dialogs */
+    dialog {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--ink);
+      width: min(660px, calc(100vw - 32px));
+      max-height: calc(100vh - 48px);
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(23, 33, 55, 0.22);
+    }
+
+    dialog::backdrop {
+      background: rgba(23, 33, 55, 0.48);
+      backdrop-filter: blur(2px);
+    }
+
+    .dlg-head {
+      padding: 17px 22px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dlg-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .dlg-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .dlg-close:hover {
+      background: var(--subtle);
+      color: var(--ink);
+    }
+
+    .dlg-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+      max-height: calc(100vh - 200px);
+    }
+
+    .dlg-foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--line);
+      background: var(--subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .proof-box {
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+
+    .sync-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sync-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--subtle);
+    }
+
+    .ai-box {
+      background: var(--primary-soft-bg);
+      border: 1px solid var(--primary-soft-border);
+      border-radius: 11px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .ai-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ai-msg {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 11px 14px;
+      background: var(--subtle);
+      font-size: 13px;
+    }
+
+    .ai-msg.user {
+      background: var(--primary-soft-bg);
+      border-color: var(--primary-soft-border);
+    }
+
+    .ai-msg-meta {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .ai-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .ai-prompt-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .ai-prompt-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .ai-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ai-input {
+      flex: 1;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--card);
+    }
+
+    /* Toast Rack */
+    .toast-rack {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 11px 15px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(23, 33, 55, 0.24);
+      max-width: 390px;
+    }
+
+    .toast.success { border-left: 4px solid #34d399; }
+    .toast.error { border-left: 4px solid #fb7185; }
+    .toast.info { border-left: 4px solid #93c5fd; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1180px) {
+      .connector-rail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .triage-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      aside.sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 248px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .shell.mobile-nav-open aside.sidebar {
+        transform: translateX(0);
+      }
+      .shell.mobile-nav-open .shade {
+        display: block;
+      }
+      .mobile-menu {
+        display: inline-flex;
+      }
+      .page {
+        padding: 20px 16px 36px;
+      }
+      .connector-rail {
+        grid-template-columns: 1fr;
+      }
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Host-safe full-width layout invariants */
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+      <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="appShell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <button type="button" class="brand" data-action="expand-sidebar" title="ESG Reporting">
+          <span class="suite-icon-container" aria-hidden="true">
+            <svg class="suite-logo-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+            <svg class="suite-expand-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </span>
+          <span class="suite-meta">
+            <span class="suite-title">ESG Reporting</span>
+            <span class="suite-sub">IND · Carbon Ledger</span>
+          </span>
+        </button>
+        <button type="button" class="sidebar-collapse-btn" data-action="collapse-sidebar" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav aria-label="Primary sections">
+        <div class="nav-section">
+          <div class="nav-section-title">Overview</div>
+          <div class="nav-list">
+            <a href="#/esg-dashboard" class="nav-link" data-route="esg-dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span class="sidebar-label">Climate &amp; ESG Command</span>
+            </a>
+            <a href="#/ghg-ledger" class="nav-link" data-route="ghg-ledger">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span class="sidebar-label">GHG Emissions Ledger</span>
+            </a>
+            <a href="#/activity-ingestion" class="nav-link active" data-route="activity-ingestion">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span class="sidebar-label">Activity &amp; Spend Feeds</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Disclosures &amp; Targets</div>
+          <div class="nav-list">
+            <a href="#/esg-metrics" class="nav-link" data-route="esg-metrics">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span class="sidebar-label">E, S &amp; G Metric Hub</span>
+            </a>
+            <a href="#/disclosure-hub" class="nav-link" data-route="disclosure-hub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span class="sidebar-label">CSRD / ISSB Disclosures</span>
+            </a>
+            <a href="#/decarbonization-plan" class="nav-link" data-route="decarbonization-plan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+              <span class="sidebar-label">Net-Zero &amp; Abatement</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Governance</div>
+          <div class="nav-list">
+            <a href="#/emission-factors" class="nav-link" data-route="emission-factors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <span class="sidebar-label">Emission Factor Library</span>
+            </a>
+            <a href="#/eac-certificates" class="nav-link" data-route="eac-certificates">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+              <span class="sidebar-label">Renewable EACs &amp; Offsets</span>
+            </a>
+            <a href="#/reporting-periods" class="nav-link" data-route="reporting-periods">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span class="sidebar-label">Boundaries &amp; Assurance</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="sidebar-footer-text">GHG Protocol &amp; CSRD Ready</span>
+      </div>
+    </aside>
+
+    <div class="shade" data-action="close-menu"></div>
+
+    <main id="main-content" style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <div class="auditor-banner" id="auditorBanner" role="status">
+          <span><strong>External Assurance Read-Only Mode (EsgExternalAuditor):</strong> Connector sync, WorkItem routing, factor mapping, and record deletions are locked. Source inspection and dedupe audit remain active.</span>
+          <a href="#/reporting-periods" class="btn sm" data-route="reporting-periods">Manage in Boundaries &amp; Assurance</a>
+        </div>
+
+        <header class="page-head">
+          <div class="head-left">
+            <div class="eyebrow-row">
+              <button type="button" class="mobile-menu" data-action="menu" aria-label="Open navigation">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              </button>
+              <span class="eyebrow">IND SUITE · CROSS-SUITE ACTIVITY &amp; SPEND INGESTION</span>
+              <span id="periodBoundaryBadge" class="tag tag-neutral">OPERATIONAL_CONTROL · IPCC_AR6</span>
+              <span class="tag tag-info">Dedupe: Period &times; Source &times; ExtRef</span>
+            </div>
+            <h1 class="page-title">Activity &amp; Spend Feeds</h1>
+            <p class="subtitle">Automated cross-suite ingestion from #194 utilities, AP supplier bills, travel expenses, and fleet assets with statistical outlier triage (&gt;3&sigma;) and AI-assisted spend factor mapping.</p>
+          </div>
+
+          <div class="head-actions">
+            <select id="periodSelect" class="control-select" aria-label="Select ESG reporting period"></select>
+            <button type="button" id="btnAskRapider" class="btn" data-action="ai">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" id="btnSyncSources" class="btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              <span>Sync Rapider Sources</span>
+            </button>
+            <button type="button" id="btnLogActivity" class="btn primary" style="color: #ffffff !important;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>+ Log / Map Activity</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- 4-Connector Live Sync Health Rail -->
+        <section class="connector-rail" aria-label="Cross-suite data source connectors">
+          <button type="button" class="connector-card" id="connCardUtility" data-connector-filter="UTILITY_APP_194">
+            <div class="conn-top">
+              <div class="conn-title-group">
+                <span class="conn-icon dark" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </span>
+                <div>
+                  <div class="conn-name">#194 Utility Management</div>
+                  <div class="conn-sub">Gas &amp; interval electricity meters</div>
+                </div>
+              </div>
+              <span class="tag tag-success">Synced</span>
+            </div>
+            <div class="conn-stats">
+              <div>
+                <span class="conn-count tnum" id="connUtilityCount">3</span>
+                <span class="conn-count-label">meter feeds</span>
+              </div>
+              <span class="tnum" id="connUtilityQty" style="font-size:12px;font-weight:600;color:var(--ink);">7,050 MWh · 145k therm</span>
+            </div>
+            <div class="conn-foot">
+              <span>DQI 1.1 – 1.2 (Primary)</span>
+              <span class="mono" style="font-size:11px;">UB-194-2026-*</span>
+            </div>
+          </button>
+
+          <button type="button" class="connector-card" id="connCardAp" data-connector-filter="AP_BILLS">
+            <div class="conn-top">
+              <div class="conn-title-group">
+                <span class="conn-icon amber" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                </span>
+                <div>
+                  <div class="conn-name">accpayable (FinSupplierBill)</div>
+                  <div class="conn-sub">Scope 3 Cat 1/2/4 &amp; primary PCFs</div>
+                </div>
+              </div>
+              <span class="tag tag-warning" id="connApBadge">2 Triage</span>
+            </div>
+            <div class="conn-stats">
+              <div>
+                <span class="conn-count tnum" id="connApCount">4</span>
+                <span class="conn-count-label">staged bills</span>
+              </div>
+              <span class="tnum" id="connApPending" style="font-size:12px;font-weight:600;color:var(--primary);">2 unstaged AP ready</span>
+            </div>
+            <div class="conn-foot">
+              <span id="connApSubfoot">1 Hold · 1 Unmapped</span>
+              <span class="mono" style="font-size:11px;">BILL-2026-*</span>
+            </div>
+          </button>
+
+          <button type="button" class="connector-card" id="connCardExpenses" data-connector-filter="EXPENSE_CLAIM">
+            <div class="conn-top">
+              <div class="conn-title-group">
+                <span class="conn-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                </span>
+                <div>
+                  <div class="conn-name">expenses (ExpExpense)</div>
+                  <div class="conn-sub">Scope 3 Cat 6 air, rail &amp; hotel</div>
+                </div>
+              </div>
+              <span class="tag tag-success">Synced</span>
+            </div>
+            <div class="conn-stats">
+              <div>
+                <span class="conn-count tnum" id="connExpenseCount">1</span>
+                <span class="conn-count-label">approved feed</span>
+              </div>
+              <span class="tnum" id="connExpenseMeta" style="font-size:12px;font-weight:600;color:var(--ink);">940,000 pkm</span>
+            </div>
+            <div class="conn-foot">
+              <span>DQI 2.1 (DEFRA RF)</span>
+              <span class="mono" style="font-size:11px;">EXP-2026-BATCH-05</span>
+            </div>
+          </button>
+
+          <button type="button" class="connector-card" id="connCardAssets" data-connector-filter="ASSET_AND_MANUAL">
+            <div class="conn-top">
+              <div class="conn-title-group">
+                <span class="conn-icon teal" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                </span>
+                <div>
+                  <div class="conn-name">assets &amp; maintenance</div>
+                  <div class="conn-sub">Fleet diesel, chillers &amp; CSV uploads</div>
+                </div>
+              </div>
+              <span class="tag tag-neutral" id="connAssetBadge">Scope 1</span>
+            </div>
+            <div class="conn-stats">
+              <div>
+                <span class="conn-count tnum" id="connAssetCount">2</span>
+                <span class="conn-count-label">asset logs</span>
+              </div>
+              <span class="tnum" id="connAssetMeta" style="font-size:12px;font-weight:600;color:var(--ink);">Fleet + R-410A</span>
+            </div>
+            <div class="conn-foot">
+              <span>AST-FLT-201 · WO-2026-0812</span>
+              <span style="font-weight:600;color:var(--primary);">Filter queue</span>
+            </div>
+          </button>
+        </section>
+
+        <!-- Dynamic Outlier Triage & AI Spend Classification Strip -->
+        <section class="triage-strip" id="triageStrip" aria-label="Ingestion anomaly triage and AI factor suggestions"></section>
+
+        <!-- Main Staging Queue & Cross-Suite Feeds Panel -->
+        <section class="panel" aria-label="Activity and spend ingestion staging queue">
+          <div class="panel-tabs">
+            <div class="view-tabs" role="tablist" aria-label="Ingestion feed views">
+              <button type="button" class="view-tab active" role="tab" aria-selected="true" data-feed-view="staging">
+                <span>Staging Queue</span>
+                <span class="tab-count tnum" id="tabCountStaging">0</span>
+              </button>
+              <button type="button" class="view-tab" role="tab" aria-selected="false" data-feed-view="assets">
+                <span>Asset &amp; Fleet Logs</span>
+                <span class="tab-count tnum" id="tabCountAssets">0</span>
+              </button>
+              <button type="button" class="view-tab" role="tab" aria-selected="false" data-feed-view="ap-bills">
+                <span>Unstaged AP Bills (accpayable)</span>
+                <span class="tab-count tnum" id="tabCountApBills">0</span>
+              </button>
+            </div>
+            <div class="panel-tab-actions">
+              <button type="button" class="btn sm" id="btnOpenCsvUpload">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>CSV Upload</span>
+              </button>
+              <a href="#/ghg-ledger" class="btn sm" data-route="ghg-ledger">View GHG Ledger &rarr;</a>
+            </div>
+          </div>
+
+          <div class="staging-toolbar" id="stagingToolbar">
+            <div class="toolbar-row">
+              <div class="search-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="searchInput" placeholder="Search ACT-2026-*, BILL-2026-*, meter, supplier, facility..." aria-label="Search activity and spend feeds" />
+              </div>
+
+              <div class="pill-group" role="group" aria-label="Quick feed filter pills">
+                <button type="button" class="filter-pill active" data-quick-pill="ALL">All</button>
+                <button type="button" class="filter-pill" data-quick-pill="UNMAPPED">Unmapped Spend</button>
+                <button type="button" class="filter-pill" data-quick-pill="ANOMALY_HOLD">Anomaly Hold</button>
+                <button type="button" class="filter-pill" data-quick-pill="UTILITY_APP_194">#194 Utilities</button>
+                <button type="button" class="filter-pill" data-quick-pill="AP_BILLS">AP Bills</button>
+                <button type="button" class="filter-pill" data-quick-pill="ASSET_AND_MANUAL">Asset &amp; Fleet</button>
+              </div>
+            </div>
+
+            <div class="toolbar-row">
+              <div class="toolbar-selects">
+                <select id="scopeFilter" class="control-select sm" aria-label="Filter by GHG Scope">
+                  <option value="ALL">All Scopes (1, 2 &amp; 3)</option>
+                  <option value="SCOPE_1">Scope 1 — Direct Combustion &amp; Fugitive</option>
+                  <option value="SCOPE_2">Scope 2 — Purchased Grid Electricity</option>
+                  <option value="SCOPE_3">Scope 3 — Value Chain Spend &amp; Travel</option>
+                </select>
+                <select id="locationFilter" class="control-select sm" aria-label="Filter by facility location">
+                  <option value="ALL">All Facilities (HrLocation)</option>
+                </select>
+                <select id="statusFilter" class="control-select sm" aria-label="Filter by mapping status">
+                  <option value="ALL">All Mapping States</option>
+                  <option value="UNMAPPED">UNMAPPED</option>
+                  <option value="ANOMALY_HOLD">ANOMALY_HOLD</option>
+                  <option value="MAPPED">MAPPED</option>
+                  <option value="CALCULATED">CALCULATED</option>
+                </select>
+              </div>
+              <span class="tnum" id="toolbarSummaryCount" style="font-size:12px;color:var(--muted);font-weight:600;">Showing 0 records</span>
+            </div>
+          </div>
+
+          <!-- Active Filter Tags Bar (#activeFilterTagsBar) -->
+          <div class="active-filter-bar" id="activeFilterTagsBar" role="region" aria-label="Active search and filter tags"></div>
+
+          <!-- View 1: Primary Staging Queue Table -->
+          <div id="stagingQueueView">
+            <div class="table-wrap">
+              <table class="feed-table" aria-label="Activity and spend ingestion staging queue">
+                <thead>
+                  <tr>
+                    <th>Activity Ref</th>
+                    <th>Source &amp; External Ref</th>
+                    <th>Scope &amp; Facility</th>
+                    <th class="num-col">Quantity / Spend</th>
+                    <th>DQI Score</th>
+                    <th>Mapping Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="stagingTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- View 2: Asset & Fleet Logs (OpsOperationsAsset + OpsMaintenanceWorkOrder) -->
+          <div id="assetLogsView" style="display:none;">
+            <div class="table-wrap">
+              <table class="feed-table" aria-label="Asset fuel and refrigerant maintenance logs">
+                <thead>
+                  <tr>
+                    <th>Asset / Work Order</th>
+                    <th>Equipment &amp; Class</th>
+                    <th>Facility &amp; Boundary</th>
+                    <th class="num-col">Logged Fuel / Charge</th>
+                    <th>Ingestion Linkage</th>
+                    <th>Workflow State</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="assetTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- View 3: Unstaged AP Bills (FinSupplierBill) -->
+          <div id="apBillsView" style="display:none;">
+            <div class="table-wrap">
+              <table class="feed-table" aria-label="Posted supplier bills queued from accpayable">
+                <thead>
+                  <tr>
+                    <th>Bill Number</th>
+                    <th>Supplier Profile</th>
+                    <th>Procurement Category</th>
+                    <th class="num-col">Bill Total</th>
+                    <th>OCR &amp; Match State</th>
+                    <th>ESG Ingestion Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="apBillsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="empty-state" id="emptyStateBox" style="display:none;">
+            <strong id="emptyStateTitle">No activity records match the active filters</strong>
+            <p id="emptyStateDesc">Adjust your connector pill, scope filter, or search query, or pull validated records from #194 utilities and accpayable.</p>
+            <div style="display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+              <button type="button" class="btn sm" id="btnEmptyClear">Clear all filters</button>
+              <button type="button" class="btn sm primary" id="btnEmptySync" style="color: #ffffff !important;">Sync Rapider Sources</button>
+            </div>
+          </div>
+
+          <div class="feed-foot">
+            <div class="foot-totals tnum" id="feedFooterSummary"></div>
+            <div>
+              <a href="#/emission-factors" class="inline-link" data-route="emission-factors">Manage Emission Factors &amp; PCF Approvals &rarr;</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Sync Rapider Sources Dialog (ind.esg.syncSourceActivities + esgSourceIngestionAndDedupeWorkflow) -->
+  <dialog id="syncSourcesDialog" aria-labelledby="syncDialogTitle">
+    <div class="dlg-head">
+      <h2 id="syncDialogTitle">Sync Cross-Suite Rapider Sources</h2>
+      <button type="button" class="dlg-close" id="btnCloseSyncX" aria-label="Close sync dialog">&times;</button>
+    </div>
+    <div class="dlg-body" id="syncDialogBody"></div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="btnCancelSync">Cancel</button>
+      <button type="button" class="btn primary" id="btnConfirmSync" style="color: #ffffff !important;">Run Idempotent Sync</button>
+    </div>
+  </dialog>
+
+  <!-- AI Spend-to-Factor Mapper Dialog (ESG-026 + projectChannelMessage) -->
+  <dialog id="aiMapperDialog" aria-labelledby="aiMapperTitle">
+    <div class="dlg-head">
+      <h2 id="aiMapperTitle">AI Spend-to-Emission-Factor Mapper</h2>
+      <button type="button" class="dlg-close" id="btnCloseMapperX" aria-label="Close AI factor mapper">&times;</button>
+    </div>
+    <form id="aiMapperForm">
+      <div class="dlg-body">
+        <div class="ai-box" id="aiMapperRecommendationBox"></div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="mapScopeSelect">GHG Scope</label>
+            <select id="mapScopeSelect" required>
+              <option value="SCOPE_3">SCOPE_3 (Value Chain)</option>
+              <option value="SCOPE_1">SCOPE_1 (Direct)</option>
+              <option value="SCOPE_2">SCOPE_2 (Electricity)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mapCatInput">Scope 3 Category (1–15)</label>
+            <input type="number" id="mapCatInput" min="1" max="15" value="1" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="mapFactorSelect">Pinned IndEmissionFactor (Human Confirmation Required)</label>
+          <select id="mapFactorSelect" required></select>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="mapDqiInput">Data Quality Score (DQI 1.0 – 5.0)</label>
+            <input type="number" step="0.1" min="1" max="5" id="mapDqiInput" required />
+          </div>
+          <div class="field">
+            <label>Estimated Gross Impact</label>
+            <div class="proof-box tnum" id="mapEstimatedPreview" style="margin:0;padding:8px 11px;font-weight:700;">0.00 tCO2e</div>
+          </div>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <span style="font-size:12px;color:var(--muted);margin-right:auto;">Channel: projectChannelMessage · Explicit approval required</span>
+        <button type="button" class="btn" id="btnCancelMapper">Cancel</button>
+        <button type="submit" class="btn primary" id="btnConfirmMapper" style="color: #ffffff !important;">Confirm &amp; Apply Mapping</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Outlier Hold & Home WorkItem Dialog (ESG-011 + Journey 3) -->
+  <dialog id="anomalyDialog" aria-labelledby="anomalyDialogTitle">
+    <div class="dlg-head">
+      <h2 id="anomalyDialogTitle">Outlier Triage &amp; Home WorkItem Routing</h2>
+      <button type="button" class="dlg-close" id="btnCloseAnomalyX" aria-label="Close anomaly dialog">&times;</button>
+    </div>
+    <form id="anomalyForm">
+      <div class="dlg-body">
+        <div class="proof-box" id="anomalyDiagnosticBox"></div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="anomalyAssigneeSelect">Assign Home WorkItem To</label>
+            <select id="anomalyAssigneeSelect">
+              <option value="Sofia Mendoza (Sustainable Procurement Lead)">Sofia Mendoza (Sustainable Procurement Lead)</option>
+              <option value="Marcus Vance (Senior ESG Controller)">Marcus Vance (Senior ESG Controller)</option>
+              <option value="Priya Nair (Lead Carbon & LCA Analyst)">Priya Nair (Lead Carbon &amp; LCA Analyst)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="anomalyActionSelect">Triage Resolution Mode</label>
+            <select id="anomalyActionSelect">
+              <option value="ROUTE_WORKITEM">Keep ANOMALY_HOLD &amp; Dispatch Home WorkItem</option>
+              <option value="UPGRADE_TO_PCF">Verify ISO 14067 Physical Tonnage &amp; Release Hold</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2" id="anomalyPhysicalFields" style="display:none;">
+          <div class="field">
+            <label for="anomalyPhysicalQty">Verified Physical Quantity (tonne)</label>
+            <input type="number" step="0.01" min="0" id="anomalyPhysicalQty" value="539.33" />
+          </div>
+          <div class="field">
+            <label for="anomalyPhysicalDqi">Upgraded DQI Score</label>
+            <input type="number" step="0.1" min="1" max="5" id="anomalyPhysicalDqi" value="1.5" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="anomalyNoteInput">Audit &amp; WorkItem Justification</label>
+          <textarea id="anomalyNoteInput" rows="2" placeholder="Attach supplier PCF review instructions or variance explanation..."></textarea>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <a href="#/emission-factors" class="btn sm" style="margin-right:auto;" data-route="emission-factors">Inspect EF-PCF-ARCSTEEL-2026 &rarr;</a>
+        <button type="button" class="btn" id="btnCancelAnomaly">Cancel</button>
+        <button type="submit" class="btn primary" id="btnConfirmAnomaly" style="color: #ffffff !important;">Dispatch WorkItem</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Create / Edit Activity Record Modal (Fallback + Inline Edit) -->
+  <dialog id="activityFormDialog" aria-labelledby="activityFormTitle">
+    <div class="dlg-head">
+      <h2 id="activityFormTitle">Log / Edit Activity Record</h2>
+      <button type="button" class="dlg-close" id="btnCloseActivityX" aria-label="Close activity form">&times;</button>
+    </div>
+    <form id="activityForm">
+      <div class="dlg-body">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="actRefInput">Activity Reference No</label>
+            <input type="text" id="actRefInput" required placeholder="e.g. ACT-2026-012" />
+          </div>
+          <div class="field">
+            <label for="actSourceSelect">Source Connector Type</label>
+            <select id="actSourceSelect" required>
+              <option value="UTILITY_APP_194">UTILITY_APP_194</option>
+              <option value="AP_BILL">AP_BILL</option>
+              <option value="EXPENSE_CLAIM">EXPENSE_CLAIM</option>
+              <option value="ASSET_FUEL_LOG">ASSET_FUEL_LOG</option>
+              <option value="SUPPLIER_PRIMARY">SUPPLIER_PRIMARY</option>
+              <option value="MANUAL_ESTIMATE">MANUAL_ESTIMATE</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="actScopeSelect">GHG Scope</label>
+            <select id="actScopeSelect" required>
+              <option value="SCOPE_1">SCOPE_1</option>
+              <option value="SCOPE_2">SCOPE_2</option>
+              <option value="SCOPE_3">SCOPE_3</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="actCatInput">Scope 3 Category (optional 1–15)</label>
+            <input type="number" id="actCatInput" min="1" max="15" placeholder="1..15 for Scope 3" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="actLocationSelect">Facility (HrLocation)</label>
+            <select id="actLocationSelect" required></select>
+          </div>
+          <div class="field">
+            <label for="actEntitySelect">Legal Entity (FinLegalEntity)</label>
+            <select id="actEntitySelect" required></select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="actQtyInput">Raw Quantity</label>
+            <input type="number" step="0.01" min="0" id="actQtyInput" required />
+          </div>
+          <div class="field">
+            <label for="actUnitInput">Activity Unit</label>
+            <input type="text" id="actUnitInput" required placeholder="therm, MWh, gallon, kg, tonne, USD" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="actSpendInput">Spend Amount (USD)</label>
+            <input type="number" step="0.01" min="0" id="actSpendInput" />
+          </div>
+          <div class="field">
+            <label for="actDqiInput">Data Quality Score (1.0 – 5.0)</label>
+            <input type="number" step="0.1" min="1" max="5" id="actDqiInput" value="2.0" required />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="actExternalRefInput">External Source Reference</label>
+            <input type="text" id="actExternalRefInput" required placeholder="e.g. UB-194-2026-9050 or BILL-2026-4711" />
+          </div>
+          <div class="field">
+            <label for="actDateInput">Activity Date</label>
+            <input type="date" id="actDateInput" required />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="actStatusSelect">Mapping Status</label>
+            <select id="actStatusSelect" required>
+              <option value="UNMAPPED">UNMAPPED</option>
+              <option value="MAPPED">MAPPED</option>
+              <option value="ANOMALY_HOLD">ANOMALY_HOLD</option>
+              <option value="CALCULATED">CALCULATED</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="actDescInput">Activity Description</label>
+            <input type="text" id="actDescInput" required placeholder="Concise description of meter, fleet log, or purchase" />
+          </div>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn" id="btnCancelActivity">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSaveActivity" style="color: #ffffff !important;">Save Activity Record</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- CSV Bulk Upload Dialog -->
+  <dialog id="csvUploadDialog" aria-labelledby="csvDialogTitle">
+    <div class="dlg-head">
+      <h2 id="csvDialogTitle">Import Activity &amp; Spend CSV Feed</h2>
+      <button type="button" class="dlg-close" id="btnCloseCsvX" aria-label="Close CSV dialog">&times;</button>
+    </div>
+    <form id="csvUploadForm">
+      <div class="dlg-body">
+        <div class="proof-box">
+          <strong>Expected CSV Columns:</strong> <code>externalSourceId,scope,scope3Category,rawQuantity,rawUnit,spendAmountUsd,locationCode,description</code><br/>
+          Rows are checked against the dedupe key <code>(reportingPeriodId, sourceType, externalSourceId)</code> before staging.
+        </div>
+        <div class="field">
+          <label for="csvFileInput">Choose CSV File (optional)</label>
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" />
+        </div>
+        <div class="field">
+          <label for="csvTextInput">CSV Rows Preview / Paste</label>
+          <textarea id="csvTextInput" rows="5" class="mono" style="font-size:12px;" placeholder="externalSourceId,scope,scope3Category,rawQuantity,rawUnit,spendAmountUsd,locationCode,description"></textarea>
+        </div>
+        <div id="csvParseSummary" style="font-size:12.5px;color:var(--muted);"></div>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn sm" id="btnLoadSampleCsv" style="margin-right:auto;">Load Sample CSV</button>
+        <button type="button" class="btn" id="btnCancelCsv">Cancel</button>
+        <button type="submit" class="btn primary" id="btnImportCsv" style="color: #ffffff !important;">Validate &amp; Stage CSV</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Custom Confirmation Dialog (#rapiderConfirmOkBtn) -->
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle">
+    <div class="dlg-head">
+      <h2 id="confirmTitle">Delete Activity Record</h2>
+      <button type="button" class="dlg-close" id="btnCloseConfirmX" aria-label="Close confirmation dialog">&times;</button>
+    </div>
+    <div class="dlg-body">
+      <p id="confirmMessage" style="margin:0;font-size:13.5px;color:var(--ink);"></p>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="btnCancelConfirm">Cancel</button>
+      <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Delete Activity</button>
+    </div>
+  </dialog>
+
+  <!-- Grounded Sustainability AI Co-Pilot Dialog (projectChannelMessage) -->
+  <dialog id="aiCopilotDialog" aria-labelledby="aiDialogTitle">
+    <div class="dlg-head">
+      <h2 id="aiDialogTitle">Rapider Sustainability Co-Pilot · Activity &amp; Spend Feeds</h2>
+      <button type="button" class="dlg-close" id="btnCloseAiX" aria-label="Close AI dialog">&times;</button>
+    </div>
+    <div class="dlg-body">
+      <div class="ai-prompts">
+        <button type="button" class="ai-prompt-btn" data-ai-prompt="Recommend the closest CEDA EEIO emission factor for BILL-2026-4675 (Helios Industrial Coolants, $78,400) and explain why ACT-2026-009 is on ANOMALY_HOLD.">Helios EEIO &amp; ArcSteel Hold</button>
+        <button type="button" class="ai-prompt-btn" data-ai-prompt="List which posted FinSupplierBill records in accpayable are still unstaged for FY2026-ANNUAL.">Unstaged AP Bills Check</button>
+        <button type="button" class="ai-prompt-btn" data-ai-prompt="Verify the deduplication key coverage across #194 utility meters, fleet diesel logs, and R-410A maintenance work orders.">Dedupe &amp; Data Quality Audit</button>
+      </div>
+      <div class="ai-thread" id="aiThread"></div>
+      <form class="ai-form" id="aiCopilotForm" data-ai-form>
+        <input type="text" id="aiPromptInput" class="ai-input" placeholder="Ask about unmapped AP bills, CEDA factor recommendations, or anomaly holds..." required />
+        <button type="submit" class="btn primary" style="color: #ffffff !important;">Send</button>
+      </form>
+    </div>
+    <div class="dlg-foot">
+      <span style="font-size:12px;color:var(--muted);margin-right:auto;">Channel: projectChannelMessage · Cites IndActivityRecord, FinSupplierBill &amp; IndEmissionFactor</span>
+      <button type="button" class="btn" id="btnCloseAi">Close</button>
+    </div>
+  </dialog>
+
+  <div class="toast-rack" id="toastRack" aria-live="polite"></div>
+
+  <script data-collapsible-sidebar>
+    (function () {
+      const shell = document.getElementById('appShell');
+      const sidebar = document.getElementById('suiteSidebar');
+      const STORAGE_KEY = 'rapider_sidebar_collapsed';
+
+      function setCollapsed(collapsed) {
+        if (!shell || !sidebar) return;
+        shell.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+        sidebar.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+        try {
+          localStorage.setItem(STORAGE_KEY, collapsed ? 'true' : 'false');
+        } catch (_) {}
+      }
+
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === 'true') {
+          setCollapsed(true);
+        }
+      } catch (_) {}
+
+      window.addEventListener('click', function (ev) {
+        const target = ev.target && ev.target.closest ? ev.target.closest('[data-action]') : null;
+        if (!target) return;
+        const action = target.getAttribute('data-action');
+        if (action === 'menu') {
+          ev.preventDefault();
+          if (shell) shell.classList.toggle('mobile-nav-open');
+        } else if (action === 'close-menu') {
+          if (shell) shell.classList.remove('mobile-nav-open');
+        } else if (action === 'collapse-sidebar') {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setCollapsed(true);
+        } else if (action === 'expand-sidebar') {
+          if (sidebar && sidebar.classList.contains('sidebar-collapsed')) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            setCollapsed(false);
+          }
+        }
+      }, true);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const ROLE_STORAGE_KEY = 'esg_active_role';
+      const AUDITOR_FLAG_KEY = 'esg_auditor_readonly_mode';
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function showToast(message, type) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'info', message: String(message || '') });
+        }
+        const rack = document.getElementById('toastRack');
+        if (!rack) return;
+        const el = document.createElement('div');
+        el.className = 'toast ' + (type || 'info');
+        el.textContent = String(message || '');
+        rack.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3800);
+      }
+      window.toast = showToast;
+      window.showToast = showToast;
+
+      function fmtNum(val, decimals) {
+        const n = Number(val || 0);
+        return n.toLocaleString('en-US', {
+          minimumFractionDigits: decimals == null ? 2 : decimals,
+          maximumFractionDigits: decimals == null ? 2 : decimals
+        });
+      }
+
+      function roundDecimal(val, decimals) {
+        const factor = Math.pow(10, decimals == null ? 2 : decimals);
+        return Math.round((Number(val || 0) + Number.EPSILON) * factor) / factor;
+      }
+
+      // Authentic preview hydration aligned with sample-data.json (non-zero preview IDs)
+      const PREVIEW_SNAPSHOT = {
+        IndEsgReportingPeriod: [
+          { id: 'per-fy2024-base', code: 'FY2024-BASE', name: 'FY2024 SBTi Base Year (Operational Control)', consolidationApproach: 'OPERATIONAL_CONTROL', gwpStandard: 'IPCC_AR6', status: 'LOCKED_PUBLISHED', version: 3 },
+          { id: 'per-fy2025-annual', code: 'FY2025-ANNUAL', name: 'FY2025 Annual Statutory ESG Inventory', consolidationApproach: 'OPERATIONAL_CONTROL', gwpStandard: 'IPCC_AR6', status: 'EXTERNAL_ASSURANCE', version: 2 },
+          { id: 'per-fy2026-annual', code: 'FY2026-ANNUAL', name: 'FY2026 Corporate Carbon & CSRD Reporting Cycle', consolidationApproach: 'OPERATIONAL_CONTROL', gwpStandard: 'IPCC_AR6', status: 'INTERNAL_REVIEW', version: 2 },
+          { id: 'per-fy2026-eqshare', code: 'FY2026-EQSHARE', name: 'FY2026 Equity-Share JV Consolidation View', consolidationApproach: 'EQUITY_SHARE', gwpStandard: 'IPCC_AR6', status: 'DATA_COLLECTION', version: 1 }
+        ],
+        FinLegalEntity: [
+          { id: 'le-hq-us', code: 'LE-HQ-US', name: 'VeroGrid Industrial Systems Inc.', ownershipPct: 100 },
+          { id: 'le-eu-de', code: 'LE-EU-DE', name: 'VeroGrid Precision GmbH', ownershipPct: 100 },
+          { id: 'le-jv-mx', code: 'LE-JV-MX', name: 'VeroGrid-Sierra Powertrain JV S.A. de C.V.', ownershipPct: 49.5 },
+          { id: 'le-apac-sg', code: 'LE-APAC-SG', name: 'VeroGrid Asia-Pacific Pte. Ltd.', ownershipPct: 100 }
+        ],
+        HrLocation: [
+          { id: 'loc-aus-01', code: 'LOC-AUS-01', name: 'Austin Advanced Manufacturing Plant', legalEntityId: 'le-hq-us', region: 'TX (US-ERCOT)' },
+          { id: 'loc-chi-02', code: 'LOC-CHI-02', name: 'Chicago Corporate HQ & R&D Center', legalEntityId: 'le-hq-us', region: 'IL (US-RFCW)' },
+          { id: 'loc-mun-03', code: 'LOC-MUN-03', name: 'Munich Robotics Assembly Works', legalEntityId: 'le-eu-de', region: 'BY (DE-LU)' },
+          { id: 'loc-mty-04', code: 'LOC-MTY-04', name: 'Monterrey Powertrain JV Foundry', legalEntityId: 'le-jv-mx', region: 'NL (MX-NE)' },
+          { id: 'loc-sgp-05', code: 'LOC-SGP-05', name: 'Singapore Logistics & APAC Hub', legalEntityId: 'le-apac-sg', region: 'SG (SG-EMA)' }
+        ],
+        OpsSupplierProfile: [
+          { id: 'sup-stl-001', supplierCode: 'SUP-STL-001', name: 'ArcSteel Alloys North America', verificationState: 'PCF_PENDING_REVIEW', riskTier: 'HIGH', categories: 'Structural Steel & Cold-Rolled Coil' },
+          { id: 'sup-alu-002', supplierCode: 'SUP-ALU-002', name: 'NordAlu Smelting AG', verificationState: 'VERIFIED', riskTier: 'HIGH', categories: 'Low-Carbon Primary Aluminum Billet' },
+          { id: 'sup-log-003', supplierCode: 'SUP-LOG-003', name: 'Maersk-Pacific Intermodal Freight', verificationState: 'VERIFIED', riskTier: 'MEDIUM', categories: 'Upstream Ocean & Intermodal Rail Freight' },
+          { id: 'sup-cld-004', supplierCode: 'SUP-CLD-004', name: 'Stratus Cloud Infrastructure Inc.', verificationState: 'VERIFIED', riskTier: 'LOW', categories: 'Cloud Hosting & Enterprise Compute' },
+          { id: 'sup-chm-005', supplierCode: 'SUP-CHM-005', name: 'Helios Industrial Lubricants & Coolants', verificationState: 'SURVEY_DISPATCHED', riskTier: 'MEDIUM', categories: 'Industrial Coolants & Dielectric Fluids' }
+        ],
+        FinSupplierBill: [
+          { id: 'bill-4410', billNumber: 'BILL-2026-4410', supplierId: 'sup-stl-001', supplierRef: 'SUP-STL-001', poNumber: 'PO-2026-1892', billDate: '2026-04-08', currency: 'USD', totalAmount: 480000, status: 'POSTED', matchedStatus: 'THREE_WAY_MATCHED', category: 'Raw Materials - Structural Steel', ocrExtractionConfidence: 0.99, notes: '539.33 metric tons cold-rolled structural steel; ISO 14067 primary PCF submitted pending ESG review.' },
+          { id: 'bill-4488', billNumber: 'BILL-2026-4488', supplierId: 'sup-alu-002', supplierRef: 'SUP-ALU-002', poNumber: 'PO-2026-1940', billDate: '2026-04-18', currency: 'EUR', totalAmount: 312500, status: 'POSTED', matchedStatus: 'THREE_WAY_MATCHED', category: 'Raw Materials - Primary Aluminum', ocrExtractionConfidence: 0.98, notes: '210 tonnes hydro-smelted primary aluminum billet covered by verified supplier PCF.' },
+          { id: 'bill-4519', billNumber: 'BILL-2026-4519', supplierId: 'sup-log-003', supplierRef: 'SUP-LOG-003', poNumber: 'PO-2026-2004', billDate: '2026-04-27', currency: 'USD', totalAmount: 164200, status: 'POSTED', matchedStatus: 'THREE_WAY_MATCHED', category: 'Upstream Ocean & Rail Freight', ocrExtractionConfidence: 0.97, notes: 'Q1-Q2 intermodal container freight Singapore -> Long Beach -> Austin.' },
+          { id: 'bill-4602', billNumber: 'BILL-2026-4602', supplierId: 'sup-cld-004', supplierRef: 'SUP-CLD-004', poNumber: 'PO-2026-2088', billDate: '2026-05-05', currency: 'USD', totalAmount: 142800, status: 'POSTED', matchedStatus: 'TWO_WAY_MATCHED', category: 'Cloud Hosting & Compute', ocrExtractionConfidence: 0.99, notes: 'Enterprise ERP & telemetry cloud clusters; mapped via CEDA EEIO Cloud factor.' },
+          { id: 'bill-4675', billNumber: 'BILL-2026-4675', supplierId: 'sup-chm-005', supplierRef: 'SUP-CHM-005', poNumber: 'PO-2026-2135', billDate: '2026-05-18', currency: 'USD', totalAmount: 78400, status: 'POSTED', matchedStatus: 'THREE_WAY_MATCHED', category: 'Industrial Chemicals & Coolants', ocrExtractionConfidence: 0.96, notes: 'Unmapped Scope 3 Cat 1 chemical spend queued for NAICS/CEDA factor assignment.' },
+          { id: 'bill-4711', billNumber: 'BILL-2026-4711', supplierId: 'sup-stl-001', supplierRef: 'SUP-STL-001', poNumber: 'PO-2026-2190', billDate: '2026-05-26', currency: 'USD', totalAmount: 215000, status: 'POSTED', matchedStatus: 'THREE_WAY_MATCHED', category: 'Capital Machinery Tooling - Cat 2', ocrExtractionConfidence: 0.97, notes: 'Capital stamping press dies queued for Scope 3 Category 2 mapping.' }
+        ],
+        OpsOperationsAsset: [
+          { id: 'ast-blr-101', assetTag: 'AST-BLR-101', name: 'Austin Natural Gas Steam Boiler #1', assetClass: 'Stationary Combustion', facilityId: 'loc-aus-01', status: 'ACTIVE' },
+          { id: 'ast-chl-102', assetTag: 'AST-CHL-102', name: 'Austin Centrifugal Chiller Unit B (R-410A)', assetClass: 'HVAC & Refrigeration', facilityId: 'loc-aus-01', status: 'ACTIVE' },
+          { id: 'ast-flt-201', assetTag: 'AST-FLT-201', name: 'Midwest Regional Diesel Delivery Fleet (14 Trucks)', assetClass: 'Mobile Fleet', facilityId: 'loc-chi-02', status: 'ACTIVE' },
+          { id: 'ast-chl-301', assetTag: 'AST-CHL-301', name: 'Munich Cleanroom Chiller Bank (R-134a)', assetClass: 'HVAC & Refrigeration', facilityId: 'loc-mun-03', status: 'ACTIVE' },
+          { id: 'ast-gen-401', assetTag: 'AST-GEN-401', name: 'Monterrey Backup Diesel Generator 750 kVA', assetClass: 'Stationary Combustion', facilityId: 'loc-mty-04', status: 'ACTIVE' }
+        ],
+        OpsMaintenanceWorkOrder: [
+          { id: 'wo-2026-0812', workOrderNumber: 'WO-2026-0812', assetId: 'ast-chl-102', type: 'CORRECTIVE_REFRIGERANT_RECHARGE', status: 'COMPLETED', scheduledDate: '2026-04-14', facilityLocationId: 'loc-aus-01', actualPartsCost: 1480 },
+          { id: 'wo-2026-0944', workOrderNumber: 'WO-2026-0944', assetId: 'ast-chl-301', type: 'PREVENTIVE_REFRIGERANT_CHECK', status: 'COMPLETED', scheduledDate: '2026-05-03', facilityLocationId: 'loc-mun-03', actualPartsCost: 420 },
+          { id: 'wo-2026-1021', workOrderNumber: 'WO-2026-1021', assetId: 'ast-blr-101', type: 'COMBUSTION_EFFICIENCY_TUNEUP', status: 'COMPLETED', scheduledDate: '2026-05-19', facilityLocationId: 'loc-aus-01', actualPartsCost: 650 },
+          { id: 'wo-2026-1105', workOrderNumber: 'WO-2026-1105', assetId: 'ast-gen-401', type: 'INJECTOR_FUEL_CALIBRATION', status: 'SCHEDULED', scheduledDate: '2026-06-22', facilityLocationId: 'loc-mty-04', actualPartsCost: 0 }
+        ],
+        IndEmissionFactor: [
+          { id: 'ef-ceda-steel-2026', factorCode: 'EF-CEDA-STEEL-2026', name: 'CEDA v2026 EEIO Iron & Steel Mills (NAICS 331110)', sourceAuthority: 'CEDA_EEIO', scope: 'SCOPE_3', scope3Category: 1, activityUnit: 'USD', totalKgCo2ePerUnit: 1.185, status: 'ACTIVE' },
+          { id: 'ef-pcf-arcsteel-2026', factorCode: 'EF-PCF-ARCSTEEL-2026', name: 'ArcSteel EAF Structural Steel PCF (ISO 14067 Pending)', sourceAuthority: 'SUPPLIER_PCF', scope: 'SCOPE_3', scope3Category: 1, activityUnit: 'tonne', totalKgCo2ePerUnit: 890, status: 'DRAFT' },
+          { id: 'ef-ceda-cloud-2026', factorCode: 'EF-CEDA-CLOUD-2026', name: 'CEDA v2026 EEIO Cloud & Data Processing (NAICS 518210)', sourceAuthority: 'CEDA_EEIO', scope: 'SCOPE_3', scope3Category: 1, activityUnit: 'USD', totalKgCo2ePerUnit: 0.184, status: 'ACTIVE' },
+          { id: 'ef-defra-air-2026', factorCode: 'EF-DEFRA-AIR-2026', name: 'DEFRA Business Air Travel (w/ RF)', sourceAuthority: 'DEFRA', scope: 'SCOPE_3', scope3Category: 6, activityUnit: 'passenger_km', totalKgCo2ePerUnit: 0.193, status: 'ACTIVE' },
+          { id: 'ef-epa-ng-2026', factorCode: 'EF-EPA-NG-2026', name: 'EPA Stationary Natural Gas Combustion', sourceAuthority: 'EPA', scope: 'SCOPE_1', scope3Category: null, activityUnit: 'therm', totalKgCo2ePerUnit: 5.3075, status: 'ACTIVE' },
+          { id: 'ef-epa-dsl-2026', factorCode: 'EF-EPA-DSL-2026', name: 'EPA Mobile & Stationary Diesel #2', sourceAuthority: 'EPA', scope: 'SCOPE_1', scope3Category: null, activityUnit: 'gallon', totalKgCo2ePerUnit: 10.22, status: 'ACTIVE' }
+        ],
+        IndActivityRecord: [
+          { id: 'act-2026-001', referenceNo: 'ACT-2026-001', reportingPeriodId: 'per-fy2026-annual', sourceType: 'UTILITY_APP_194', scope: 'SCOPE_1', scope3Category: null, activityDate: '2026-05-31', rawQuantity: 145000, rawUnit: 'therm', spendAmountUsd: 112400, dataQualityScore: 1.2, mappingStatus: 'CALCULATED', legalEntityId: 'le-hq-us', locationId: 'loc-aus-01', externalSourceId: 'UB-194-2026-8812', description: 'Austin Plant Stationary Natural Gas Steam Boilers (#194 validated meters)', status: 'CALCULATED', version: 1 },
+          { id: 'act-2026-002', referenceNo: 'ACT-2026-002', reportingPeriodId: 'per-fy2026-annual', sourceType: 'ASSET_FUEL_LOG', scope: 'SCOPE_1', scope3Category: null, activityDate: '2026-05-31', rawQuantity: 38400, rawUnit: 'gallon', spendAmountUsd: 147840, dataQualityScore: 1.5, mappingStatus: 'CALCULATED', legalEntityId: 'le-hq-us', locationId: 'loc-chi-02', externalSourceId: 'ast-flt-201', description: 'Midwest Regional Diesel Delivery Fleet (14 Trucks telematics fuel log)', status: 'CALCULATED', version: 1 },
+          { id: 'act-2026-003', referenceNo: 'ACT-2026-003', reportingPeriodId: 'per-fy2026-annual', sourceType: 'ASSET_FUEL_LOG', scope: 'SCOPE_1', scope3Category: null, activityDate: '2026-04-15', rawQuantity: 18.5, rawUnit: 'kg', spendAmountUsd: 1480, dataQualityScore: 1.3, mappingStatus: 'CALCULATED', legalEntityId: 'le-hq-us', locationId: 'loc-aus-01', externalSourceId: 'wo-2026-0812', description: 'Austin Centrifugal Chiller Unit B R-410A refrigerant recharge (WO-2026-0812)', status: 'CALCULATED', version: 1 },
+          { id: 'act-2026-004', referenceNo: 'ACT-2026-004', reportingPeriodId: 'per-fy2026-annual', sourceType: 'UTILITY_APP_194', scope: 'SCOPE_2', scope3Category: null, activityDate: '2026-05-31', rawQuantity: 4200, rawUnit: 'MWh', spendAmountUsd: 386400, dataQualityScore: 1.1, mappingStatus: 'CALCULATED', legalEntityId: 'le-hq-us', locationId: 'loc-aus-01', externalSourceId: 'UB-194-2026-8840', description: 'Austin Plant Purchased Grid Electricity (#194 interval meter M-AUS-E01)', status: 'CALCULATED', version: 1 },
+          { id: 'act-2026-005', referenceNo: 'ACT-2026-005', reportingPeriodId: 'per-fy2026-annual', sourceType: 'UTILITY_APP_194', scope: 'SCOPE_2', scope3Category: null, activityDate: '2026-05-31', rawQuantity: 2850, rawUnit: 'MWh', spendAmountUsd: 541500, dataQualityScore: 1.1, mappingStatus: 'CALCULATED', legalEntityId: 'le-eu-de', locationId: 'loc-mun-03', externalSourceId: 'UB-194-2026-9012', description: 'Munich Robotics Assembly Grid Electricity (#194 interval meter M-MUN-E04)', status: 'CALCULATED', version: 1 },
+          { id: 'act-2026-006', referenceNo: 'ACT-2026-006', reportingPeriodId: 'per-fy2026-annual', sourceType: 'SUPPLIER_PRIMARY', scope: 'SCOPE_3', scope3Category: 1, activityDate: '2026-04-18', rawQuantity: 210, rawUnit: 'tonne', spendAmountUsd: 312500, dataQualityScore: 1.4, mappingStatus: 'CALCULATED', legalEntityId: 'le-eu-de', locationId: 'loc-mun-03', externalSourceId: 'bill-4488', description: 'NordAlu Smelting AG Hydro Primary Aluminum Billet (210 tonnes · BILL-2026-4488)', status: 'CALCULATED', version: 1 },
+          { id: 'act-2026-007', referenceNo: 'ACT-2026-007', reportingPeriodId: 'per-fy2026-annual', sourceType: 'AP_BILL', scope: 'SCOPE_3', scope3Category: 1, activityDate: '2026-05-05', rawQuantity: 142800, rawUnit: 'USD', spendAmountUsd: 142800, dataQualityScore: 3.8, mappingStatus: 'CALCULATED', legalEntityId: 'le-hq-us', locationId: 'loc-chi-02', externalSourceId: 'bill-4602', description: 'Stratus Cloud Infrastructure Compute & Storage Spend (BILL-2026-4602)', status: 'CALCULATED', version: 1 },
+          { id: 'act-2026-008', referenceNo: 'ACT-2026-008', reportingPeriodId: 'per-fy2026-annual', sourceType: 'EXPENSE_CLAIM', scope: 'SCOPE_3', scope3Category: 6, activityDate: '2026-05-20', rawQuantity: 940000, rawUnit: 'passenger_km', spendAmountUsd: 218400, dataQualityScore: 2.1, mappingStatus: 'CALCULATED', legalEntityId: 'le-hq-us', locationId: 'loc-chi-02', externalSourceId: 'EXP-2026-BATCH-05', description: 'Corporate Commercial Air & Rail Travel (Approved ExpExpense Q1-Q2 Feed)', status: 'CALCULATED', version: 1 },
+          { id: 'act-2026-009', referenceNo: 'ACT-2026-009', reportingPeriodId: 'per-fy2026-annual', sourceType: 'AP_BILL', scope: 'SCOPE_3', scope3Category: 1, activityDate: '2026-04-08', rawQuantity: 480000, rawUnit: 'USD', spendAmountUsd: 480000, dataQualityScore: 4.0, mappingStatus: 'ANOMALY_HOLD', legalEntityId: 'le-hq-us', locationId: 'loc-aus-01', externalSourceId: 'bill-4410', description: 'ArcSteel Structural Steel ($480k · Outlier Hold pending ISO 14067 Primary PCF approval)', status: 'ANOMALY_HOLD', version: 1 },
+          { id: 'act-2026-010', referenceNo: 'ACT-2026-010', reportingPeriodId: 'per-fy2026-annual', sourceType: 'AP_BILL', scope: 'SCOPE_3', scope3Category: 1, activityDate: '2026-05-18', rawQuantity: 78400, rawUnit: 'USD', spendAmountUsd: 78400, dataQualityScore: 4.5, mappingStatus: 'UNMAPPED', legalEntityId: 'le-jv-mx', locationId: 'loc-mty-04', externalSourceId: 'bill-4675', description: 'Helios Industrial Coolants & Dielectric Fluids (BILL-2026-4675 · Needs Factor Mapping)', status: 'UNMAPPED', version: 1 },
+          { id: 'act-2026-011', referenceNo: 'ACT-2026-011', reportingPeriodId: 'per-fy2026-eqshare', sourceType: 'MANUAL_ESTIMATE', scope: 'SCOPE_1', scope3Category: null, activityDate: '2026-05-25', rawQuantity: 6400, rawUnit: 'gallon', spendAmountUsd: 24960, dataQualityScore: 2.8, mappingStatus: 'MAPPED', legalEntityId: 'le-jv-mx', locationId: 'loc-mty-04', externalSourceId: 'ast-gen-401', description: 'Monterrey JV Backup Generator Diesel Consumption (49.50% Equity-Share Boundary)', status: 'MAPPED', version: 1 }
+        ]
+      };
+
+      const state = {
+        periods: [],
+        activities: [],
+        bills: [],
+        assets: [],
+        workOrders: [],
+        locations: [],
+        legalEntities: [],
+        suppliers: [],
+        factors: [],
+        defaultPeriodId: '',
+        activePeriodId: '',
+        activeView: 'staging',
+        filters: {
+          search: '',
+          quickPill: 'ALL',
+          scope: 'ALL',
+          locationId: 'ALL',
+          status: 'ALL'
+        },
+        editingActivityId: null,
+        mappingActivityId: null,
+        anomalyActivityId: null,
+        pendingDeleteId: null,
+        isAuditor: false,
+        liveMode: false,
+        aiHistory: []
+      };
+
+      function cleanList(arr) {
+        return Array.isArray(arr) ? arr.filter(function (item) { return item && item.isDeleted !== true; }) : [];
+      }
+
+      function clearSwrCache(entityName) {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+            window.rapiderApi.clearCache(entityName);
+          }
+        } catch (_) {}
+        try {
+          const keysToDelete = [];
+          for (let i = 0; i < sessionStorage.length; i++) {
+            const k = sessionStorage.key(i);
+            if (k && (k.indexOf('swr_find_' + entityName) === 0 || k.indexOf('swr_count_' + entityName) === 0 || k.indexOf('swr_' + entityName) === 0)) {
+              keysToDelete.push(k);
+            }
+          }
+          keysToDelete.forEach(function (k) { sessionStorage.removeItem(k); });
+        } catch (_) {}
+      }
+
+      function navigateTo(segments) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(segments);
+          return;
+        }
+        window.location.hash = '#/' + segments.map(function (s) { return encodeURIComponent(String(s)); }).join('/');
+      }
+
+      function bindRouteLinks() {
+        document.addEventListener('click', function (ev) {
+          const a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#/"]') : null;
+          if (!a) return;
+          if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+            const href = a.getAttribute('href') || '';
+            const rawPath = href.replace(/^#\//, '').split('?')[0];
+            const parts = rawPath.split('/').filter(Boolean).map(decodeURIComponent);
+            if (parts.length > 0) {
+              ev.preventDefault();
+              navigateTo(parts);
+            }
+          }
+          const shell = document.getElementById('appShell');
+          if (shell) shell.classList.remove('mobile-nav-open');
+        });
+      }
+
+      function checkAuditorMode() {
+        let isAuditor = false;
+        try {
+          const role = sessionStorage.getItem(ROLE_STORAGE_KEY) || '';
+          const flag = sessionStorage.getItem(AUDITOR_FLAG_KEY) || '';
+          isAuditor = role === 'EsgExternalAuditor' || flag === 'true';
+        } catch (_) {}
+        state.isAuditor = isAuditor;
+        const banner = document.getElementById('auditorBanner');
+        if (banner) banner.classList.toggle('visible', state.isAuditor);
+        ['btnSyncSources', 'btnLogActivity', 'btnOpenCsvUpload'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.style.display = state.isAuditor ? 'none' : '';
+        });
+      }
+
+      async function loadData() {
+        let fetchedFromApi = false;
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const countReq = typeof window.rapiderApi.countSWR === 'function'
+              ? window.rapiderApi.countSWR('IndActivityRecord', {})
+              : Promise.resolve(0);
+
+            const settled = await Promise.allSettled([
+              window.rapiderApi.findSWR('IndEsgReportingPeriod', {}),
+              window.rapiderApi.findSWR('IndActivityRecord', {}),
+              window.rapiderApi.findSWR('FinSupplierBill', {}),
+              window.rapiderApi.findSWR('OpsOperationsAsset', {}),
+              window.rapiderApi.findSWR('OpsMaintenanceWorkOrder', {}),
+              window.rapiderApi.findSWR('HrLocation', {}),
+              window.rapiderApi.findSWR('FinLegalEntity', {}),
+              window.rapiderApi.findSWR('OpsSupplierProfile', {}),
+              window.rapiderApi.findSWR('IndEmissionFactor', {}),
+              countReq
+            ]);
+
+            const val = function (idx) {
+              const r = settled[idx];
+              return r && r.status === 'fulfilled' ? cleanList(r.value) : [];
+            };
+
+            const periods = val(0);
+            const activities = val(1);
+            const bills = val(2);
+            const assets = val(3);
+            const workOrders = val(4);
+            const locations = val(5);
+            const legalEntities = val(6);
+            const suppliers = val(7);
+            const factors = val(8);
+            const countVal = settled[9] && settled[9].status === 'fulfilled' ? Number(settled[9].value || 0) : activities.length;
+
+            if (periods.length > 0 || activities.length > 0 || countVal > 0) {
+              fetchedFromApi = true;
+              state.liveMode = true;
+              state.periods = periods;
+              state.activities = activities;
+              state.bills = bills;
+              state.assets = assets;
+              state.workOrders = workOrders;
+              state.locations = locations;
+              state.legalEntities = legalEntities;
+              state.suppliers = suppliers;
+              state.factors = factors;
+            }
+          } catch (_) {
+            fetchedFromApi = false;
+          }
+        }
+
+        if (!fetchedFromApi) {
+          state.liveMode = false;
+          state.periods = cleanList(PREVIEW_SNAPSHOT.IndEsgReportingPeriod);
+          state.activities = cleanList(PREVIEW_SNAPSHOT.IndActivityRecord);
+          state.bills = cleanList(PREVIEW_SNAPSHOT.FinSupplierBill);
+          state.assets = cleanList(PREVIEW_SNAPSHOT.OpsOperationsAsset);
+          state.workOrders = cleanList(PREVIEW_SNAPSHOT.OpsMaintenanceWorkOrder);
+          state.locations = cleanList(PREVIEW_SNAPSHOT.HrLocation);
+          state.legalEntities = cleanList(PREVIEW_SNAPSHOT.FinLegalEntity);
+          state.suppliers = cleanList(PREVIEW_SNAPSHOT.OpsSupplierProfile);
+          state.factors = cleanList(PREVIEW_SNAPSHOT.IndEmissionFactor);
+        }
+
+        const defaultPeriod = state.periods.find(function (p) { return p.code === 'FY2026-ANNUAL'; }) || state.periods[0];
+        state.defaultPeriodId = defaultPeriod ? defaultPeriod.id : 'ALL';
+        if (!state.activePeriodId) {
+          state.activePeriodId = state.defaultPeriodId;
+        }
+        renderPeriodSelector();
+        renderLocationFilter();
+        renderAll();
+      }
+
+      function getLookupMaps() {
+        const periodById = new Map();
+        const locationById = new Map();
+        const entityById = new Map();
+        const billById = new Map();
+        const assetById = new Map();
+        const woById = new Map();
+        const supplierById = new Map();
+        const factorById = new Map();
+
+        state.periods.forEach(function (p) { periodById.set(p.id, p); });
+        state.locations.forEach(function (l) { locationById.set(l.id, l); });
+        state.legalEntities.forEach(function (e) { entityById.set(e.id, e); });
+        state.bills.forEach(function (b) { billById.set(b.id, b); });
+        state.assets.forEach(function (a) { assetById.set(a.id, a); });
+        state.workOrders.forEach(function (w) { woById.set(w.id, w); });
+        state.suppliers.forEach(function (s) { supplierById.set(s.id, s); });
+        state.factors.forEach(function (f) { factorById.set(f.id, f); });
+
+        return {
+          periodById: periodById,
+          locationById: locationById,
+          entityById: entityById,
+          billById: billById,
+          assetById: assetById,
+          woById: woById,
+          supplierById: supplierById,
+          factorById: factorById
+        };
+      }
+
+      function resolveExternalRefLabel(act, maps) {
+        const ext = act.externalSourceId || '';
+        if (!ext) return 'Manual Entry';
+        if (maps.billById.has(ext)) return maps.billById.get(ext).billNumber || 'AP Bill';
+        if (maps.assetById.has(ext)) return maps.assetById.get(ext).assetTag || 'Asset';
+        if (maps.woById.has(ext)) return maps.woById.get(ext).workOrderNumber || maps.woById.get(ext).orderNumber || 'Work Order';
+        return ext;
+      }
+
+      function getActivePeriod() {
+        if (state.activePeriodId === 'ALL') return null;
+        return state.periods.find(function (p) { return p.id === state.activePeriodId; }) || state.periods[0] || null;
+      }
+
+      function isPeriodLocked() {
+        const p = getActivePeriod();
+        return Boolean(p && p.status === 'LOCKED_PUBLISHED');
+      }
+
+      function getPeriodActivities() {
+        if (state.activePeriodId === 'ALL') return state.activities.slice();
+        return state.activities.filter(function (a) { return a.reportingPeriodId === state.activePeriodId; });
+      }
+
+      function getUnstagedBills(periodActivities) {
+        const stagedIds = new Set();
+        periodActivities.forEach(function (a) {
+          if (a.externalSourceId) stagedIds.add(a.externalSourceId);
+        });
+        return state.bills.filter(function (b) {
+          return b && b.status === 'POSTED' && !stagedIds.has(b.id) && !stagedIds.has(b.billNumber);
+        });
+      }
+
+      function renderPeriodSelector() {
+        const sel = document.getElementById('periodSelect');
+        if (!sel) return;
+        const opts = state.periods.map(function (p) {
+          const selected = p.id === state.activePeriodId ? ' selected' : '';
+          const modeLabel = p.consolidationApproach === 'EQUITY_SHARE' ? 'Equity Share' : 'Op Control';
+          return '<option value="' + esc(p.id) + '"' + selected + '>' + esc(p.code + ' · ' + modeLabel) + '</option>';
+        });
+        opts.push('<option value="ALL"' + (state.activePeriodId === 'ALL' ? ' selected' : '') + '>All Reporting Periods</option>');
+        sel.innerHTML = opts.join('');
+      }
+
+      function renderLocationFilter() {
+        const sel = document.getElementById('locationFilter');
+        if (!sel) return;
+        const curr = state.filters.locationId || 'ALL';
+        const opts = ['<option value="ALL">All Facilities (HrLocation)</option>'];
+        state.locations.forEach(function (loc) {
+          const selected = loc.id === curr ? ' selected' : '';
+          opts.push('<option value="' + esc(loc.id) + '"' + selected + '>' + esc((loc.code || '') + ' · ' + (loc.name || '')) + '</option>');
+        });
+        sel.innerHTML = opts.join('');
+      }
+
+      function renderHeaderAndConnectors(periodActs, unstagedBills) {
+        const period = getActivePeriod();
+        const badge = document.getElementById('periodBoundaryBadge');
+        if (badge) {
+          if (period) {
+            badge.textContent = (period.consolidationApproach || 'OPERATIONAL_CONTROL') + ' · ' + (period.gwpStandard || 'IPCC_AR6') + ' · ' + (period.status || 'OPEN');
+          } else {
+            badge.textContent = 'ALL PERIODS · MULTI-BOUNDARY FEED VIEW';
+          }
+        }
+
+        const utilList = periodActs.filter(function (a) { return a.sourceType === 'UTILITY_APP_194'; });
+        const apList = periodActs.filter(function (a) { return a.sourceType === 'AP_BILL' || a.sourceType === 'SUPPLIER_PRIMARY'; });
+        const expList = periodActs.filter(function (a) { return a.sourceType === 'EXPENSE_CLAIM'; });
+        const assetList = periodActs.filter(function (a) { return a.sourceType === 'ASSET_FUEL_LOG' || a.sourceType === 'MANUAL_ESTIMATE'; });
+
+        const holdCount = periodActs.filter(function (a) { return a.mappingStatus === 'ANOMALY_HOLD'; }).length;
+        const unmappedCount = periodActs.filter(function (a) { return a.mappingStatus === 'UNMAPPED'; }).length;
+
+        const mwhSum = utilList.filter(function (a) { return a.rawUnit === 'MWh'; }).reduce(function (s, a) { return s + Number(a.rawQuantity || 0); }, 0);
+        const thermSum = utilList.filter(function (a) { return a.rawUnit === 'therm'; }).reduce(function (s, a) { return s + Number(a.rawQuantity || 0); }, 0);
+
+        document.getElementById('connUtilityCount').textContent = String(utilList.length);
+        document.getElementById('connUtilityQty').textContent = fmtNum(mwhSum, 0) + ' MWh · ' + fmtNum(thermSum / 1000, 0) + 'k therm';
+
+        document.getElementById('connApCount').textContent = String(apList.length);
+        document.getElementById('connApPending').textContent = unstagedBills.length + ' unstaged AP ready';
+        document.getElementById('connApSubfoot').textContent = holdCount + ' Hold · ' + unmappedCount + ' Unmapped';
+        const apBadge = document.getElementById('connApBadge');
+        if (apBadge) {
+          const triageTotal = holdCount + unmappedCount;
+          apBadge.textContent = triageTotal > 0 ? triageTotal + ' Triage' : 'Clean';
+          apBadge.className = 'tag ' + (triageTotal > 0 ? 'tag-warning' : 'tag-success');
+        }
+
+        document.getElementById('connExpenseCount').textContent = String(expList.length);
+        const expPkm = expList.reduce(function (s, a) { return s + Number(a.rawQuantity || 0); }, 0);
+        document.getElementById('connExpenseMeta').textContent = fmtNum(expPkm, 0) + ' pkm';
+
+        document.getElementById('connAssetCount').textContent = String(assetList.length);
+        document.getElementById('connAssetMeta').textContent = state.assets.length + ' assets · ' + state.workOrders.length + ' WOs';
+
+        // Connector active visual ring
+        document.querySelectorAll('[data-connector-filter]').forEach(function (card) {
+          const key = card.getAttribute('data-connector-filter');
+          card.classList.toggle('active-filter', state.filters.quickPill === key && state.activeView === 'staging');
+        });
+
+        document.getElementById('tabCountStaging').textContent = String(periodActs.length);
+        document.getElementById('tabCountAssets').textContent = String(state.assets.length + state.workOrders.filter(function (w) { return w.type && w.type.indexOf('REFRIGERANT') !== -1; }).length);
+        document.getElementById('tabCountApBills').textContent = String(unstagedBills.length);
+      }
+
+      function renderTriageStrip(periodActs, maps) {
+        const strip = document.getElementById('triageStrip');
+        if (!strip) return;
+        const holdItem = periodActs.find(function (a) { return a.mappingStatus === 'ANOMALY_HOLD'; });
+        const unmappedItem = periodActs.find(function (a) { return a.mappingStatus === 'UNMAPPED'; });
+
+        if (!holdItem && !unmappedItem) {
+          strip.innerHTML = [
+            '<div class="triage-card clear">',
+            '  <div class="triage-content">',
+            '    <div class="triage-kicker"><span class="tag tag-success">ASSURANCE CLEAR</span><span>ZERO INGESTION BLOCKERS</span></div>',
+            '    <div class="triage-title">All staged activities in this reporting period are mapped and anomaly-free</div>',
+            '    <p class="triage-desc">No <code>UNMAPPED</code> spend lines or <code>ANOMALY_HOLD</code> outliers remain. CSRD <code>ESRS E1-6</code> and <code>SB253-2026</code> blocker checks are clear.</p>',
+            '  </div>',
+            '  <div class="triage-actions">',
+            '    <a href="#/ghg-ledger" class="btn sm primary" style="color: #ffffff !important;" data-route="ghg-ledger">Review in GHG Ledger &rarr;</a>',
+            '  </div>',
+            '</div>'
+          ].join('');
+          return;
+        }
+
+        const cards = [];
+        if (holdItem) {
+          const extCode = resolveExternalRefLabel(holdItem, maps);
+          cards.push([
+            '<article class="triage-card outlier">',
+            '  <div class="triage-content">',
+            '    <div class="triage-kicker"><span class="tag tag-danger">&gt;3&sigma; Outlier Hold</span><span>ESG-011 · JOURNEY 3</span></div>',
+            '    <div class="triage-title">' + esc(holdItem.referenceNo) + ' (' + esc(extCode) + ') — $' + esc(fmtNum(holdItem.spendAmountUsd || holdItem.rawQuantity, 2)) + ' held pending Primary PCF</div>',
+            '    <p class="triage-desc">High-emission pareto supplier flagged with unapproved <code>EF-PCF-ARCSTEEL-2026</code> (890.00 kgCO2e/t ISO 14067). Approving upgrades Scope 3 DQI <strong>' + esc(fmtNum(holdItem.dataQualityScore, 1)) + ' &rarr; 1.5</strong>.</p>',
+            '  </div>',
+            '  <div class="triage-actions">',
+            !state.isAuditor ? '<button type="button" class="btn sm primary" id="btnStripRouteWorkItem" data-anomaly-id="' + esc(holdItem.id) + '" style="color: #ffffff !important;">Route Anomaly WorkItem</button>' : '',
+            '    <a href="#/emission-factors" class="inline-link" style="font-size:12px;" data-route="emission-factors">Review PCF in Factor Library &rarr;</a>',
+            '  </div>',
+            '</article>'
+          ].join(''));
+        }
+
+        if (unmappedItem) {
+          const extCode = resolveExternalRefLabel(unmappedItem, maps);
+          cards.push([
+            '<article class="triage-card ai-suggest">',
+            '  <div class="triage-content">',
+            '    <div class="triage-kicker"><span class="tag tag-primary">AI Factor Suggest (94%)</span><span>ESG-026 · projectChannelMessage</span></div>',
+            '    <div class="triage-title">' + esc(unmappedItem.referenceNo) + ' (' + esc(extCode) + ') — $' + esc(fmtNum(unmappedItem.spendAmountUsd || unmappedItem.rawQuantity, 2)) + ' unmapped spend</div>',
+            '    <p class="triage-desc">Suggested Scope 3 Cat 1 CEDA EEIO classification (DQI ' + esc(fmtNum(unmappedItem.dataQualityScore, 1)) + '). Human review &amp; confirmation required prior to GHG ledger posting.</p>',
+            '  </div>',
+            '  <div class="triage-actions">',
+            !state.isAuditor ? '<button type="button" class="btn sm primary" id="btnStripAiMap" data-ai-map-id="' + esc(unmappedItem.id) + '" style="color: #ffffff !important;">Review &amp; Apply AI Mapping</button>' : '',
+            '    <span style="font-size:11.5px;color:var(--primary-soft-text);font-weight:600;">Blocks CSRD ASSURANCE_READY</span>',
+            '  </div>',
+            '</article>'
+          ].join(''));
+        }
+
+        strip.innerHTML = cards.join('');
+      }
+
+      function getFilteredActivities(periodActs, maps) {
+        const f = state.filters;
+        const term = (f.search || '').trim().toLowerCase();
+
+        return periodActs.filter(function (act) {
+          if (f.quickPill === 'UNMAPPED' && act.mappingStatus !== 'UNMAPPED') return false;
+          if (f.quickPill === 'ANOMALY_HOLD' && act.mappingStatus !== 'ANOMALY_HOLD') return false;
+          if (f.quickPill === 'UTILITY_APP_194' && act.sourceType !== 'UTILITY_APP_194') return false;
+          if (f.quickPill === 'AP_BILLS' && act.sourceType !== 'AP_BILL' && act.sourceType !== 'SUPPLIER_PRIMARY') return false;
+          if (f.quickPill === 'ASSET_AND_MANUAL' && act.sourceType !== 'ASSET_FUEL_LOG' && act.sourceType !== 'MANUAL_ESTIMATE') return false;
+
+          if (f.scope !== 'ALL' && act.scope !== f.scope) return false;
+          if (f.locationId !== 'ALL' && act.locationId !== f.locationId) return false;
+          if (f.status !== 'ALL' && act.mappingStatus !== f.status) return false;
+
+          if (term) {
+            const loc = maps.locationById.get(act.locationId);
+            const ent = maps.entityById.get(act.legalEntityId);
+            const extLabel = resolveExternalRefLabel(act, maps);
+            const hay = [
+              act.referenceNo,
+              act.sourceType,
+              extLabel,
+              act.scope,
+              act.rawUnit,
+              act.mappingStatus,
+              act.description,
+              loc ? loc.code + ' ' + loc.name : '',
+              ent ? ent.code + ' ' + ent.name : ''
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(term) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderActiveFilterTagsBar(maps) {
+        const bar = document.getElementById('activeFilterTagsBar');
+        if (!bar) return;
+        const chips = [];
+        const f = state.filters;
+
+        if (f.search && f.search.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + f.search.trim() + '"' });
+        }
+        if (f.quickPill && f.quickPill !== 'ALL') {
+          chips.push({ key: 'quickPill', label: 'Feed: "' + f.quickPill + '"' });
+        }
+        if (f.scope && f.scope !== 'ALL') {
+          chips.push({ key: 'scope', label: 'Scope: "' + f.scope + '"' });
+        }
+        if (f.locationId && f.locationId !== 'ALL') {
+          const loc = maps.locationById.get(f.locationId);
+          chips.push({ key: 'locationId', label: 'Facility: "' + (loc ? loc.code : 'Selected') + '"' });
+        }
+        if (f.status && f.status !== 'ALL') {
+          chips.push({ key: 'status', label: 'Status: "' + f.status + '"' });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        const chipHtml = chips.map(function (c) {
+          return '<span class="filter-chip">' + esc(c.label) + '<button type="button" class="filter-chip-remove" data-remove-filter="' + esc(c.key) + '" aria-label="Remove filter ' + esc(c.label) + '">&times;</button></span>';
+        }).join('');
+
+        bar.innerHTML = '<span class="active-label">Active:</span>' + chipHtml +
+          '<button type="button" class="clear-all-btn" id="btnClearAllFilters"><span>Clear all</span></button>';
+        bar.classList.add('visible');
+      }
+
+      function renderStagingTable(filtered, maps) {
+        const tbody = document.getElementById('stagingTableBody');
+        const emptyBox = document.getElementById('emptyStateBox');
+        const stagingWrap = document.getElementById('stagingQueueView');
+        if (!tbody) return;
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          if (stagingWrap) stagingWrap.style.display = 'none';
+          if (emptyBox) {
+            emptyBox.style.display = 'block';
+            const periodActs = getPeriodActivities();
+            document.getElementById('emptyStateTitle').textContent = periodActs.length === 0
+              ? 'No activity records staged for this reporting period'
+              : 'No activity records match the active filters';
+            document.getElementById('emptyStateDesc').textContent = periodActs.length === 0
+              ? 'Click Sync Rapider Sources to pull validated #194 meters, FinSupplierBill spend lines, and ExpExpense travel logs.'
+              : 'Clear search terms or feed filter pills to inspect the full staging queue.';
+          }
+          return;
+        }
+
+        if (stagingWrap) stagingWrap.style.display = 'block';
+        if (emptyBox) emptyBox.style.display = 'none';
+
+        const locked = isPeriodLocked();
+        const rowsHtml = filtered.map(function (act) {
+          const loc = maps.locationById.get(act.locationId);
+          const ent = maps.entityById.get(act.legalEntityId);
+          const extCode = resolveExternalRefLabel(act, maps);
+          const dqi = Number(act.dataQualityScore || 3.0);
+          const dqiPct = Math.max(15, Math.min(100, Math.round(((5.5 - dqi) / 4.5) * 100)));
+          const dqiColor = dqi <= 1.8 ? '#1f7a5c' : (dqi <= 3.0 ? '#6854df' : '#b43b52');
+          const dqiTier = dqi <= 1.8 ? 'Primary / Metered' : (dqi <= 3.0 ? 'Activity Avg' : 'Spend EEIO');
+
+          let statusTag = '<span class="tag tag-success">' + esc(act.mappingStatus) + '</span>';
+          let rowClass = '';
+          if (act.mappingStatus === 'ANOMALY_HOLD') {
+            statusTag = '<span class="tag tag-danger">ANOMALY_HOLD</span><span class="tag tag-warning">&gt;3&sigma; Outlier</span>';
+            rowClass = 'row-anomaly';
+          } else if (act.mappingStatus === 'UNMAPPED') {
+            statusTag = '<span class="tag tag-primary">UNMAPPED</span><span class="tag tag-warning">Blocks CSRD</span>';
+            rowClass = 'row-unmapped';
+          } else if (act.mappingStatus === 'MAPPED') {
+            statusTag = '<span class="tag tag-info">MAPPED</span>';
+          }
+
+          let scopeLabel = act.scope || 'SCOPE_1';
+          if (act.scope === 'SCOPE_3' && act.scope3Category) {
+            scopeLabel = 'SCOPE_3 · Cat ' + act.scope3Category;
+          }
+
+          const entityBadge = ent && Number(ent.ownershipPct) < 100
+            ? '<span class="tag tag-warning">' + esc(ent.code + ' ' + fmtNum(ent.ownershipPct, 2) + '%') + '</span>'
+            : '<span class="tag tag-neutral">' + esc(ent ? ent.code : 'LE-HQ-US') + '</span>';
+
+          let actionsHtml = '';
+          if (state.isAuditor) {
+            actionsHtml = '<span class="tag tag-info">Audit Read-Only</span>';
+          } else {
+            const triageBtn = act.mappingStatus === 'ANOMALY_HOLD'
+              ? '<button type="button" class="btn sm primary" data-route-anomaly="' + esc(act.id) + '" style="color: #ffffff !important;">Route WorkItem</button>'
+              : (act.mappingStatus === 'UNMAPPED'
+                ? '<button type="button" class="btn sm primary" data-open-ai-map="' + esc(act.id) + '" style="color: #ffffff !important;">AI Map Factor</button>'
+                : '');
+
+            const editBtn = '<button type="button" class="btn sm" data-edit-act="' + esc(act.id) + '"' + (locked ? ' disabled title="Locked period"' : '') + '>' +
+              '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>' +
+              '<span>Edit</span></button>';
+
+            const delDisabled = locked || act.mappingStatus === 'CALCULATED';
+            const delBtn = '<button type="button" class="btn sm icon-only danger-outline" data-delete-act="' + esc(act.id) + '" title="' + (delDisabled ? 'Calculated or locked activity cannot be deleted' : 'Delete') + '" aria-label="Delete"' + (delDisabled ? ' disabled' : '') + '>' +
+              '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>' +
+              '</button>';
+
+            actionsHtml = '<div class="actions-cell">' + triageBtn + editBtn + delBtn + '</div>';
+          }
+
+          return [
+            '<tr class="' + rowClass + '" data-act-code="' + esc(act.referenceNo) + '">',
+            '  <td>',
+            '    <button type="button" class="record-ref-btn" data-record-code="' + esc(act.referenceNo) + '" data-open-act="' + esc(act.id) + '">' + esc(act.referenceNo) + '</button>',
+            '    <div class="cell-sub">' + esc(act.description || '') + '</div>',
+            '  </td>',
+            '  <td>',
+            '    <div class="cell-stack">',
+            '      <span class="tag tag-neutral">' + esc(act.sourceType) + '</span>',
+            '      <span class="mono" style="font-size:12px;color:var(--ink);">' + esc(extCode) + '</span>',
+            '      <span class="cell-sub">' + esc(act.activityDate || '2026-05-31') + '</span>',
+            '    </div>',
+            '  </td>',
+            '  <td>',
+            '    <div class="cell-stack">',
+            '      <div class="badge-row"><span class="tag tag-primary">' + esc(scopeLabel) + '</span>' + entityBadge + '</div>',
+            '      <span class="cell-sub">' + esc(loc ? loc.code + ' · ' + loc.name : 'Corporate') + '</span>',
+            '    </div>',
+            '  </td>',
+            '  <td class="num-cell tnum">',
+            '    <span class="qty-val">' + esc(fmtNum(act.rawQuantity, act.rawUnit === 'kg' ? 2 : 0)) + ' ' + esc(act.rawUnit || '') + '</span>',
+            '    <span class="cell-sub">$' + esc(fmtNum(act.spendAmountUsd || 0, 2)) + ' USD</span>',
+            '  </td>',
+            '  <td>',
+            '    <div class="cell-stack">',
+            '      <strong class="tnum" style="font-size:13px;color:' + dqiColor + ';">DQI ' + esc(fmtNum(dqi, 1)) + '</strong>',
+            '      <div class="dqi-bar-track"><div class="dqi-bar-fill" style="width:' + dqiPct + '%;background:' + dqiColor + ';"></div></div>',
+            '      <span class="cell-sub">' + esc(dqiTier) + '</span>',
+            '    </div>',
+            '  </td>',
+            '  <td><div class="badge-row">' + statusTag + '</div></td>',
+            '  <td>' + actionsHtml + '</td>',
+            '</tr>'
+          ].join('');
+        }).join('');
+
+        tbody.innerHTML = rowsHtml;
+      }
+
+      function renderAssetLogsTable(maps) {
+        const tbody = document.getElementById('assetTableBody');
+        if (!tbody) return;
+        const rows = [];
+
+        state.assets.forEach(function (ast) {
+          const loc = maps.locationById.get(ast.facilityId);
+          const linkedAct = state.activities.find(function (a) { return a.externalSourceId === ast.id || a.externalSourceId === ast.assetTag; });
+          const wo = state.workOrders.find(function (w) { return w.assetId === ast.id; });
+          const linkedWoAct = wo ? state.activities.find(function (a) { return a.externalSourceId === wo.id || a.externalSourceId === wo.workOrderNumber; }) : null;
+          const activeAct = linkedAct || linkedWoAct;
+
+          rows.push([
+            '<tr>',
+            '  <td><strong>' + esc(ast.assetTag) + '</strong><div class="cell-sub">' + esc(wo ? 'Linked WO: ' + wo.workOrderNumber : 'Direct Telematics') + '</div></td>',
+            '  <td><strong>' + esc(ast.name) + '</strong><div class="cell-sub">' + esc(ast.assetClass) + '</div></td>',
+            '  <td><span class="tag tag-neutral">' + esc(loc ? loc.code : 'HQ') + '</span><div class="cell-sub">' + esc(loc ? loc.name : '') + '</div></td>',
+            '  <td class="num-cell tnum">' + (activeAct ? '<span class="qty-val">' + esc(fmtNum(activeAct.rawQuantity, 1)) + ' ' + esc(activeAct.rawUnit) + '</span>' : '<span class="cell-sub">Pending Log</span>') + '</td>',
+            '  <td>' + (activeAct ? '<span class="tag tag-success">' + esc(activeAct.referenceNo) + '</span>' : '<span class="tag tag-neutral">No Activity Yet</span>') + '</td>',
+            '  <td><span class="tag tag-info">' + esc(wo ? wo.type : ast.status) + '</span></td>',
+            '  <td>' + (!state.isAuditor ? '<button type="button" class="btn sm" data-log-asset="' + esc(ast.id) + '">Log Reading</button>' : '<span class="tag tag-info">Read-Only</span>') + '</td>',
+            '</tr>'
+          ].join(''));
+        });
+
+        tbody.innerHTML = rows.join('');
+      }
+
+      function renderApBillsTable(unstagedBills, periodActs, maps) {
+        const tbody = document.getElementById('apBillsTableBody');
+        if (!tbody) return;
+        const stagedSet = new Set();
+        periodActs.forEach(function (a) { if (a.externalSourceId) stagedSet.add(a.externalSourceId); });
+
+        const rows = state.bills.map(function (bill) {
+          const sup = maps.supplierById.get(bill.supplierId) || state.suppliers.find(function (s) { return s.supplierCode === bill.supplierRef; });
+          const isStaged = stagedSet.has(bill.id) || stagedSet.has(bill.billNumber);
+          const linkedAct = periodActs.find(function (a) { return a.externalSourceId === bill.id || a.externalSourceId === bill.billNumber; });
+
+          let statusCell = '<span class="tag tag-warning">Unstaged · Ready to Sync</span>';
+          if (isStaged && linkedAct) {
+            statusCell = '<span class="tag tag-success">Staged as ' + esc(linkedAct.referenceNo) + ' (' + esc(linkedAct.mappingStatus) + ')</span>';
+          }
+
+          let actionCell = '<span class="tag tag-neutral">Synced</span>';
+          if (!isStaged && !state.isAuditor) {
+            actionCell = '<button type="button" class="btn sm primary" data-stage-bill="' + esc(bill.id) + '" style="color: #ffffff !important;">Stage into Period</button>';
+          } else if (linkedAct && linkedAct.mappingStatus === 'UNMAPPED' && !state.isAuditor) {
+            actionCell = '<button type="button" class="btn sm primary" data-open-ai-map="' + esc(linkedAct.id) + '" style="color: #ffffff !important;">AI Map Factor</button>';
+          }
+
+          return [
+            '<tr>',
+            '  <td><strong>' + esc(bill.billNumber) + '</strong><div class="cell-sub">' + esc(bill.poNumber || '') + ' · ' + esc(bill.billDate || '') + '</div></td>',
+            '  <td><strong>' + esc(sup ? sup.name : bill.supplierRef) + '</strong><div class="cell-sub">' + esc(bill.supplierRef || '') + '</div></td>',
+            '  <td>' + esc(bill.category || '') + '<div class="cell-sub">' + esc(bill.notes || '') + '</div></td>',
+            '  <td class="num-cell tnum"><span class="qty-val">$' + esc(fmtNum(bill.totalAmount, 2)) + ' ' + esc(bill.currency || 'USD') + '</span></td>',
+            '  <td><span class="tag tag-neutral">' + esc(bill.matchedStatus || 'POSTED') + '</span><div class="cell-sub">OCR ' + esc(Math.round(Number(bill.ocrExtractionConfidence || 0.98) * 100)) + '%</div></td>',
+            '  <td>' + statusCell + '</td>',
+            '  <td>' + actionCell + '</td>',
+            '</tr>'
+          ].join('');
+        });
+
+        tbody.innerHTML = rows.join('');
+      }
+
+      function renderFooter(periodActs, filtered) {
+        const summary = document.getElementById('toolbarSummaryCount');
+        if (summary) {
+          summary.textContent = 'Showing ' + filtered.length + ' of ' + periodActs.length + ' staged records';
+        }
+        const foot = document.getElementById('feedFooterSummary');
+        if (!foot) return;
+        const avgDqi = filtered.length > 0
+          ? filtered.reduce(function (s, a) { return s + Number(a.dataQualityScore || 3); }, 0) / filtered.length
+          : 0;
+        const spendTotal = filtered.reduce(function (s, a) { return s + Number(a.spendAmountUsd || 0); }, 0);
+        const calcCount = filtered.filter(function (a) { return a.mappingStatus === 'CALCULATED'; }).length;
+
+        foot.innerHTML =
+          '<span><strong>' + esc(filtered.length) + '</strong> visible records</span>' +
+          '<span><strong>' + esc(calcCount) + '</strong> calculated in GHG Ledger</span>' +
+          '<span>Avg DQI: <strong>' + esc(fmtNum(avgDqi, 2)) + '</strong></span>' +
+          '<span>Tracked Spend: <strong>$' + esc(fmtNum(spendTotal, 2)) + '</strong></span>';
+      }
+
+      function renderAll() {
+        const maps = getLookupMaps();
+        const periodActs = getPeriodActivities();
+        const unstagedBills = getUnstagedBills(periodActs);
+        const filtered = getFilteredActivities(periodActs, maps);
+
+        renderHeaderAndConnectors(periodActs, unstagedBills);
+        renderTriageStrip(periodActs, maps);
+        renderActiveFilterTagsBar(maps);
+
+        const stagingView = document.getElementById('stagingQueueView');
+        const assetView = document.getElementById('assetLogsView');
+        const apView = document.getElementById('apBillsView');
+        const emptyBox = document.getElementById('emptyStateBox');
+        const toolbar = document.getElementById('stagingToolbar');
+
+        document.querySelectorAll('[data-feed-view]').forEach(function (tab) {
+          const active = tab.getAttribute('data-feed-view') === state.activeView;
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        if (state.activeView === 'staging') {
+          if (toolbar) toolbar.style.display = 'flex';
+          if (assetView) assetView.style.display = 'none';
+          if (apView) apView.style.display = 'none';
+          renderStagingTable(filtered, maps);
+        } else if (state.activeView === 'assets') {
+          if (toolbar) toolbar.style.display = 'none';
+          if (stagingView) stagingView.style.display = 'none';
+          if (apView) apView.style.display = 'none';
+          if (emptyBox) emptyBox.style.display = 'none';
+          if (assetView) assetView.style.display = 'block';
+          renderAssetLogsTable(maps);
+        } else {
+          if (toolbar) toolbar.style.display = 'none';
+          if (stagingView) stagingView.style.display = 'none';
+          if (assetView) assetView.style.display = 'none';
+          if (emptyBox) emptyBox.style.display = 'none';
+          if (apView) apView.style.display = 'block';
+          renderApBillsTable(unstagedBills, periodActs, maps);
+        }
+
+        renderFooter(periodActs, filtered);
+      }
+
+      function clearAllFilters() {
+        state.filters = {
+          search: '',
+          quickPill: 'ALL',
+          scope: 'ALL',
+          locationId: 'ALL',
+          status: 'ALL'
+        };
+        const searchEl = document.getElementById('searchInput');
+        if (searchEl) searchEl.value = '';
+        const scopeSel = document.getElementById('scopeFilter');
+        if (scopeSel) scopeSel.value = 'ALL';
+        const locSel = document.getElementById('locationFilter');
+        if (locSel) locSel.value = 'ALL';
+        const statusSel = document.getElementById('statusFilter');
+        if (statusSel) statusSel.value = 'ALL';
+        document.querySelectorAll('[data-quick-pill]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-quick-pill') === 'ALL');
+        });
+        renderAll();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      function openDlg(dlg) {
+        if (!dlg) return;
+        if (typeof dlg.showModal === 'function') {
+          if (!dlg.open) dlg.showModal();
+        } else {
+          dlg.setAttribute('open', 'open');
+        }
+      }
+
+      function closeDlg(dlg) {
+        if (!dlg) return;
+        if (typeof dlg.close === 'function') {
+          if (dlg.open) dlg.close();
+        } else {
+          dlg.removeAttribute('open');
+        }
+      }
+
+      function openSyncDialog() {
+        if (state.isAuditor) {
+          showToast('External Assurance Read-Only Mode blocks connector sync.', 'error');
+          return;
+        }
+        const period = getActivePeriod();
+        const periodActs = getPeriodActivities();
+        const unstaged = getUnstagedBills(periodActs);
+        const body = document.getElementById('syncDialogBody');
+        if (body) {
+          body.innerHTML = [
+            '<p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Executes <code>ind.esg.syncSourceActivities</code> and <code>esgSourceIngestionAndDedupeWorkflow</code> for <strong>' + esc(period ? period.code : 'All Periods') + '</strong> with composite deduplication key <code>(reportingPeriodId, sourceType, externalSourceId)</code>.</p>',
+            '<div class="sync-list">',
+            '  <div class="sync-row"><div><strong>#194 Utility Management</strong><div class="cell-sub">UB-194-2026-8812, 8840, 9012</div></div><span class="tag tag-success">3 already staged (dedupe skip)</span></div>',
+            '  <div class="sync-row"><div><strong>accpayable (FinSupplierBill)</strong><div class="cell-sub">' + esc(unstaged.length > 0 ? unstaged.map(function (b) { return b.billNumber; }).join(', ') : 'All posted bills synced') + '</div></div><span class="tag ' + (unstaged.length > 0 ? 'tag-primary' : 'tag-success') + '">' + esc(unstaged.length) + ' new bill(s) to stage</span></div>',
+            '  <div class="sync-row"><div><strong>expenses (ExpExpense)</strong><div class="cell-sub">EXP-2026-BATCH-05 (940,000 pkm)</div></div><span class="tag tag-success">1 already staged (dedupe skip)</span></div>',
+            '  <div class="sync-row"><div><strong>assets &amp; maintenance</strong><div class="cell-sub">AST-FLT-201, WO-2026-0812</div></div><span class="tag tag-success">2 already staged (dedupe skip)</span></div>',
+            '</div>'
+          ].join('');
+        }
+        openDlg(document.getElementById('syncSourcesDialog'));
+      }
+
+      function openAiMapperDialog(actId) {
+        if (state.isAuditor) {
+          showToast('External Assurance Read-Only Mode blocks factor mapping.', 'error');
+          return;
+        }
+        const act = state.activities.find(function (a) { return a.id === actId; });
+        if (!act) return;
+        state.mappingActivityId = actId;
+        const maps = getLookupMaps();
+        const extRef = resolveExternalRefLabel(act, maps);
+
+        const recBox = document.getElementById('aiMapperRecommendationBox');
+        if (recBox) {
+          recBox.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
+            '  <span class="tag tag-primary">Grounded AI Classification · 94% Confidence</span>' +
+            '  <span class="mono" style="font-size:11.5px;color:var(--primary-soft-text);">' + esc(act.referenceNo + ' · ' + extRef) + '</span>' +
+            '</div>' +
+            '<div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px;">' + esc(act.description || '') + '</div>' +
+            '<div style="font-size:12.5px;color:var(--ink);">Recommended Scope 3 Category 1 CEDA EEIO mapping based on supplier category &amp; NAICS chemical/industrial supply profile ($' + esc(fmtNum(act.spendAmountUsd || act.rawQuantity, 2)) + ').</div>';
+        }
+
+        document.getElementById('mapScopeSelect').value = act.scope || 'SCOPE_3';
+        document.getElementById('mapCatInput').value = act.scope3Category || 1;
+        document.getElementById('mapDqiInput').value = act.dataQualityScore || 4.2;
+
+        const factorSel = document.getElementById('mapFactorSelect');
+        if (factorSel) {
+          factorSel.innerHTML = state.factors.map(function (f) {
+            const selected = f.factorCode === 'EF-CEDA-STEEL-2026' ? ' selected' : '';
+            return '<option value="' + esc(f.id) + '"' + selected + '>' + esc(f.factorCode + ' · ' + f.name + ' (' + f.totalKgCo2ePerUnit + ' kgCO2e/' + f.activityUnit + ')') + '</option>';
+          }).join('');
+        }
+        updateMapperPreview();
+        openDlg(document.getElementById('aiMapperDialog'));
+      }
+
+      function updateMapperPreview() {
+        const act = state.activities.find(function (a) { return a.id === state.mappingActivityId; });
+        const factorId = document.getElementById('mapFactorSelect').value;
+        const factor = state.factors.find(function (f) { return f.id === factorId; });
+        const previewEl = document.getElementById('mapEstimatedPreview');
+        if (!act || !factor || !previewEl) return;
+        const qty = factor.activityUnit === 'USD' ? Number(act.spendAmountUsd || act.rawQuantity || 0) : Number(act.rawQuantity || 0);
+        const tonnes = roundDecimal((qty * Number(factor.totalKgCo2ePerUnit || 0)) / 1000, 2);
+        previewEl.textContent = fmtNum(tonnes, 2) + ' tCO2e (' + factor.factorCode + ')';
+      }
+
+      function openAnomalyDialog(actId) {
+        if (state.isAuditor) {
+          showToast('External Assurance Read-Only Mode blocks WorkItem routing.', 'error');
+          return;
+        }
+        const act = state.activities.find(function (a) { return a.id === actId; });
+        if (!act) return;
+        state.anomalyActivityId = actId;
+        const maps = getLookupMaps();
+        const extRef = resolveExternalRefLabel(act, maps);
+
+        const box = document.getElementById('anomalyDiagnosticBox');
+        if (box) {
+          box.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
+            '  <strong>' + esc(act.referenceNo) + ' · ' + esc(extRef) + '</strong>' +
+            '  <span class="tag tag-danger">ANOMALY_HOLD (&gt;3&sigma; Spend Spike)</span>' +
+            '</div>' +
+            '<div style="font-size:12.5px;color:var(--muted);">Spend: <strong>$' + esc(fmtNum(act.spendAmountUsd || act.rawQuantity, 2)) + ' USD</strong> · Current DQI: <strong>' + esc(fmtNum(act.dataQualityScore, 1)) + '</strong> · Pending Supplier Factor: <code>EF-PCF-ARCSTEEL-2026</code> (890.00 kgCO2e/tonne ISO 14067).</div>';
+        }
+        document.getElementById('anomalyActionSelect').value = 'ROUTE_WORKITEM';
+        document.getElementById('anomalyPhysicalFields').style.display = 'none';
+        document.getElementById('btnConfirmAnomaly').textContent = 'Dispatch WorkItem';
+        document.getElementById('anomalyNoteInput').value = 'Verify ArcSteel ISO 14067 certificate (539.33 t structural steel) and approve EF-PCF-ARCSTEEL-2026 to upgrade DQI 4.0 -> 1.5.';
+        openDlg(document.getElementById('anomalyDialog'));
+      }
+
+      function openActivityForm(actId) {
+        if (state.isAuditor) {
+          showToast('External Assurance Read-Only Mode blocks activity edits.', 'error');
+          return;
+        }
+        const maps = getLookupMaps();
+        const locSel = document.getElementById('actLocationSelect');
+        const entSel = document.getElementById('actEntitySelect');
+        if (locSel) {
+          locSel.innerHTML = state.locations.map(function (l) {
+            return '<option value="' + esc(l.id) + '">' + esc((l.code || '') + ' · ' + (l.name || '')) + '</option>';
+          }).join('');
+        }
+        if (entSel) {
+          entSel.innerHTML = state.legalEntities.map(function (e) {
+            return '<option value="' + esc(e.id) + '">' + esc((e.code || '') + ' · ' + (e.name || '')) + '</option>';
+          }).join('');
+        }
+
+        const act = actId ? state.activities.find(function (a) { return a.id === actId; }) : null;
+        state.editingActivityId = act ? act.id : null;
+
+        document.getElementById('activityFormTitle').textContent = act ? 'Edit Activity Record · ' + act.referenceNo : 'Log / Map Activity Record';
+        document.getElementById('actRefInput').value = act ? act.referenceNo : 'ACT-2026-' + String(state.activities.length + 12).padStart(3, '0');
+        document.getElementById('actSourceSelect').value = act ? act.sourceType : 'MANUAL_ESTIMATE';
+        document.getElementById('actScopeSelect').value = act ? act.scope : 'SCOPE_1';
+        document.getElementById('actCatInput').value = act && act.scope3Category ? act.scope3Category : '';
+        if (locSel && act && act.locationId) locSel.value = act.locationId;
+        if (entSel && act && act.legalEntityId) entSel.value = act.legalEntityId;
+        document.getElementById('actQtyInput').value = act ? act.rawQuantity : '';
+        document.getElementById('actUnitInput').value = act ? act.rawUnit : 'kWh';
+        document.getElementById('actSpendInput').value = act && act.spendAmountUsd != null ? act.spendAmountUsd : '';
+        document.getElementById('actDqiInput').value = act ? act.dataQualityScore : 2.0;
+        document.getElementById('actExternalRefInput').value = act ? resolveExternalRefLabel(act, maps) : 'MAN-2026-' + String(Math.floor(100 + Math.random() * 899));
+        document.getElementById('actDateInput').value = act ? (act.activityDate || '2026-06-01') : '2026-06-01';
+        document.getElementById('actStatusSelect').value = act ? act.mappingStatus : 'UNMAPPED';
+        document.getElementById('actDescInput').value = act ? (act.description || '') : '';
+
+        openDlg(document.getElementById('activityFormDialog'));
+      }
+
+      function openActivityDrawerOrForm(actId) {
+        if (state.isAuditor) {
+          showToast('External Assurance Read-Only Mode is active.', 'info');
+          return;
+        }
+        const period = getActivePeriod();
+        if (window.rapiderApi && typeof window.rapiderApi.showPageDrawer === 'function') {
+          window.rapiderApi.showPageDrawer({
+            route: 'activity-record-drawer',
+            payload: { id: actId || null, reportingPeriodId: period ? period.id : null },
+            title: actId ? 'Edit / Map Activity Record' : 'Log / Map Activity Record',
+            placement: 'right',
+            width: '560px'
+          });
+          return;
+        }
+        openActivityForm(actId);
+      }
+
+      function openConfirmDelete(actId) {
+        if (state.isAuditor) {
+          showToast('External Assurance Read-Only Mode blocks deletion.', 'error');
+          return;
+        }
+        const act = state.activities.find(function (a) { return a.id === actId; });
+        if (!act) return;
+        state.pendingDeleteId = actId;
+        document.getElementById('confirmMessage').textContent = 'Delete staged activity "' + act.referenceNo + '" (' + (act.description || '') + ')? This action removes the unposted record from the staging queue.';
+        openDlg(document.getElementById('confirmDialog'));
+      }
+
+      async function stageBillIntoPeriod(billId, triggerBtn) {
+        if (state.isAuditor) return;
+        const bill = state.bills.find(function (b) { return b.id === billId; });
+        if (!bill) return;
+        const period = getActivePeriod() || state.periods[0];
+        if (!period) return;
+
+        // Dedupe check on (reportingPeriodId, sourceType, externalSourceId)
+        const dup = state.activities.find(function (a) {
+          return a.reportingPeriodId === period.id &&
+            (a.externalSourceId === bill.id || a.externalSourceId === bill.billNumber);
+        });
+        if (dup) {
+          showToast('Deduplicated: ' + bill.billNumber + ' is already staged as ' + dup.referenceNo + '.', 'info');
+          return;
+        }
+
+        const nextSeq = String(state.activities.length + 1).padStart(3, '0');
+        const isCat2 = (bill.category || '').toLowerCase().indexOf('cat 2') !== -1 || (bill.category || '').toLowerCase().indexOf('capital') !== -1;
+        const isCat4 = (bill.category || '').toLowerCase().indexOf('freight') !== -1;
+        const catNum = isCat2 ? 2 : (isCat4 ? 4 : 1);
+        const defaultLoc = state.locations.find(function (l) { return l.code === 'LOC-AUS-01'; }) || state.locations[0];
+        const defaultEnt = state.legalEntities.find(function (e) { return e.code === 'LE-HQ-US'; }) || state.legalEntities[0];
+
+        const payload = {
+          referenceNo: 'ACT-2026-' + nextSeq,
+          reportingPeriodId: period.id,
+          sourceType: 'AP_BILL',
+          scope: 'SCOPE_3',
+          scope3Category: catNum,
+          activityDate: bill.billDate || '2026-05-26',
+          rawQuantity: Number(bill.totalAmount || 0),
+          rawUnit: 'USD',
+          spendAmountUsd: Number(bill.totalAmount || 0),
+          dataQualityScore: 4.2,
+          mappingStatus: 'UNMAPPED',
+          legalEntityId: defaultEnt ? defaultEnt.id : null,
+          locationId: defaultLoc ? defaultLoc.id : null,
+          externalSourceId: bill.id,
+          description: (bill.category || 'AP Bill Spend') + ' (' + bill.billNumber + ')',
+          status: 'UNMAPPED',
+          version: 1,
+          isDeleted: false
+        };
+
+        const origHtml = triggerBtn ? triggerBtn.innerHTML : '';
+        if (triggerBtn) {
+          triggerBtn.disabled = true;
+          triggerBtn.textContent = 'Staging...';
+        }
+        const tempId = 'act-temp-' + Date.now();
+        const optimisticRec = Object.assign({ id: tempId }, payload);
+        state.activities.unshift(optimisticRec);
+        renderAll();
+
+        try {
+          if (state.liveMode && window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+            const created = await window.rapiderApi.create('IndActivityRecord', payload);
+            if (created && created.id) optimisticRec.id = created.id;
+            clearSwrCache('IndActivityRecord');
+          }
+          showToast('Staged ' + bill.billNumber + ' as ' + payload.referenceNo + ' (Scope 3 Cat ' + catNum + ').', 'success');
+        } catch (err) {
+          state.activities = state.activities.filter(function (a) { return a.id !== tempId; });
+          renderAll();
+          showToast('Failed to stage AP bill: ' + (err && err.message ? err.message : 'Server error'), 'error');
+        } finally {
+          if (triggerBtn) {
+            triggerBtn.disabled = false;
+            triggerBtn.innerHTML = origHtml;
+          }
+        }
+      }
+
+      function buildAiResponse(prompt) {
+        const p = (prompt || '').toLowerCase();
+        const period = getActivePeriod();
+        const periodActs = getPeriodActivities();
+        const unstaged = getUnstagedBills(periodActs);
+        const holdAct = periodActs.find(function (a) { return a.mappingStatus === 'ANOMALY_HOLD'; });
+        const unmappedAct = periodActs.find(function (a) { return a.mappingStatus === 'UNMAPPED'; });
+
+        if (p.indexOf('helios') !== -1 || p.indexOf('4675') !== -1 || p.indexOf('ceda') !== -1 || p.indexOf('4410') !== -1) {
+          return 'For ' + (unmappedAct ? unmappedAct.referenceNo : 'ACT-2026-010') + ' (BILL-2026-4675, Helios Industrial Coolants, $78,400.00), assign Scope 3 Category 1 using an industrial chemical CEDA EEIO factor (approx. 0.89–1.18 kgCO2e/USD; provisional mapping via EF-CEDA-STEEL-2026 yields 92.90 tCO2e at DQI 4.5 until Helios responds to SRV-PCF-2026). Meanwhile, ' + (holdAct ? holdAct.referenceNo : 'ACT-2026-009') + ' (BILL-2026-4410, $480,000.00 ArcSteel) is on ANOMALY_HOLD (>3σ spend spike) because SUP-STL-001 submitted primary ISO 14067 factor EF-PCF-ARCSTEEL-2026 (890.00 kgCO2e/tonne) awaiting approval in Emission Factor Library.';
+        }
+        if (p.indexOf('unstaged') !== -1 || p.indexOf('accpayable') !== -1 || p.indexOf('bill') !== -1) {
+          if (unstaged.length === 0) {
+            return 'All 6 posted FinSupplierBill records in accpayable are already staged for ' + (period ? period.code : 'the selected period') + '. Re-running Sync Rapider Sources will produce 0 duplicates under (reportingPeriodId, sourceType, externalSourceId).';
+          }
+          return 'There are ' + unstaged.length + ' posted FinSupplierBill records unstaged for ' + (period ? period.code : 'the active period') + ': ' + unstaged.map(function (b) { return b.billNumber + ' ($' + fmtNum(b.totalAmount, 2) + ' · ' + b.category + ')'; }).join('; ') + '. Run Sync Rapider Sources or switch to the Unstaged AP Bills tab to ingest them idempotently.';
+        }
+        return 'Ingestion summary for ' + (period ? period.code : 'All Periods') + ': ' + periodActs.length + ' staged IndActivityRecord rows (' + periodActs.filter(function (a) { return a.mappingStatus === 'CALCULATED'; }).length + ' CALCULATED, ' + periodActs.filter(function (a) { return a.mappingStatus === 'UNMAPPED'; }).length + ' UNMAPPED, ' + periodActs.filter(function (a) { return a.mappingStatus === 'ANOMALY_HOLD'; }).length + ' ANOMALY_HOLD). Deduplication is enforced on (reportingPeriodId, sourceType, externalSourceId) across #194 utility meters (UB-194-2026-*), AST-FLT-201, and WO-2026-0812.';
+      }
+
+      function renderAiThread() {
+        const threadEl = document.getElementById('aiThread');
+        if (!threadEl) return;
+        if (state.aiHistory.length === 0) {
+          threadEl.innerHTML = '<div class="ai-msg"><div class="ai-msg-meta">Rapider ESG Co-Pilot · Grounded</div>Ask about unmapped AP bills, CEDA EEIO factor recommendations, >3σ outlier holds, or deduplication checks.</div>';
+          return;
+        }
+        threadEl.innerHTML = state.aiHistory.map(function (m) {
+          return '<div class="ai-msg ' + (m.role === 'user' ? 'user' : '') + '"><div class="ai-msg-meta">' + esc(m.role === 'user' ? 'You' : 'Rapider ESG Co-Pilot · projectChannelMessage') + '</div><div>' + esc(m.text) + '</div></div>';
+        }).join('');
+      }
+
+      function openAiDialog(initialPrompt) {
+        if (initialPrompt) {
+          state.aiHistory.push({ role: 'user', text: initialPrompt });
+          state.aiHistory.push({ role: 'assistant', text: buildAiResponse(initialPrompt) });
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'environmental-and-sustainability-esg-reporting',
+              route: 'activity-ingestion',
+              periodId: state.activePeriodId,
+              prompt: initialPrompt
+            });
+          }
+        }
+        renderAiThread();
+        openDlg(document.getElementById('aiCopilotDialog'));
+      }
+
+      function bindInteractions() {
+        document.getElementById('periodSelect').addEventListener('change', function (ev) {
+          state.activePeriodId = ev.target.value;
+          renderAll();
+        });
+
+        document.getElementById('searchInput').addEventListener('input', function (ev) {
+          state.filters.search = ev.target.value || '';
+          renderAll();
+        });
+
+        document.getElementById('scopeFilter').addEventListener('change', function (ev) {
+          state.filters.scope = ev.target.value || 'ALL';
+          renderAll();
+        });
+
+        document.getElementById('locationFilter').addEventListener('change', function (ev) {
+          state.filters.locationId = ev.target.value || 'ALL';
+          renderAll();
+        });
+
+        document.getElementById('statusFilter').addEventListener('change', function (ev) {
+          state.filters.status = ev.target.value || 'ALL';
+          renderAll();
+        });
+
+        // Quick filter pills
+        document.querySelectorAll('[data-quick-pill]').forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            state.filters.quickPill = pill.getAttribute('data-quick-pill') || 'ALL';
+            document.querySelectorAll('[data-quick-pill]').forEach(function (b) {
+              b.classList.toggle('active', b === pill);
+            });
+            renderAll();
+          });
+        });
+
+        // Connector cards filter the queue
+        document.querySelectorAll('[data-connector-filter]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            const targetFilter = card.getAttribute('data-connector-filter');
+            state.activeView = 'staging';
+            state.filters.quickPill = state.filters.quickPill === targetFilter ? 'ALL' : targetFilter;
+            document.querySelectorAll('[data-quick-pill]').forEach(function (b) {
+              b.classList.toggle('active', b.getAttribute('data-quick-pill') === state.filters.quickPill);
+            });
+            renderAll();
+          });
+        });
+
+        // Sub-view tabs (Staging Queue / Asset Logs / Unstaged AP Bills)
+        document.querySelectorAll('[data-feed-view]').forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            state.activeView = tab.getAttribute('data-feed-view') || 'staging';
+            renderAll();
+          });
+        });
+
+        // Active filter chips removal + Clear all
+        document.getElementById('activeFilterTagsBar').addEventListener('click', function (ev) {
+          const rmBtn = ev.target && ev.target.closest ? ev.target.closest('[data-remove-filter]') : null;
+          if (rmBtn) {
+            const key = rmBtn.getAttribute('data-remove-filter');
+            if (key === 'search') {
+              state.filters.search = '';
+              document.getElementById('searchInput').value = '';
+            } else if (key === 'quickPill') {
+              state.filters.quickPill = 'ALL';
+              document.querySelectorAll('[data-quick-pill]').forEach(function (b) {
+                b.classList.toggle('active', b.getAttribute('data-quick-pill') === 'ALL');
+              });
+            } else if (key === 'scope') {
+              state.filters.scope = 'ALL';
+              document.getElementById('scopeFilter').value = 'ALL';
+            } else if (key === 'locationId') {
+              state.filters.locationId = 'ALL';
+              document.getElementById('locationFilter').value = 'ALL';
+            } else if (key === 'status') {
+              state.filters.status = 'ALL';
+              document.getElementById('statusFilter').value = 'ALL';
+            }
+            renderAll();
+            return;
+          }
+          const clrBtn = ev.target && ev.target.closest ? ev.target.closest('#btnClearAllFilters') : null;
+          if (clrBtn) {
+            clearAllFilters();
+          }
+        });
+
+        // Delegated actions on triage strip & tables
+        document.addEventListener('click', function (ev) {
+          const t = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+          if (!t) return;
+
+          if (t.hasAttribute('data-anomaly-id') || t.hasAttribute('data-route-anomaly')) {
+            const id = t.getAttribute('data-anomaly-id') || t.getAttribute('data-route-anomaly');
+            openAnomalyDialog(id);
+            return;
+          }
+          if (t.hasAttribute('data-ai-map-id') || t.hasAttribute('data-open-ai-map')) {
+            const id = t.getAttribute('data-ai-map-id') || t.getAttribute('data-open-ai-map');
+            openAiMapperDialog(id);
+            return;
+          }
+          if (t.hasAttribute('data-open-act') || t.hasAttribute('data-edit-act')) {
+            const id = t.getAttribute('data-open-act') || t.getAttribute('data-edit-act');
+            openActivityDrawerOrForm(id);
+            return;
+          }
+          if (t.hasAttribute('data-delete-act')) {
+            openConfirmDelete(t.getAttribute('data-delete-act'));
+            return;
+          }
+          if (t.hasAttribute('data-stage-bill')) {
+            stageBillIntoPeriod(t.getAttribute('data-stage-bill'), t);
+            return;
+          }
+          if (t.hasAttribute('data-log-asset')) {
+            openActivityForm(null);
+            const astId = t.getAttribute('data-log-asset');
+            const ast = state.assets.find(function (a) { return a.id === astId; });
+            if (ast) {
+              document.getElementById('actSourceSelect').value = 'ASSET_FUEL_LOG';
+              document.getElementById('actScopeSelect').value = 'SCOPE_1';
+              document.getElementById('actExternalRefInput').value = ast.assetTag;
+              document.getElementById('actDescInput').value = ast.name + ' consumption log';
+              if (ast.facilityId) document.getElementById('actLocationSelect').value = ast.facilityId;
+            }
+          }
+        });
+
+        // Header & Empty State CTAs
+        document.getElementById('btnSyncSources').addEventListener('click', openSyncDialog);
+        document.getElementById('btnEmptySync').addEventListener('click', openSyncDialog);
+        document.getElementById('btnEmptyClear').addEventListener('click', clearAllFilters);
+        document.getElementById('btnLogActivity').addEventListener('click', function () {
+          openActivityDrawerOrForm(null);
+        });
+        document.getElementById('btnOpenCsvUpload').addEventListener('click', function () {
+          if (state.isAuditor) {
+            showToast('External Assurance Read-Only Mode blocks CSV imports.', 'error');
+            return;
+          }
+          openDlg(document.getElementById('csvUploadDialog'));
+        });
+
+        // Confirm Sync (Idempotent Staging)
+        document.getElementById('btnConfirmSync').addEventListener('click', async function () {
+          const btn = document.getElementById('btnConfirmSync');
+          const origHtml = btn.innerHTML;
+          const period = getActivePeriod() || state.periods[0];
+          const periodActs = getPeriodActivities();
+          const unstaged = getUnstagedBills(periodActs);
+
+          btn.disabled = true;
+          btn.textContent = 'Syncing Sources...';
+
+          try {
+            if (state.liveMode && window.rapiderApi && typeof window.rapiderApi.startWorkflow === 'function') {
+              await window.rapiderApi.startWorkflow('esgSourceIngestionAndDedupeWorkflow', {
+                command: 'ind.esg.syncSourceActivities',
+                reportingPeriodId: period ? period.id : null,
+                expectedVersion: (period && period.version) || 1,
+                idempotencyKey: 'sync-' + (period ? period.code : 'all') + '-' + Date.now()
+              }).catch(function () {});
+            }
+
+            let stagedCount = 0;
+            for (let i = 0; i < unstaged.length; i++) {
+              await stageBillIntoPeriod(unstaged[i].id, null);
+              stagedCount++;
+            }
+
+            closeDlg(document.getElementById('syncSourcesDialog'));
+            if (stagedCount > 0) {
+              showToast('Synced ' + stagedCount + ' new AP bill(s); ' + periodActs.length + ' existing records deduplicated.', 'success');
+            } else {
+              showToast('Idempotent sync complete: 0 duplicates created across ' + periodActs.length + ' verified records.', 'success');
+            }
+            renderAll();
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        // AI Mapper Form Submit
+        document.getElementById('mapFactorSelect').addEventListener('change', updateMapperPreview);
+        document.getElementById('aiMapperForm').addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          const btn = document.getElementById('btnConfirmMapper');
+          const origHtml = btn.innerHTML;
+          const idx = state.activities.findIndex(function (a) { return a.id === state.mappingActivityId; });
+          if (idx === -1) return;
+
+          const prev = Object.assign({}, state.activities[idx]);
+          const scope = document.getElementById('mapScopeSelect').value;
+          const catVal = Number(document.getElementById('mapCatInput').value || 1);
+          const dqiVal = Number(document.getElementById('mapDqiInput').value || 4.0);
+          const factorId = document.getElementById('mapFactorSelect').value;
+          const factor = state.factors.find(function (f) { return f.id === factorId; });
+
+          const patch = {
+            scope: scope,
+            scope3Category: scope === 'SCOPE_3' ? catVal : null,
+            dataQualityScore: dqiVal,
+            mappingStatus: 'MAPPED',
+            status: 'MAPPED',
+            version: Number(prev.version || 1) + 1
+          };
+
+          btn.disabled = true;
+          btn.textContent = 'Applying Mapping...';
+          state.activities[idx] = Object.assign({}, prev, patch);
+          renderAll();
+
+          try {
+            if (state.liveMode && window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('IndActivityRecord', prev.id, patch);
+              clearSwrCache('IndActivityRecord');
+            }
+            closeDlg(document.getElementById('aiMapperDialog'));
+            showToast('Mapped ' + prev.referenceNo + ' to ' + (factor ? factor.factorCode : 'selected factor') + ' (status: MAPPED).', 'success');
+          } catch (err) {
+            state.activities[idx] = prev;
+            renderAll();
+            showToast('Mapping failed: ' + (err && err.message ? err.message : 'Server error'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        // Anomaly WorkItem Routing & Resolution
+        document.getElementById('anomalyActionSelect').addEventListener('change', function (ev) {
+          const isUpgrade = ev.target.value === 'UPGRADE_TO_PCF';
+          document.getElementById('anomalyPhysicalFields').style.display = isUpgrade ? 'grid' : 'none';
+          document.getElementById('btnConfirmAnomaly').textContent = isUpgrade ? 'Verify PCF & Release Hold' : 'Dispatch WorkItem';
+        });
+
+        document.getElementById('anomalyForm').addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          const btn = document.getElementById('btnConfirmAnomaly');
+          const origHtml = btn.innerHTML;
+          const idx = state.activities.findIndex(function (a) { return a.id === state.anomalyActivityId; });
+          if (idx === -1) return;
+
+          const prev = Object.assign({}, state.activities[idx]);
+          const mode = document.getElementById('anomalyActionSelect').value;
+          const assignee = document.getElementById('anomalyAssigneeSelect').value;
+
+          btn.disabled = true;
+          btn.textContent = mode === 'UPGRADE_TO_PCF' ? 'Releasing Hold...' : 'Dispatching WorkItem...';
+
+          try {
+            if (mode === 'UPGRADE_TO_PCF') {
+              const physQty = Number(document.getElementById('anomalyPhysicalQty').value || 539.33);
+              const physDqi = Number(document.getElementById('anomalyPhysicalDqi').value || 1.5);
+              const patch = {
+                sourceType: 'SUPPLIER_PRIMARY',
+                rawQuantity: physQty,
+                rawUnit: 'tonne',
+                dataQualityScore: physDqi,
+                mappingStatus: 'MAPPED',
+                status: 'MAPPED',
+                version: Number(prev.version || 1) + 1
+              };
+              state.activities[idx] = Object.assign({}, prev, patch);
+              renderAll();
+              if (state.liveMode && window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('IndActivityRecord', prev.id, patch);
+                clearSwrCache('IndActivityRecord');
+              }
+              showToast('Released ' + prev.referenceNo + ' hold with ' + physQty + ' tonne primary PCF (DQI ' + physDqi + ').', 'success');
+            } else {
+              if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+                window.rapiderApi.broadcast('WORKITEM_CREATED', {
+                  entityName: 'IndActivityRecord',
+                  recordId: prev.id,
+                  referenceNo: prev.referenceNo,
+                  assignee: assignee,
+                  reason: document.getElementById('anomalyNoteInput').value
+                });
+              }
+              showToast('Routed Home WorkItem for ' + prev.referenceNo + ' to ' + assignee + '.', 'success');
+            }
+            closeDlg(document.getElementById('anomalyDialog'));
+          } catch (err) {
+            state.activities[idx] = prev;
+            renderAll();
+            showToast('WorkItem action failed: ' + (err && err.message ? err.message : 'Server error'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        // Create / Edit Activity Form Submit
+        document.getElementById('activityForm').addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          const btn = document.getElementById('btnSaveActivity');
+          const origHtml = btn.innerHTML;
+          const period = getActivePeriod() || state.periods[0];
+          const scope = document.getElementById('actScopeSelect').value;
+          const catRaw = document.getElementById('actCatInput').value;
+
+          const payload = {
+            referenceNo: document.getElementById('actRefInput').value.trim(),
+            reportingPeriodId: period ? period.id : null,
+            sourceType: document.getElementById('actSourceSelect').value,
+            scope: scope,
+            scope3Category: scope === 'SCOPE_3' && catRaw ? Number(catRaw) : null,
+            locationId: document.getElementById('actLocationSelect').value,
+            legalEntityId: document.getElementById('actEntitySelect').value,
+            rawQuantity: Number(document.getElementById('actQtyInput').value || 0),
+            rawUnit: document.getElementById('actUnitInput').value.trim(),
+            spendAmountUsd: Number(document.getElementById('actSpendInput').value || 0),
+            dataQualityScore: Number(document.getElementById('actDqiInput').value || 2.0),
+            externalSourceId: document.getElementById('actExternalRefInput').value.trim(),
+            activityDate: document.getElementById('actDateInput').value || '2026-06-01',
+            mappingStatus: document.getElementById('actStatusSelect').value,
+            status: document.getElementById('actStatusSelect').value,
+            description: document.getElementById('actDescInput').value.trim(),
+            isDeleted: false
+          };
+
+          btn.disabled = true;
+          btn.textContent = 'Saving...';
+
+          const editId = state.editingActivityId;
+          if (editId) {
+            const idx = state.activities.findIndex(function (a) { return a.id === editId; });
+            const prev = idx !== -1 ? Object.assign({}, state.activities[idx]) : null;
+            if (idx !== -1) {
+              payload.version = Number(prev.version || 1) + 1;
+              state.activities[idx] = Object.assign({}, prev, payload);
+              renderAll();
+            }
+            try {
+              if (state.liveMode && window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('IndActivityRecord', editId, payload);
+                clearSwrCache('IndActivityRecord');
+              }
+              closeDlg(document.getElementById('activityFormDialog'));
+              showToast('Updated activity record ' + payload.referenceNo + '.', 'success');
+            } catch (err) {
+              if (idx !== -1 && prev) state.activities[idx] = prev;
+              renderAll();
+              showToast('Save failed: ' + (err && err.message ? err.message : 'Server error'), 'error');
+            } finally {
+              btn.disabled = false;
+              btn.innerHTML = origHtml;
+            }
+          } else {
+            payload.version = 1;
+            const tempId = 'act-new-' + Date.now();
+            const createdLocal = Object.assign({ id: tempId }, payload);
+            state.activities.unshift(createdLocal);
+            renderAll();
+            try {
+              if (state.liveMode && window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                const res = await window.rapiderApi.create('IndActivityRecord', payload);
+                if (res && res.id) createdLocal.id = res.id;
+                clearSwrCache('IndActivityRecord');
+              }
+              closeDlg(document.getElementById('activityFormDialog'));
+              showToast('Logged new activity record ' + payload.referenceNo + '.', 'success');
+            } catch (err) {
+              state.activities = state.activities.filter(function (a) { return a.id !== tempId; });
+              renderAll();
+              showToast('Create failed: ' + (err && err.message ? err.message : 'Server error'), 'error');
+            } finally {
+              btn.disabled = false;
+              btn.innerHTML = origHtml;
+            }
+          }
+        });
+
+        // CSV Bulk Import
+        document.getElementById('csvFileInput').addEventListener('change', function (ev) {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            document.getElementById('csvTextInput').value = String(e.target.result || '');
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('btnLoadSampleCsv').addEventListener('click', function () {
+          document.getElementById('csvTextInput').value =
+            'externalSourceId,scope,scope3Category,rawQuantity,rawUnit,spendAmountUsd,locationCode,description\n' +
+            'CSV-2026-091,SCOPE_3,4,18500,tonne_km,14200,LOC-SGP-05,Singapore Inbound Component Sea Freight Batch';
+          document.getElementById('csvParseSummary').textContent = '1 sample CSV row ready for deduplication check.';
+        });
+
+        document.getElementById('csvUploadForm').addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          const btn = document.getElementById('btnImportCsv');
+          const origHtml = btn.innerHTML;
+          const rawText = (document.getElementById('csvTextInput').value || '').trim();
+          if (!rawText) {
+            showToast('Provide or load CSV rows before staging.', 'error');
+            return;
+          }
+
+          const lines = rawText.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+          const dataLines = lines[0] && lines[0].toLowerCase().indexOf('externalsourceid') !== -1 ? lines.slice(1) : lines;
+          if (dataLines.length === 0) {
+            showToast('No data rows found in CSV input.', 'error');
+            return;
+          }
+
+          const period = getActivePeriod() || state.periods[0];
+          const defaultEnt = state.legalEntities[0];
+          btn.disabled = true;
+          btn.textContent = 'Staging CSV...';
+          let added = 0;
+          let skipped = 0;
+
+          try {
+            for (let i = 0; i < dataLines.length; i++) {
+              const cols = dataLines[i].split(',').map(function (c) { return c.trim(); });
+              const extId = cols[0];
+              if (!extId) continue;
+              const isDup = state.activities.some(function (a) {
+                return a.reportingPeriodId === (period ? period.id : null) && a.externalSourceId === extId;
+              });
+              if (isDup) {
+                skipped++;
+                continue;
+              }
+              const loc = state.locations.find(function (l) { return l.code === cols[6]; }) || state.locations[0];
+              const payload = {
+                referenceNo: 'ACT-2026-' + String(state.activities.length + 12 + added).padStart(3, '0'),
+                reportingPeriodId: period ? period.id : null,
+                sourceType: 'MANUAL_ESTIMATE',
+                scope: cols[1] || 'SCOPE_3',
+                scope3Category: cols[2] ? Number(cols[2]) : null,
+                activityDate: '2026-06-05',
+                rawQuantity: Number(cols[3] || 0),
+                rawUnit: cols[4] || 'USD',
+                spendAmountUsd: Number(cols[5] || 0),
+                dataQualityScore: 3.0,
+                mappingStatus: 'UNMAPPED',
+                status: 'UNMAPPED',
+                legalEntityId: (loc && loc.legalEntityId) || (defaultEnt ? defaultEnt.id : null),
+                locationId: loc ? loc.id : null,
+                externalSourceId: extId,
+                description: cols[7] || 'CSV Uploaded Activity',
+                version: 1,
+                isDeleted: false
+              };
+              const tempRec = Object.assign({ id: 'act-csv-' + Date.now() + '-' + i }, payload);
+              state.activities.unshift(tempRec);
+              if (state.liveMode && window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                const created = await window.rapiderApi.create('IndActivityRecord', payload);
+                if (created && created.id) tempRec.id = created.id;
+              }
+              added++;
+            }
+            if (added > 0 && state.liveMode) clearSwrCache('IndActivityRecord');
+            closeDlg(document.getElementById('csvUploadDialog'));
+            renderAll();
+            showToast('CSV import staged ' + added + ' row(s), skipped ' + skipped + ' duplicate(s).', 'success');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        // Delete Confirmation (#rapiderConfirmOkBtn)
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          const btn = document.getElementById('rapiderConfirmOkBtn');
+          const origHtml = btn.innerHTML;
+          const delId = state.pendingDeleteId;
+          const idx = state.activities.findIndex(function (a) { return a.id === delId; });
+          if (idx === -1) return;
+
+          const removed = state.activities[idx];
+          btn.disabled = true;
+          btn.textContent = 'Deleting...';
+
+          try {
+            state.activities = state.activities.filter(function (a) { return a.id !== delId; });
+            renderAll();
+            if (state.liveMode && window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+              await window.rapiderApi.deleteById('IndActivityRecord', delId);
+              clearSwrCache('IndActivityRecord');
+            }
+            closeDlg(document.getElementById('confirmDialog'));
+            showToast('Deleted activity record ' + removed.referenceNo + '.', 'success');
+          } catch (err) {
+            state.activities.splice(idx, 0, removed);
+            renderAll();
+            showToast('Delete failed: ' + (err && err.message ? err.message : 'Server error'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        // AI Co-Pilot
+        document.getElementById('btnAskRapider').addEventListener('click', function () { openAiDialog(''); });
+        document.querySelectorAll('[data-ai-prompt]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openAiDialog(btn.getAttribute('data-ai-prompt'));
+          });
+        });
+        document.getElementById('aiCopilotForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          const input = document.getElementById('aiPromptInput');
+          const prompt = input ? input.value.trim() : '';
+          if (!prompt) return;
+          if (input) input.value = '';
+          openAiDialog(prompt);
+        });
+
+        // Dialog Close & Backdrop/Escape
+        const dialogs = [
+          document.getElementById('syncSourcesDialog'),
+          document.getElementById('aiMapperDialog'),
+          document.getElementById('anomalyDialog'),
+          document.getElementById('activityFormDialog'),
+          document.getElementById('csvUploadDialog'),
+          document.getElementById('confirmDialog'),
+          document.getElementById('aiCopilotDialog')
+        ];
+
+        const closePairs = [
+          ['btnCloseSyncX', 'syncSourcesDialog'],
+          ['btnCancelSync', 'syncSourcesDialog'],
+          ['btnCloseMapperX', 'aiMapperDialog'],
+          ['btnCancelMapper', 'aiMapperDialog'],
+          ['btnCloseAnomalyX', 'anomalyDialog'],
+          ['btnCancelAnomaly', 'anomalyDialog'],
+          ['btnCloseActivityX', 'activityFormDialog'],
+          ['btnCancelActivity', 'activityFormDialog'],
+          ['btnCloseCsvX', 'csvUploadDialog'],
+          ['btnCancelCsv', 'csvUploadDialog'],
+          ['btnCloseConfirmX', 'confirmDialog'],
+          ['btnCancelConfirm', 'confirmDialog'],
+          ['btnCloseAiX', 'aiCopilotDialog'],
+          ['btnCloseAi', 'aiCopilotDialog']
+        ];
+
+        closePairs.forEach(function (pair) {
+          const btnEl = document.getElementById(pair[0]);
+          const dlgEl = document.getElementById(pair[1]);
+          if (btnEl && dlgEl) {
+            btnEl.addEventListener('click', function () { closeDlg(dlgEl); });
+          }
+        });
+
+        dialogs.forEach(function (dlg) {
+          if (!dlg) return;
+          dlg.addEventListener('click', function (ev) {
+            if (ev.target === dlg) closeDlg(dlg);
+          });
+        });
+
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape') {
+            dialogs.forEach(function (dlg) { closeDlg(dlg); });
+          }
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          window.rapiderApi.on('RECORD_CREATED', loadData);
+          window.rapiderApi.on('RECORD_UPDATED', loadData);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        checkAuditorMode();
+        bindRouteLinks();
+        bindInteractions();
+        loadData();
+      });
+    })();
+  </script>
+</body>
+</html>
